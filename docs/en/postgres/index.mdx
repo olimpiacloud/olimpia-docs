@@ -18,8 +18,8 @@ An Olimpia Postgres database is a full Postgres 18 instance with its own user an
   <Step title="Choose a name">
     Use 3 to 63 characters: lowercase letters, numbers, and hyphens. The user and password are generated automatically.
   </Step>
-  <Step title="Choose the image">
-    **Postgres 18** works for almost everything. Choose **Postgres 18 + pgvector** if you plan to store embeddings or run similarity searches. You can't change the image later.
+  <Step title="Choose extensions (optional)">
+    Check the ones you already know you'll use, such as `vector`, `pg_cron`, or `postgis`. They are created with the database, and you can turn any extension on or off later from the [Extensions](/postgres/extensiones) tab.
   </Step>
   <Step title="Connect it to your app">
     In the app, open **Variables** and add the database. Olimpia sets `DATABASE_URL`. Deploy to apply the change.
@@ -28,7 +28,9 @@ An Olimpia Postgres database is a full Postgres 18 instance with its own user an
 
 ## What's included [#qué-incluye]
 
-- **Postgres 18**, with the `app` database and the `app` user, which owns the database. If you created it with pgvector, it also includes the `vector` extension.
+- **Postgres 18**, with the `app` database and the `app` user, which owns the database.
+- **[37 extensions](/postgres/extensiones)** ready to turn on, including pgvector, pg_cron, PostGIS, h3, pg_partman, and pg_stat_statements, with no superuser needed.
+- **[Logical replication](/postgres/replicacion)** to send changes from your tables to Datastream, Debezium, Fivetran, or Airbyte.
 - **Internal connection** for your apps and [optional external access](/postgres/conexion#acceso-externo) over TLS.
 - **[Data explorer](/postgres/explorador)** to view tables and rows from the console.
 - **[Scheduled backups](/postgres/backups)** to an Olimpia bucket or to your own S3.
@@ -42,8 +44,9 @@ The `app` user owns its database but is not a superuser:
 | You can | You can't |
 | --- | --- |
 | Create tables, indexes, views, functions, and schemas | Use `ALTER SYSTEM` or change the server configuration |
-| Use trusted extensions such as `pgcrypto`, `citext`, `pg_trgm`, `unaccent`, `hstore`, and others, plus `vector` on pgvector databases | Install untrusted extensions |
-| Run migrations with any ORM | Create other superusers |
+| Turn on any extension in the [catalog](/postgres/extensiones), and create trusted ones (`pgcrypto`, `citext`, `pg_trgm`…) yourself with `CREATE EXTENSION` | Install extensions outside the catalog, such as ones that run commands, read files, or make HTTP requests from the database |
+| Schedule jobs with `pg_cron` and create publications for [logical replication](/postgres/replicacion) | Create other superusers |
+| Run migrations with any ORM | Create replication slots: the [`cdc` user](/postgres/replicacion) creates them |
 
 ## Limits [#límites]
 
@@ -51,20 +54,20 @@ The `app` user owns its database but is not a superuser:
 | --- | --- |
 | Memory | 8 GB per database. |
 | CPU | 4 vCPU per database. |
-| Connections | 20 at the same time with the `app` user. |
+| Connections | 20 at the same time with the `app` user, plus 10 for the `cdc` [replication user](/postgres/replicacion). |
+| `pg_cron` jobs | 4 running at the same time. |
 
 If several apps share a database, split the connections across their pools: for example, a maximum of 8 in the API and 3 in a worker. Prices are in [Pricing and billing](/cuenta/facturacion).
 
 ## Embeddings with pgvector [#embeddings-con-pgvector]
 
-On a database created with **Postgres 18 + pgvector**, enable the extension once, either in one of your app's migrations or by asking your agent to do it (`query_postgres` with `write: true`):
+Turn on `vector` when you create the database or from the **Extensions** tab, and use it in your migrations:
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS vector;
 CREATE TABLE documentos (id bigserial PRIMARY KEY, texto text, embedding vector(1536));
 ```
 
-On a database with the standard image, `CREATE EXTENSION vector` fails. Create a new database with pgvector and move your data to it.
+From your agent, `create_resource` with `extensions: ["vector"]` creates the database with the extension already on. If your database was created before December 5, 2026, see [Older databases](/postgres/extensiones#bases-anteriores).
 
 ## With your ORM [#con-tu-orm]
 

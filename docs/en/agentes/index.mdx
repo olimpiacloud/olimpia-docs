@@ -1,7 +1,7 @@
 ---
 title: Olimpia for agents
 description: >-
-  Run Olimpia from your agent. An MCP server with 37 tools to deploy code,
+  Run Olimpia from your agent. An MCP server with 44 tools to deploy code,
   create databases, run SQL, configure domains, and read logs.
 sidebar:
   label: Overview
@@ -51,6 +51,7 @@ The agent follows the same rules and permissions as the console: it can't do any
 | Configure | `update_app`, `get_env`, `set_env`, `create_project`, `create_environment` |
 | Data | `create_resource`, `connect_resource`, `get_connection`, `set_public_access`, `list_tables`, `query_postgres` |
 | Backups | `get_backups`, `set_backups`, `run_backup`, `disable_backups` |
+| Extensions and replication | `list_extensions`, `set_extension`, `get_replication`, `set_replication`, `create_publication`, `drop_publication`, `drop_replication_slot` |
 | Domains | `add_domain`, `check_domain`, `remove_domain` |
 | Observe | `get_logs`, `get_analytics`, `get_deployment` |
 | Costs | `estimate_cost` |

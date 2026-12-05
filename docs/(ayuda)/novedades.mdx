@@ -5,6 +5,12 @@ sidebar:
   icon: history
 ---
 
+## Diciembre de 2026 [#2026-12]
+
+- **Extensiones de Postgres** (5 de diciembre): las bases nuevas traen pgvector y un catálogo de 37 extensiones, como pg_cron, PostGIS, h3, pg_partman y pg_stat_statements, que prendés al crear la base, desde la pestaña **Extensiones** o con `list_extensions` y `set_extension`. Ver [Extensiones](/postgres/extensiones).
+- **Replicación lógica** (5 de diciembre): un usuario de replicación, publicaciones y slots que sobreviven a los failovers, para mandar los cambios de tus tablas a Datastream, Debezium, Fivetran o Airbyte. Ver [Replicación](/postgres/replicacion).
+- **Clientes sin SNI** (5 de diciembre): las bases con acceso externo también aceptan herramientas que no mandan SNI, como Datastream, AWS DMS o JDBC viejos, en `db.olimpia.cc` con el usuario `app.pg-<id>`. Ver [Conexión](/postgres/conexion#clientes-sin-sni).
+
 ## Noviembre de 2026 [#2026-11]
 
 - **Límites de recursos**: cada app corre con hasta 4 GB de memoria y 4 vCPU, cada Postgres con 8 GB y 4 vCPU y cada Redis con 2 GB y 2 vCPU, con 1 GB para datos. Hasta 20 apps por cuenta.

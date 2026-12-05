@@ -2,5 +2,5 @@ import { defineMeta } from "blume";
 
 export default defineMeta({
   title: "Postgres",
-  pages: ["index", "conexion", "explorador", "backups", "logs-y-metricas"],
+  pages: ["index", "conexion", "extensiones", "replicacion", "explorador", "backups", "logs-y-metricas"],
 });

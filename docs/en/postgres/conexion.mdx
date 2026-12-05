@@ -52,12 +52,26 @@ postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require
 ### Requirements [#requisitos]
 
 - **TLS is required**, with `sslmode=require`. Connections without TLS are dropped.
-- **SNI.** Olimpia routes each connection by its hostname, so your client must send SNI. libpq 14 or newer (`psql`, `pg_dump`) does this, and so do current drivers for Node, Python, Go, Java, and Rust.
+- **SNI.** Olimpia routes each connection by its hostname, so your client must send SNI. libpq 14 or newer (`psql`, `pg_dump`) does this, and so do current drivers for Node, Python, Go, Java, and Rust. If yours doesn't, use the [URL for clients without SNI](#clientes-sin-sni).
 - A connection that doesn't authenticate within 10 seconds is dropped.
 
 :::tip
 When you no longer need it, click **Block external connections**. Your apps stay connected over the internal network.
 :::
+
+## Clients without SNI [#clientes-sin-sni]
+
+Some tools don't send the hostname in TLS: old JDBC drivers, Google Datastream, AWS DMS, and several BI tools. For them, a database with external access has a second URL, **Connection URL for clients without SNI**, in the **Connection** tab:
+
+```txt
+postgresql://app.pg-<id>:<contraseña>@db.olimpia.cc:5432/app?sslmode=require
+```
+
+It's the same database, with the same port and password. Only the host and the user change: the host is `db.olimpia.cc` for every database, and the user carries the database id after a dot. For [replication](/postgres/replicacion), the user is `cdc.pg-<id>`.
+
+If your tool doesn't let you change the user, keep `app` and pass the id in `options`: `options=olimpia=pg-<id>` (in a URL, `options=olimpia%3Dpg-<id>`).
+
+TLS is still required: a connection without TLS is refused with an error that asks for `sslmode=require`. The certificate for `db.olimpia.cc` is valid, so `sslmode=verify-full` works too.
 
 ## Rotate the password [#rotar-la-contraseña]
 
@@ -65,4 +79,4 @@ When you no longer need it, click **Block external connections**. Your apps stay
 
 ## From your agent [#desde-tu-agente]
 
-`get_connection` returns the internal and public URLs. `set_public_access` turns external access on or off. See [Tools](/agentes/herramientas).
+`get_connection` returns the internal URL, the public URL, and the one for clients without SNI (`public_url_without_sni`). `set_public_access` turns external access on or off. See [Tools](/agentes/herramientas).

@@ -4,6 +4,12 @@ description: What's new in Olimpia, from newest to oldest.
 sidebar:
   icon: history
 ---
+## December 2026 [#2026-12]
+
+- **Postgres extensions** (December 5): new databases include pgvector and a catalog of 37 extensions, such as pg_cron, PostGIS, h3, pg_partman, and pg_stat_statements, which you turn on when you create the database, from the **Extensions** tab, or with `list_extensions` and `set_extension`. See [Extensions](/postgres/extensiones).
+- **Logical replication** (December 5): a replication user, publications, and slots that survive failovers, to send changes from your tables to Datastream, Debezium, Fivetran, or Airbyte. See [Replication](/postgres/replicacion).
+- **Clients without SNI** (December 5): databases with external access also accept tools that don't send SNI, such as Datastream, AWS DMS, or old JDBC drivers, at `db.olimpia.cc` with the `app.pg-<id>` user. See [Connection](/postgres/conexion#clientes-sin-sni).
+
 ## November 2026 [#2026-11]
 
 - **Resource limits**: every app runs with up to 4 GB of memory and 4 vCPU, every Postgres with 8 GB and 4 vCPU, and every Redis with 2 GB and 2 vCPU, with 1 GB for data. Up to 20 apps per account.

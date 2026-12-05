@@ -1,7 +1,7 @@
 ---
 title: Tools
 description: >-
-  Reference for the 37 tools in the Olimpia MCP server, with their parameters
+  Reference for the 44 tools in the Olimpia MCP server, with their parameters
   and what they return.
 sidebar:
   label: Tools
@@ -194,12 +194,13 @@ Creates a Postgres database, a Redis instance, a bucket, or an email domain. Ret
 | `kind` | `postgres` \| `redis` \| `bucket` \| `email` | |
 | `name` | string | For `email`, the domain you send from (`mail.tuempresa.com`). |
 | `connect_to_app` | string | Optional. Also loads the variables into that app. |
-| `vector` | boolean | Postgres only. `true` creates it with pgvector (`CREATE EXTENSION vector`); `false` by default. Cannot be changed later. |
+| `extensions` | string[] | Postgres only. [Extensions](/postgres/extensiones) to turn on when it is created, such as `["pg_cron", "postgis", "vector"]`. Change them later with `set_extension`. |
+| `vector` | boolean | Postgres only. Shortcut for `extensions: ["vector"]`. |
 | `public` | boolean | Postgres and Redis only. `true` exposes it to the internet over TLS at `*.db.olimpia.cc`; `false` by default: only the account's apps can reach it. Change it later with `set_public_access`. |
 
 ### `get_connection`
 
-Connection details: the internal URL for apps on Olimpia, the public URL if enabled, S3 credentials for buckets, and the DNS records, status, and key of an email domain (if it is not verified, it checks again on each call). These are secrets.
+Connection details: the internal URL for apps on Olimpia, the public URL if enabled and the one for [clients without SNI](/postgres/conexion#clientes-sin-sni) (`public_url_without_sni`), S3 credentials for buckets, and the DNS records, status, and key of an email domain (if it is not verified, it checks again on each call). These are secrets.
 
 ### `connect_resource`
 
@@ -271,6 +272,49 @@ Runs a backup now to the configured destination and returns the most recent file
 ### `disable_backups`
 
 Stops backing up a database. Files already in the bucket are not deleted. Requires `confirm` with the exact database name.
+
+## Extensions and replication [#extensiones-y-replicación]
+
+### `list_extensions`
+
+The [extensions](/postgres/extensiones) a Postgres database can turn on, with their version and whether each one is on. Parameter: `database`.
+
+### `set_extension`
+
+Turns an extension from the catalog on or off. Olimpia creates it with the privileges it needs (the `app` user is not a superuser) and grants `app` what it needs, such as the `cron` schema for `pg_cron`.
+
+| Parameter | Type | |
+| --- | --- | --- |
+| `database` | string | Database name or id. |
+| `name` | string | The extension, such as `pg_cron` or `postgis`. |
+| `enabled` | boolean | `true` creates it; `false` drops it. If other objects depend on it, it fails with `extension_in_use`. |
+| `confirm` | string | Required with `enabled: false`: the exact database name, after the person approved it. Turning off `pg_cron` deletes its jobs. |
+
+### `get_replication`
+
+[Logical replication](/postgres/replicacion) state of a database: whether it is available, the replication user and its password (a secret) when it is on, publications, slots with their lag and retained WAL, and tables without a primary key. Parameter: `database`.
+
+### `set_replication`
+
+Turns on (`enabled: true`) the `cdc` replication user, with replication rights and read access to the tables, or turns it off (`enabled: false`): it drops the user and disconnects its consumers. Turning it off requires `confirm` with the exact database name. The consumer creates its slot with `pgoutput`.
+
+### `create_publication`
+
+Creates a publication.
+
+| Parameter | Type | |
+| --- | --- | --- |
+| `database` | string | Database name or id. |
+| `name` | string | Lowercase letters, numbers, and `_`. |
+| `tables` | string[] | Optional. Tables to publish (`table` or `schema.table`). Without `tables`, it publishes every table, including the ones created later. |
+
+### `drop_publication`
+
+Drops a publication: consumers that use it stop receiving changes. Parameters: `database`, `name`, and `confirm` with the exact database name.
+
+### `drop_replication_slot`
+
+Drops a logical replication slot, disconnecting its consumer first, and frees the WAL it retained. The consumer loses its position and has to start over. Parameters: `database`, `name`, and `confirm` with the exact database name.
 
 ## Domains [#dominios]
 

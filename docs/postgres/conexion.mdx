@@ -51,12 +51,26 @@ postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require
 ### Requisitos
 
 - **TLS obligatorio**, con `sslmode=require`. Una conexión sin TLS se corta.
-- **SNI.** Olimpia enruta cada conexión por el nombre del host, así que tu cliente tiene que mandar SNI: libpq 14 o más nuevo (`psql`, `pg_dump`) y los drivers actuales de Node, Python, Go, Java y Rust lo hacen.
+- **SNI.** Olimpia enruta cada conexión por el nombre del host, así que tu cliente tiene que mandar SNI: libpq 14 o más nuevo (`psql`, `pg_dump`) y los drivers actuales de Node, Python, Go, Java y Rust lo hacen. Si el tuyo no lo manda, usá la [URL para clientes sin SNI](#clientes-sin-sni).
 - Una conexión que no se autentica en 10 segundos se corta.
 
 :::tip
 Cuando ya no lo necesites, tocá **Bloquear conexiones externas**. Tus apps siguen conectadas por la red interna.
 :::
+
+## Clientes sin SNI
+
+Algunas herramientas no mandan el nombre del host en TLS: drivers JDBC viejos, Google Datastream, AWS DMS y varias herramientas de BI. Para ellas, una base con acceso externo tiene una segunda URL, **URL para clientes sin SNI**, en la pestaña **Conexión**:
+
+```txt
+postgresql://app.pg-<id>:<contraseña>@db.olimpia.cc:5432/app?sslmode=require
+```
+
+Es la misma base, con el mismo puerto y la misma contraseña: cambian el host, que es `db.olimpia.cc` para todas las bases, y el usuario, que lleva el id de la base después de un punto. Para la [replicación](/postgres/replicacion), el usuario es `cdc.pg-<id>`.
+
+Si tu herramienta no deja cambiar el usuario, dejá `app` y pasá el id en `options`: `options=olimpia=pg-<id>` (en una URL, `options=olimpia%3Dpg-<id>`).
+
+TLS sigue siendo obligatorio: una conexión sin TLS se rechaza con un error que pide `sslmode=require`. El certificado de `db.olimpia.cc` es válido, así que también funciona `sslmode=verify-full`.
 
 ## Rotar la contraseña
 
@@ -64,4 +78,4 @@ Cuando ya no lo necesites, tocá **Bloquear conexiones externas**. Tus apps sigu
 
 ## Desde tu agente
 
-`get_connection` devuelve la URL interna y la pública; `set_public_access` prende o apaga el acceso externo. Ver [Herramientas](/agentes/herramientas).
+`get_connection` devuelve la URL interna, la pública y la de clientes sin SNI (`public_url_without_sni`); `set_public_access` prende o apaga el acceso externo. Ver [Herramientas](/agentes/herramientas).

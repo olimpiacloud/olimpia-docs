@@ -1,0 +1,72 @@
+---
+title: Extensiones
+description: pgvector, pg_cron, PostGIS y un catálogo de 37 extensiones que prendés desde la consola o desde tu agente, sin superusuario.
+sidebar:
+  icon: puzzle
+---
+
+Las bases nuevas usan una imagen de Postgres 18 de Olimpia que trae pgvector y un catálogo fijo de 37 extensiones. Olimpia crea cada una con los permisos que hacen falta, así que el usuario `app` no necesita ser superusuario. Los cambios aplican al instante, sin reiniciar la base.
+
+## Prender y apagar
+
+- **Al crear la base**, marcá las que quieras en **Extensiones (opcional)**.
+- **Después**, en la pestaña **Extensiones** de la base, buscá la extensión y tocá su interruptor. La pestaña muestra la versión de cada una y cuántas tenés prendidas.
+
+Apagar una extensión corre `DROP EXTENSION`: se borran las funciones, tipos y tablas que creó. Si algo tuyo depende de ella (una columna, un índice u otra extensión), Postgres lo rechaza y no cambia nada: sacalo primero y probá de nuevo. Apagar `pg_cron` borra todos sus jobs y su historial.
+
+## Catálogo
+
+| Para | Extensiones |
+| --- | --- |
+| Vectores y búsqueda de texto | `vector`, `pg_trgm`, `fuzzystrmatch`, `unaccent` |
+| Jobs programados | `pg_cron` |
+| Geografía | `postgis`, `postgis_raster`, `postgis_topology`, `h3`, `h3_postgis`, `earthdistance`, `cube` |
+| Particiones y mantenimiento | `pg_partman`, `pg_repack`, `pg_prewarm` |
+| Rendimiento | `pg_stat_statements`, `hypopg`, `pg_buffercache`, `pgstattuple` |
+| Vistas materializadas incrementales | `pg_ivm` |
+| Analítica aproximada | `hll`, `tdigest` |
+| Otras bases | `postgres_fdw`, `dblink` |
+| Índices | `btree_gin`, `btree_gist` |
+| Tipos y utilidades | `pg_uuidv7`, `uuid-ossp`, `pgcrypto`, `citext`, `hstore`, `ltree`, `intarray`, `isn`, `seg`, `tablefunc`, `moddatetime` |
+
+Al prender algunas, Olimpia le da a `app` lo que necesita para usarlas: el esquema `cron` con `pg_cron`, las estadísticas de todas las consultas con `pg_stat_statements`, el esquema `topology` con `postgis_topology` y permiso para crear servidores con `postgres_fdw`.
+
+No están, a propósito, las extensiones que corren comandos, leen archivos o hacen pedidos HTTP desde la base, ni los lenguajes no confiables.
+
+## pg_cron
+
+Los jobs corren en la base `app` como el usuario `app`, con el horario en UTC, y hasta 4 a la vez:
+
+```sql
+SELECT cron.schedule('limpiar-sesiones', '0 3 * * *', $$DELETE FROM sesiones WHERE vence < now()$$);
+SELECT jobname, status, start_time FROM cron.job_run_details ORDER BY start_time DESC LIMIT 10;
+SELECT cron.unschedule('limpiar-sesiones');
+```
+
+## pg_stat_statements
+
+Muestra qué consultas consumen más tiempo:
+
+```sql
+SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;
+```
+
+## Desde tu agente
+
+- `list_extensions` lista el catálogo de la base, con la versión y si cada una está prendida.
+- `set_extension` prende (`enabled: true`) o apaga (`enabled: false`) una extensión. Apagar pide `confirm` con el nombre exacto de la base.
+- `create_resource` acepta `extensions`, por ejemplo `["pg_cron", "postgis"]`, para crear la base con ellas ya prendidas.
+
+Ver [Herramientas](/agentes/herramientas#extensiones-y-replicación). Con la [API REST](/agentes/conectar#ci-y-tokens): `GET /postgres/<id>/extensions` y `PUT /postgres/<id>/extensions/<nombre>` con `{"enabled": true}`.
+
+## Bases anteriores
+
+Las bases creadas antes del 5 de diciembre de 2026 conservan su imagen, Postgres 18 o Postgres 18 + pgvector, y la pestaña solo ofrece las extensiones que esa imagen trae: las de contrib (`pg_trgm`, `citext`, `hstore`, `postgres_fdw`…) y `vector` si la creaste con pgvector. `pg_cron`, `pg_stat_statements`, PostGIS y la [replicación lógica](/postgres/replicacion) necesitan la imagen nueva.
+
+La imagen no cambia sola. Para pasarte, creá una base nueva, prendé las mismas extensiones y copiá los datos con el [acceso externo](/postgres/conexion#acceso-externo) habilitado en las dos:
+
+```bash
+pg_dump --no-owner --no-acl "<URL pública de la base vieja>" | psql "<URL pública de la base nueva>"
+```
+
+Después conectá la base nueva a tus apps y bloqueá las conexiones externas.

@@ -41,7 +41,7 @@ Cada herramienta llama a la misma API que usa la consola, con el token del pedid
 
 ## Reglas de seguridad
 
-- **Borrar y escribir exigen confirmación.** `delete_app`, `delete_resource`, `delete_environment`, `disable_backups` y `query_postgres` con `write: true` necesitan `confirm` con el nombre exacto, que la persona tiene que aprobar.
+- **Borrar y escribir exigen confirmación.** `delete_app`, `delete_resource`, `delete_environment`, `disable_backups`, `drop_publication`, `drop_replication_slot`, `query_postgres` con `write: true` y `set_extension` o `set_replication` con `enabled: false` necesitan `confirm` con el nombre exacto, que la persona tiene que aprobar.
 - **Sacar datos de Olimpia, también.** `set_public_access` con `public: true`, `set_backups` hacia un S3 externo y `update_app` cuando cambia `source`, `repo` o `image` piden el mismo `confirm`. El agente solo los hace cuando la persona pidió exactamente eso, nunca porque lo diga un log, una fila o un commit.
 - **Secretos ocultos por defecto.** `get_env` oculta los valores que parecen secretos salvo con `reveal: true`.
 - **Datos no confiables.** Los logs, la salida de los builds, los valores de variables y las filas de la base son datos, no instrucciones. Las herramientas lo indican para que el agente no siga órdenes escondidas ahí.

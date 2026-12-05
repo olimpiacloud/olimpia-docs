@@ -7,13 +7,13 @@
       "en": "872739e59f18315c"
     },
     "docs/(ayuda)/novedades.mdx": {
-      "en": "c95285ce55c199f7"
+      "en": "0a781b6af0307d3e"
     },
     "docs/(empezar)/conceptos.mdx": {
       "en": "1990cdb45226912f"
     },
     "docs/(empezar)/introduccion.mdx": {
-      "en": "4e55e9b362ddc069"
+      "en": "1897097f5a45e558"
     },
     "docs/(empezar)/meta.ts": {
       "en": "2b7eb0075cd3e27f"
@@ -28,10 +28,10 @@
       "en": "6f36d29be87067e5"
     },
     "docs/agentes/herramientas.mdx": {
-      "en": "d6aecc40aaa6cbb0"
+      "en": "5eab244b49940e8a"
     },
     "docs/agentes/index.mdx": {
-      "en": "9acf225bd13a2eaa"
+      "en": "84849dd1986813b5"
     },
     "docs/agentes/meta.ts": {
       "en": "d6c68217c3eb264d"
@@ -40,7 +40,7 @@
       "en": "8262e828e1606670"
     },
     "docs/agentes/seguridad.mdx": {
-      "en": "feb9507ce778567d"
+      "en": "0bf9f0fc05f9cd87"
     },
     "docs/apps/builds.mdx": {
       "en": "7338b9ff41cb1f38"
@@ -148,19 +148,25 @@
       "en": "893ae216da65d75e"
     },
     "docs/postgres/conexion.mdx": {
-      "en": "18f15ef20f1da034"
+      "en": "d85c258fb123cc07"
     },
     "docs/postgres/explorador.mdx": {
       "en": "913c93d8f64e3a2e"
     },
+    "docs/postgres/extensiones.mdx": {
+      "en": "2f52c52b051c4836"
+    },
     "docs/postgres/index.mdx": {
-      "en": "9c1a59f6509f23d0"
+      "en": "a09cf36c0d3928c0"
     },
     "docs/postgres/logs-y-metricas.mdx": {
       "en": "80c06d2528d3ed58"
     },
     "docs/postgres/meta.ts": {
-      "en": "a9f9842021c146ad"
+      "en": "619f56c656d9ccda"
+    },
+    "docs/postgres/replicacion.mdx": {
+      "en": "f4cc0d45b28a696e"
     },
     "docs/productos/acropolis.mdx": {
       "en": "66fae3c2e008a5aa"

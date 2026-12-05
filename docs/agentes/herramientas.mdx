@@ -1,6 +1,6 @@
 ---
 title: Herramientas
-description: Referencia de las 37 herramientas del servidor MCP de Olimpia, con sus parámetros y qué devuelven.
+description: Referencia de las 44 herramientas del servidor MCP de Olimpia, con sus parámetros y qué devuelven.
 sidebar:
   label: Herramientas
   icon: wrench
@@ -193,12 +193,13 @@ Crea una base Postgres, una instancia de Redis, un bucket o un dominio de email.
 | `kind` | `postgres` \| `redis` \| `bucket` \| `email` | |
 | `name` | string | En `email`, el dominio desde el que se manda (`mail.tuempresa.com`). |
 | `connect_to_app` | string | Opcional. Además, carga las variables en esa app. |
-| `vector` | boolean | Solo Postgres. `true` la crea con pgvector (`CREATE EXTENSION vector`); por defecto, `false`. No se cambia después. |
+| `extensions` | string[] | Solo Postgres. [Extensiones](/postgres/extensiones) a prender al crearla, como `["pg_cron", "postgis", "vector"]`. Se cambian después con `set_extension`. |
+| `vector` | boolean | Solo Postgres. Atajo de `extensions: ["vector"]`. |
 | `public` | boolean | Solo Postgres y Redis. `true` la expone a internet por TLS en `*.db.olimpia.cc`; por defecto, `false`: solo la alcanzan las apps de la cuenta. Se cambia después con `set_public_access`. |
 
 ### `get_connection`
 
-Datos de conexión: la URL interna para apps en Olimpia, la URL pública si está habilitada, las credenciales S3 de los buckets, y los registros DNS, el estado y la key de un dominio de email (si no está verificado, lo vuelve a revisar en cada llamada). Son secretos.
+Datos de conexión: la URL interna para apps en Olimpia, la URL pública si está habilitada y la de [clientes sin SNI](/postgres/conexion#clientes-sin-sni) (`public_url_without_sni`), las credenciales S3 de los buckets, y los registros DNS, el estado y la key de un dominio de email (si no está verificado, lo vuelve a revisar en cada llamada). Son secretos.
 
 ### `connect_resource`
 
@@ -270,6 +271,49 @@ Hace un backup ahora con el destino configurado y devuelve los archivos más rec
 ### `disable_backups`
 
 Deja de hacer backups de una base. Los archivos que ya están en el bucket no se borran. Exige `confirm` con el nombre exacto de la base.
+
+## Extensiones y replicación
+
+### `list_extensions`
+
+Las [extensiones](/postgres/extensiones) que puede prender una base Postgres, con su versión y si están prendidas. Parámetro: `database`.
+
+### `set_extension`
+
+Prende o apaga una extensión del catálogo. Olimpia la crea con los permisos que hacen falta (el usuario `app` no es superusuario) y le da a `app` lo que necesita, como el esquema `cron` para `pg_cron`.
+
+| Parámetro | Tipo | |
+| --- | --- | --- |
+| `database` | string | Nombre o id de la base. |
+| `name` | string | La extensión, como `pg_cron` o `postgis`. |
+| `enabled` | boolean | `true` la crea; `false` la borra. Si otros objetos dependen de ella, falla con `extension_in_use`. |
+| `confirm` | string | Obligatorio con `enabled: false`: el nombre exacto de la base, después de que la persona lo aprobó. Apagar `pg_cron` borra sus jobs. |
+
+### `get_replication`
+
+Estado de la [replicación lógica](/postgres/replicacion) de una base: si está disponible, el usuario de replicación y su contraseña (secreta) si está activado, las publicaciones, los slots con su atraso y WAL retenido, y las tablas sin clave primaria. Parámetro: `database`.
+
+### `set_replication`
+
+Activa (`enabled: true`) el usuario de replicación `cdc`, con permiso de replicación y lectura sobre las tablas, o lo desactiva (`enabled: false`): lo borra y corta sus consumidores. Desactivarlo exige `confirm` con el nombre exacto de la base. El consumidor crea su slot con `pgoutput`.
+
+### `create_publication`
+
+Crea una publicación.
+
+| Parámetro | Tipo | |
+| --- | --- | --- |
+| `database` | string | Nombre o id de la base. |
+| `name` | string | Minúsculas, números y `_`. |
+| `tables` | string[] | Opcional. Tablas a publicar (`tabla` o `esquema.tabla`). Sin `tables`, publica todas, incluidas las que se creen después. |
+
+### `drop_publication`
+
+Borra una publicación: los consumidores que la usan dejan de recibir cambios. Parámetros: `database`, `name` y `confirm` con el nombre exacto de la base.
+
+### `drop_replication_slot`
+
+Borra un slot de replicación lógica, cortando antes a su consumidor, y libera el WAL que retenía. El consumidor pierde su posición y tiene que empezar de cero. Parámetros: `database`, `name` y `confirm` con el nombre exacto de la base.
 
 ## Dominios
 
