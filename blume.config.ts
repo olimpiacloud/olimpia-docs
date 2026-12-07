@@ -23,6 +23,8 @@ export default defineConfig({
     { from: "/proximamente/facturacion", to: "/cuenta/facturacion" },
     { from: "/en/proximamente/cdn", to: "/en/cdn" },
     { from: "/en/proximamente/facturacion", to: "/en/cuenta/facturacion" },
+    { from: "/productos/agora", to: "/productos" },
+    { from: "/en/productos/agora", to: "/en/productos" },
   ],
   agents: {
     llmsTxt: {
