@@ -1,15 +1,15 @@
 ---
 title: Explorador de datos
-description: Mirá tus tablas, vistas y filas desde la consola, con búsqueda y filtros, sin instalar un cliente.
+description: Mirá tus tablas, vistas y filas y corré SQL desde la consola, sin instalar un cliente.
 sidebar:
   icon: table
 ---
 
-La pestaña **Datos** de cada base lista sus tablas y vistas con la cantidad de filas, y te deja recorrer, buscar y filtrar filas sin salir de la consola.
+La pestaña **Datos** de cada base lista sus tablas y vistas con la cantidad de filas, y te deja recorrer, buscar y filtrar filas y correr SQL sin salir de la consola.
 
 ## Tablas
 
-Ves cada objeto con su tipo: **Tabla**, **Vista**, **Vista materializada** o **Externa**, y cuántas filas tiene. Las tablas nuevas aparecen solas: creá tu esquema con tu ORM o tu cliente y tocá **Actualizar**.
+Ves cada objeto con su tipo: **Tabla**, **Vista**, **Vista materializada** o **Externa**, y cuántas filas tiene. Las tablas nuevas aparecen solas: creá tu esquema con tu ORM, tu cliente o un `create table` en el buscador y tocá **Actualizar**.
 
 ## Filas
 
@@ -19,13 +19,24 @@ Al abrir una tabla ves sus filas, con la clave primaria destacada. Podés:
 - filtrar por columna,
 - abrir una fila para ver todos sus valores. Los valores largos se recortan a 2000 caracteres.
 
-## Solo lectura
+## SQL
 
-El explorador se conecta con el mismo usuario `app` de tu base, en transacciones de solo lectura y con tiempo máximo por consulta. No puede modificar datos ni ver nada que tu usuario no vea.
+El buscador también corre SQL. Escribí una consulta, como `select * from users`, y el campo pasa a modo SQL con el botón **Ejecutar**:
+
+- **Enter** ejecuta y **Shift + Enter** baja de línea.
+- Cualquier texto terminado en `;` se toma como SQL, por ejemplo `show server_version;`.
+- Una lectura muestra hasta 200 filas o 256 KB y tiene 8 segundos como máximo. Tocá una fila para ver sus valores.
+- Una consulta que modifica la base te pide confirmación antes de correr. Corre en una transacción, con 30 segundos como máximo, y muestra cuántas filas afectó.
+
+Para volver a la lista o a las filas, borrá la consulta.
+
+## Permisos [#solo-lectura]
+
+El explorador se conecta con el mismo usuario `app` de tu base y no ve nada que ese usuario no vea. Las tablas, las filas y las consultas corren en transacciones de solo lectura. Solo escribe cuando confirmás una consulta que modifica la base.
 
 ## SQL desde tu agente
 
-Para correr SQL, usá tu cliente favorito con el [acceso externo](/postgres/conexion#acceso-externo), o pedíselo a tu agente:
+Tu agente corre SQL con estas herramientas:
 
 - `list_tables` lista tablas y vistas con filas y tamaño.
 - `query_postgres` corre una consulta de lectura y devuelve hasta 200 filas en JSON. Con `write: true` corre cualquier sentencia en una transacción, con 30 segundos como máximo, y pide `confirm` con el nombre de la base.

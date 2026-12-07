@@ -21,7 +21,7 @@ sidebar:
 
 ## Your data [#tus-datos]
 
-- **Postgres without superuser access for you or the explorer.** Your `app` user owns its database but is not a superuser. The console explorer connects with that same user, in read-only transactions.
+- **Postgres without superuser access for you or the explorer.** Your `app` user owns its database but is not a superuser. The console explorer connects with that same user, in read-only transactions, and only writes when you confirm a SQL query that changes the database.
 - **Redis without admin commands.** The `default` user can't run `CONFIG`, `ACL`, `SHUTDOWN`, or other admin commands.
 - **Backups under your control.** You schedule [Postgres backups](/postgres/backups) to an Olimpia bucket or to your own S3, with the frequency and retention you choose.
 - **Resources capped per service.** Every app, database, and Redis instance runs with its own memory and CPU ceiling, so one service cannot starve the others.

@@ -20,7 +20,7 @@ sidebar:
 
 ## Tus datos
 
-- **Postgres sin superusuario para vos ni para el explorador.** Tu usuario `app` es dueño de su base pero no superusuario. El explorador de la consola se conecta con ese mismo usuario, en transacciones de solo lectura.
+- **Postgres sin superusuario para vos ni para el explorador.** Tu usuario `app` es dueño de su base pero no superusuario. El explorador de la consola se conecta con ese mismo usuario, en transacciones de solo lectura, y solo escribe cuando confirmás una consulta SQL que modifica la base.
 - **Redis sin comandos de administración.** El usuario `default` no puede usar `CONFIG`, `ACL`, `SHUTDOWN` ni otros comandos de administración.
 - **Backups bajo tu control.** Programás [backups de Postgres](/postgres/backups) en un bucket de Olimpia o en tu propio S3, con la frecuencia y la retención que elijas.
 - **Recursos acotados por servicio.** Cada app, base e instancia de Redis corre con su propio techo de memoria y CPU, así un servicio no deja sin recursos a los demás.

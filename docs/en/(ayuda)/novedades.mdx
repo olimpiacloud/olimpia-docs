@@ -6,6 +6,7 @@ sidebar:
 ---
 ## December 2026 [#2026-12]
 
+- **SQL in the console** (December 7): the search field in the **Data** tab also runs SQL, and asks for confirmation before it changes the database. See [Data explorer](/postgres/explorador#sql).
 - **Postgres extensions** (December 5): new databases include pgvector and a catalog of 37 extensions, such as pg_cron, PostGIS, h3, pg_partman, and pg_stat_statements, which you turn on when you create the database, from the **Extensions** tab, or with `list_extensions` and `set_extension`. See [Extensions](/postgres/extensiones).
 - **Logical replication** (December 5): a replication user, publications, and slots that survive failovers, to send changes from your tables to Datastream, Debezium, Fivetran, or Airbyte. See [Replication](/postgres/replicacion).
 - **Clients without SNI** (December 5): databases with external access also accept tools that don't send SNI, such as Datastream, AWS DMS, or old JDBC drivers, at `db.olimpia.cc` with the `app.pg-<id>` user. See [Connection](/postgres/conexion#clientes-sin-sni).
