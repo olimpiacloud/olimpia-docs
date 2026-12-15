@@ -46,16 +46,12 @@ export function family(product: Product) {
       mode: "system" as const,
       fonts: {
         display: {
-          name: "Redaction 10",
-          fallback: "serif",
-          variants: [
-            { src: "public/fonts/redaction-10-latin-400-normal.woff2", weight: 400, style: "normal" },
-            { src: "public/fonts/redaction-10-latin-700-normal.woff2", weight: 700, style: "normal" },
-            { src: "public/fonts/redaction-10-latin-400-italic.woff2", weight: 400, style: "italic" },
-          ],
+          name: "Geist Pixel",
+          fallback: "mono",
+          variants: [{ src: "public/fonts/geist-pixel-square.woff2", weight: "100..900", style: "normal" }],
         },
-        body: { name: "Commissioner", weights: ["100..900"] },
-        mono: "jetbrains-mono",
+        body: "geist",
+        mono: "geist-mono",
       },
     },
     navigation: {
