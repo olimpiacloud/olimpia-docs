@@ -1,0 +1,39 @@
+---
+title: Buenos Aires, red y seguridad
+description: Dónde corren tus apps, cómo llega el tráfico y cómo se protege.
+sidebar:
+  label: Infraestructura
+---
+
+## Buenos Aires
+
+La región se llama EZE. Tus apps, tus Postgres y tus Redis corren y guardan sus datos ahí. Los buckets son globales, para que los archivos lleguen rápido a cualquier lado.
+
+Cada proyecto corre en un servidor y tiene una copia al día en cada uno de los otros. Si ese servidor se cae, el proyecto pasa a otro.
+
+## Red privada [#red-privada]
+
+Las apps llegan a sus bases por una red interna, sin salir a internet y sin configurar TLS. Cada base tiene dos direcciones:
+
+| | Interna | Pública |
+| --- | --- | --- |
+| La usan | Tus apps en Olimpia | Tu compu, otra nube |
+| Está | Siempre activa | Apagada hasta que la habilitás |
+| TLS | No hace falta | Obligatorio |
+
+## Cómo llega el tráfico
+
+La web entra por [Olimpia CDN](/apps/cdn), que filtra ataques antes de que lleguen a la región. Los servidores solo aceptan tráfico que viene de ahí.
+
+Las conexiones externas a las bases entran por un proxy con protección anti-DDoS y límites por IP.
+
+## Tus secretos
+
+- Las variables se guardan cifradas.
+- De tus sesiones y tokens guardamos solo un hash.
+- Cada bucket y cada dominio de email tiene su propia key.
+- Las contraseñas y las keys se rotan con un clic.
+
+## Reportar una vulnerabilidad
+
+Escribinos a [hola@olimpia.dev](mailto:hola@olimpia.dev).

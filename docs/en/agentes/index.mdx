@@ -1,69 +1,90 @@
 ---
-title: Olimpia for agents
-description: >-
-  Run Olimpia from your agent. An MCP server with 44 tools to deploy code,
-  create databases, run SQL, configure domains, and read logs.
-sidebar:
-  label: Overview
-  icon: bot
+title: Connect your agent
+description: Your agent deploys, creates databases and reads logs for you.
 ---
-![A bronze gear mechanism next to a bust of Hermes, facing the Río de la Plata](/arte/home-agentes.webp)
 
-Olimpia is built to be run by people from the console **and** by agents from your editor or terminal. Connect Claude Code, Codex, Cursor, or any MCP client and ask it things like:
+Olimpia's MCP server is at `https://api.olimpia.dev/mcp`. The first time, olimpia.dev opens so you can authorize it with your session.
 
-- "Deploy this folder to Olimpia."
-- "Create a Postgres database for the `api` app and run the migrations."
-- "Why did the last deploy of `web` fail? Fix it."
-- "Point `app.miempresa.com` to the `web` app."
-
-The agent follows the same rules and permissions as the console: it can't do anything you can't do, and it asks you to confirm before deleting anything.
-
-## In three steps [#en-tres-pasos]
-
-<Steps>
-  <Step title="Connect the MCP server">
+<Tabs>
+  <Tab title="Claude Code">
     ```bash
     claude mcp add --transport http olimpia https://api.olimpia.dev/mcp
     ```
 
-    For other clients, see [Connect your agent](/agentes/conectar).
-  </Step>
-  <Step title="Authorize">
-    The first time, olimpia.dev opens so you can approve the connection with your session. You never give your password to the agent.
-  </Step>
-  <Step title="Install the skill (optional)">
+    Then run `/mcp`, choose `olimpia` and authorize.
+  </Tab>
+  <Tab title="Codex">
     ```bash
-    bunx skills add olimpiacloud/olimpia-skills
+    codex mcp add olimpia --url https://api.olimpia.dev/mcp
     ```
 
-    It teaches the agent the deploy flow, how to prepare each stack, and what to do when a build fails. See [Skill and plugin](/agentes/conectar#skill).
-  </Step>
-</Steps>
+    If the browser doesn't open, run `codex mcp login olimpia`.
+  </Tab>
+  <Tab title="Cursor">
+    ```json ~/.cursor/mcp.json
+    { "mcpServers": { "olimpia": { "url": "https://api.olimpia.dev/mcp" } } }
+    ```
 
-## What it can do [#qué-puede-hacer]
+    Authorize in **Settings → MCP**, where it says **Needs login**.
+  </Tab>
+  <Tab title="VS Code">
+    ```json .vscode/mcp.json
+    { "servers": { "olimpia": { "type": "http", "url": "https://api.olimpia.dev/mcp" } } }
+    ```
+  </Tab>
+  <Tab title="Windsurf">
+    ```json ~/.codeium/windsurf/mcp_config.json
+    { "mcpServers": { "olimpia": { "serverUrl": "https://api.olimpia.dev/mcp" } } }
+    ```
+  </Tab>
+  <Tab title="Claude">
+    In **Settings → Connectors → Add custom connector**, paste the server's URL and authorize.
+  </Tab>
+</Tabs>
 
-| To | Tools |
-| --- | --- |
-| Connect | `login` |
-| Discover | `list_projects`, `get_project`, `get_app`, `get_usage` |
-| Deploy | `create_app`, `get_upload_url`, `deploy`, `get_deployment`, `rollback`, `cancel_deployment` |
-| Templates | `list_templates`, `deploy_template` |
-| Configure | `update_app`, `get_env`, `set_env`, `create_project`, `create_environment` |
-| Data | `create_resource`, `connect_resource`, `get_connection`, `set_public_access`, `list_tables`, `query_postgres` |
-| Backups | `get_backups`, `set_backups`, `run_backup`, `disable_backups` |
-| Extensions and replication | `list_extensions`, `set_extension`, `get_replication`, `set_replication`, `create_publication`, `drop_publication`, `drop_replication_slot` |
-| Domains | `add_domain`, `check_domain`, `remove_domain` |
-| Observe | `get_logs`, `get_analytics`, `get_deployment` |
-| Costs | `estimate_cost` |
-| Delete | `delete_app`, `delete_resource`, `delete_environment` |
+To try it, ask: "what projects do I have on Olimpia?".
 
-Full reference in [Tools](/agentes/herramientas).
+## Skill
 
-## Server details [#datos-del-servidor]
+The server gives it tools. The [skill](https://github.com/olimpiacloud/olimpia-skills) teaches it to use them: how to prepare each stack, in what order to deploy and what to do when a build fails.
+
+```bash
+bunx skills add olimpiacloud/olimpia-skills
+```
+
+In Claude Code, the plugin brings the skill and the server together:
+
+```txt
+/plugin marketplace add olimpiacloud/olimpia-skills
+/plugin install olimpia@olimpia
+```
+
+With the plugin, the agent gives you a link and you hand it the 8-character code Olimpia shows you.
+
+## Over SSH or in a container
+
+The plugin works without a browser on that machine. Without the plugin:
+
+```bash
+claude mcp login olimpia --no-browser
+```
+
+Open the URL on your computer, approve, and paste the code where it asks for the callback URL.
+
+## In CI [#ci-y-tokens]
+
+Where nobody is around to authorize, use a [token](/en/cuenta/api#tokens):
+
+```bash
+claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \
+  --header "Authorization: Bearer $OLIMPIA_TOKEN"
+claude -p "Check the latest deploy of the web app on Olimpia and, if it failed, explain why."
+```
+
+## These docs, for your agent [#docs-para-agentes]
 
 | | |
 | --- | --- |
-| URL | `https://api.olimpia.dev/mcp` |
-| Transport | Streamable HTTP, stateless |
-| Authorization | OAuth 2.1 with PKCE, dynamic registration, and CIMD; or `Authorization: Bearer` with a personal token |
-| Discovery | `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` |
+| [`/llms.txt`](https://docs.olimpia.dev/llms.txt) | The index |
+| [`/llms-full.txt`](https://docs.olimpia.dev/llms-full.txt) | Everything in one file |
+| `/<page>.md` | One page, like [`/en/apps/github.md`](https://docs.olimpia.dev/en/apps/github.md) |

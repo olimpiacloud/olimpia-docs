@@ -1,0 +1,37 @@
+---
+title: Redis
+description: Persistent Redis 8 for caching, sessions and queues.
+---
+
+In **Databases**, choose Redis and click **Create instance**. Add it in your app's [variables](/en/apps/variables) and Olimpia sets `REDIS_URL`. It's included in Hobby and Pro.
+
+```js
+import { Queue, Worker } from "bullmq";
+import Redis from "ioredis";
+
+const connection = new Redis(process.env.REDIS_URL, { maxRetriesPerRequest: null });
+const emails = new Queue("emails", { connection });
+new Worker("emails", async (job) => send(job.data), { connection });
+```
+
+## Memory
+
+It holds up to 1 GB and never deletes keys to make room. At the limit it rejects writes, and reads keep working. That's what a queue needs; for anything you use as a cache, set an expiry with `EX`.
+
+Data is saved to disk and survives a restart.
+
+## From outside
+
+In **Connection**, click **Allow external connections**. The URL starts with `rediss://`, with a double s, because TLS is required.
+
+```bash
+redis-cli -u "rediss://default:<password>@rd-<id>.db.olimpia.cc:6379" ping
+```
+
+## Change the password
+
+**Rotate password** restarts the instance for a few seconds and drops open connections. Then update `REDIS_URL` and deploy.
+
+## Limits
+
+Up to 10 instances, each with 2 GB of memory and 2 vCPU. Admin commands, such as `CONFIG` and `ACL`, are disabled.

@@ -1,0 +1,46 @@
+---
+title: CDN
+description: Tus apps se sirven desde el punto más cercano a cada visitante.
+---
+
+Cada app usa Olimpia CDN en su subdominio y en sus dominios propios. La pestaña **CDN** muestra los pedidos, el tráfico y las diez rutas que más llegan a tu app sin pasar por la caché.
+
+## Qué se guarda
+
+- **Archivos estáticos**: imágenes, JS, CSS y fuentes, con el `Cache-Control` de tu app.
+- **Páginas iguales para todos**: las estáticas de Next, los archivos HTML y las que marques con `s-maxage`.
+
+```txt
+Cache-Control: public, s-maxage=60
+```
+
+Las respuestas de tu API siempre llegan a tu app.
+
+## Caché de páginas
+
+Después de cada deploy, Olimpia prueba tu portada y algunos enlaces. Si son iguales para todos, prende la caché de páginas. Cada deploy la borra.
+
+Podés prenderla o apagarla en **Cachear páginas**. Desde ahí queda como la dejes.
+
+No se guarda:
+
+- Un pedido con `Authorization` o con cookies, salvo las de Google Analytics, Google Ads, Meta y PostHog.
+- Una respuesta con `Set-Cookie`, `no-store`, `no-cache` o `private`.
+- Una respuesta con `Vary` distinto del idioma o de las cabeceras de Next.
+
+:::warning
+No uses `s-maxage` en una página con datos de un usuario. Si tu app cambia según el país sin avisarlo en `Vary`, apagá la caché de páginas.
+:::
+
+## Borrar la caché
+
+**Purgar todo** borra lo guardado en todos los dominios de la app. **Purgar prefijo** borra una ruta, como `/blog`. Son hasta 10 purgas cada 10 minutos por cuenta.
+
+Desde la [API](/cuenta/api):
+
+| | Ruta | |
+| --- | --- | --- |
+| `GET` | `/apps/cdn?project={id}&period=day` | Tráfico de cada app. `day` o `week`. |
+| `GET` | `/apps/{id}/cdn?period=day` | Detalle de una app. |
+| `PUT` | `/apps/{id}/cdn` | `{"cache": true}` |
+| `POST` | `/apps/{id}/cdn/purge` | Todo, o `{"prefix": "/blog"}`. |

@@ -1,70 +1,34 @@
 ---
 title: Deploy from GitHub
-description: >-
-  Automatic CI/CD. Connect a repository and every push to your branch builds and
-  publishes on its own, with no downtime.
+description: Every push to your branch is built and published with no downtime.
 sidebar:
   label: From GitHub
-  icon: git-branch
 ---
-Connect a GitHub repository and Olimpia takes care of the rest: every push to the branch you chose triggers a build and a zero-downtime deploy. You don't need to write a workflow or store tokens in GitHub.
 
-```txt
-git push ──▶ GitHub avisa a Olimpia ──▶ build ──▶ deploy sin cortes ──▶ online
-```
+## Connect a repository
 
-## Connect GitHub [#conectar-github]
+1. In **Apps → New app**, click **Connect GitHub** and choose the account and repositories. Olimpia only asks to read the code.
+2. Choose the repository and branch.
+3. If you need to, adjust the **Root directory**, **Dockerfile** and **Port**.
 
-<Steps>
-  <Step title="Instalá la GitHub App de Olimpia">
-    In **Apps → New app**, click **Connect GitHub**. GitHub asks you to choose the account or organization and which repositories Olimpia can access. It only requests read permission on the code.
-  </Step>
-  <Step title="Elegí repositorio y rama">
-    The console lists the repositories you have access to. Choose one and the branch you want to deploy, for example `main`.
-  </Step>
-  <Step title="Ajustá el build si hace falta">
-    - **Root folder**: for monorepos, the app's folder (`apps/web`).
-    - **Dockerfile**: the path inside the root folder, if you want to build with Docker.
-    - **Port**: the port your app listens on.
-  </Step>
-  <Step title="Creá la app">
-    Olimpia builds the latest commit on the branch and publishes it. From then on, every push deploys automatically.
-  </Step>
-</Steps>
+Olimpia deploys the latest commit, then every push. Private repositories work the same way.
 
-## How automatic deploys work [#cómo-funciona-el-deploy-automático]
-
-- **One push, one deploy.** Every push to the configured branch queues a deploy of that commit. It appears in the history with the source **Push**.
-- **No long queues.** Each app has only one deploy in progress at a time. If several pushes arrive in a row, the ones still waiting in the queue are canceled and the latest one is built.
-- **No downtime.** The new version starts before the previous one is shut down. If the new container fails to start, the existing one keeps running.
-- **Private repos.** They work the same way: the GitHub App has access to the repositories you chose when you installed it.
-
-You can turn off automatic deploys in **Settings**. With automatic deploys off, you deploy whenever you want with **Deploy**, and Olimpia builds the latest commit on the branch.
+If several pushes arrive in a row, the last one is built. To deploy by hand, turn off **Automatic deploys** in **Settings**.
 
 ## Monorepos
 
-Create one app for each service in the repository, all pointing to the same repo with a different **Root folder**:
+Create one app per service, all with the same repository and a different **Root directory**: `apps/web`, `apps/api`.
 
-| App | Root folder |
-| --- | --- |
-| `web` | `apps/web` |
-| `api` | `apps/api` |
-| `worker` | `apps/worker` |
+In **Watch paths**, list the folders each app cares about, for example `apps/web, packages/ui`. A push that touches none of them doesn't redeploy it.
 
-If a service needs files outside its folder (shared workspace packages), leave the root folder empty and use a `Dockerfile` at the root of the repository.
+If the service uses packages outside its folder, leave the root directory empty and put a `Dockerfile` at the root of the repository.
 
-To keep a push from redeploying every app in the repository, set **Watch paths** in each app's **Settings** (for example `apps/web, packages/ui`): a push only redeploys the app when it touches one of those paths. When empty, every push redeploys.
+## Change access
 
-## Permissions and access [#permisos-y-acceso]
+On GitHub, go to **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. Of the repositories you enabled, you see the ones your GitHub user can read.
 
-- Olimpia only sees the repositories you enabled in the GitHub App, and of those, only the ones your GitHub user can read.
-- To add or remove repositories, change the installation from GitHub (**Settings → Applications → Installed GitHub Apps → Olimpia → Configure**). Changes are picked up automatically.
-- If you sign in to Olimpia with email, connect your GitHub account once so the repository list stays up to date.
+If you sign in to Olimpia with email, link GitHub once to keep the list up to date.
 
-## Rollback
+## Run tests first
 
-If a deploy breaks something, open **Deploys**, choose a previous version, and click **Roll back to this version**. Olimpia reuses the image it already built, so the rollback takes seconds. See [Deploys and rollbacks](/apps/deploys).
-
-:::tip[Need tests before deploying?]
-If you want to run your tests in GitHub Actions and deploy only when they pass, use an app with uploaded code and trigger it from your workflow. See [Deploy from your own CI](/apps/ci-propio).
-:::
+Use an app with [uploaded code](/en/apps/subir-codigo#from-your-ci) and deploy it from your pipeline once the tests pass.

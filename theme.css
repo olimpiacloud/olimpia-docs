@@ -9,72 +9,46 @@
   --blume-foreground: #0e1726;
   --blume-muted: #f1f4f8;
   --blume-muted-foreground: #56627a;
-  --blume-border: #dfe3ea;
+  --blume-border: #e1e4e9;
   --blume-accent: #1d63d8;
   --blume-accent-foreground: #ffffff;
   --blume-action: #0e1726;
   --blume-action-foreground: #ffffff;
   --blume-code-background: #f1f4f8;
   --blume-radius: 0.25rem;
-  --olimpia-card: #ffffff;
-  --olimpia-egeo: #2f7fe8;
-  --olimpia-olivo: #2e9e6b;
-  --olimpia-tinta: #0e1726;
-  --olimpia-pergamino: #ffffff;
 }
 
 :root[data-theme="dark"] {
-  --blume-background: #070b16;
+  --blume-background: #0c0f16;
   --blume-foreground: #eaf0fb;
-  --blume-muted: #151e33;
-  --blume-muted-foreground: #93a0bb;
-  --blume-border: #222c44;
+  --blume-muted: #1c2230;
+  --blume-muted-foreground: #9ba7bf;
+  --blume-border: #242a36;
   --blume-accent: #6aa8ff;
-  --blume-accent-foreground: #070b16;
+  --blume-accent-foreground: #0c0f16;
   --blume-action: #eaf0fb;
-  --blume-action-foreground: #070b16;
-  --blume-code-background: #0e1526;
-  --olimpia-card: #0e1526;
-  --olimpia-egeo: #6aa8ff;
-  --olimpia-olivo: #58c492;
-}
-
-img[src^="/arte/"] {
-  image-rendering: pixelated;
-}
-
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  --blume-action-foreground: #0c0f16;
+  --blume-code-background: #151a25;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--olimpia-egeo) 25%, transparent);
+  background: color-mix(in oklab, #2f7fe8 25%, transparent);
 }
 
-@keyframes olimpia-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(4px);
-  }
+h1,
+h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @keyframes olimpia-enter {
-    from {
-      opacity: 0;
-    }
-  }
+.prose h3 {
+  font-family: var(--blume-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
-header a[href="/"] > span.truncate,
-header a[href="/en"] > span.truncate,
-header a[href="/es"] > span.truncate {
+[data-blume-header] a:has(> span.truncate) > span.truncate {
   font-family: "Departure Mono", ui-monospace, monospace;
   font-size: 22px;
   font-weight: 400;
@@ -83,46 +57,187 @@ header a[href="/es"] > span.truncate {
   text-transform: uppercase;
 }
 
-header a[href="/"] > span:first-child > svg,
-header a[href="/en"] > span:first-child > svg,
-header a[href="/es"] > span:first-child > svg {
+[data-blume-header] a:has(> span.truncate) > span:first-child > svg {
   height: 2rem;
   width: 2rem;
+}
+
+[data-blume-header] a.bg-accent {
+  background: var(--blume-action);
+  color: var(--blume-action-foreground);
+}
+
+[data-blume-header] a.bg-accent svg {
+  display: none;
 }
 
 :root[data-theme="dark"] .olimpia-cielo {
   fill: #6aa8ff;
 }
 
-.family-brand {
-  display: inline-flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.6rem;
+[data-blume-scroll-top] {
+  display: none;
 }
 
-.family-by {
+aside,
+aside * {
+  scrollbar-width: none;
+}
+
+.home-sky {
+  position: relative;
+  height: 20rem;
+  margin-top: -4rem;
+  overflow: hidden;
+  background: url(/olimpo/cielo.webp) center -8rem / max(100%, 2048px) auto no-repeat #2f7fe8;
+  image-rendering: pixelated;
+  mask:
+    url(/olimpo/rasgado.webp) center bottom / 2880px 72px no-repeat,
+    linear-gradient(#000, #000) top / 100% calc(100% - 71px) no-repeat;
+}
+
+:root[data-theme="dark"] .home-sky {
+  background:
+    url(/olimpo/estrellas.webp) 0 0 / 512px,
+    linear-gradient(rgb(5 9 24 / 0.9), rgb(12 22 58 / 0.8)),
+    url(/olimpo/cielo.webp) center -8rem / max(100%, 2048px) auto no-repeat #0a1230;
+}
+
+.home-sky img {
+  position: absolute;
+  top: 6rem;
+  right: max(2rem, calc(50% - 26rem));
+  max-width: none;
+}
+
+.home-intro,
+.home-index {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.home-intro {
+  padding-top: 2rem;
+}
+
+.home-intro h1 {
+  font-family: var(--blume-font-display);
+  font-size: clamp(2.2rem, 8vw, 3.3rem);
+  line-height: 1;
+}
+
+.home-intro p {
+  max-width: 30rem;
+  margin-top: 1.25rem;
   color: var(--blume-muted-foreground);
-  font-size: 0.8rem;
-  white-space: nowrap;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
-.family-badge {
-  display: inline-flex;
+.home-intro div {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  border: 1px solid color-mix(in oklab, var(--blume-accent) 55%, transparent);
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.home-pill {
+  display: inline-flex;
+  height: 2.75rem;
+  align-items: center;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--blume-accent) 14%, transparent);
-  color: var(--blume-accent);
-  padding: 0.1rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  background: var(--blume-action);
+  padding-inline: 1.25rem;
+  color: var(--blume-action-foreground);
+  transition: transform 150ms ease-out;
+}
+
+.home-pill:active {
+  transform: scale(0.97);
+}
+
+.home-link {
+  padding-block: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--blume-border);
+  text-underline-offset: 4px;
+}
+
+.home-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.home-index {
+  columns: 4 12rem;
+  column-gap: 2rem;
+  padding-block: 4rem 5rem;
+}
+
+.home-index section {
+  break-inside: avoid;
+  padding-bottom: 2.5rem;
+}
+
+.home-index h2 {
+  font-family: var(--blume-font-display);
+  font-size: 1.25rem;
+}
+
+.home-index ul {
+  margin-top: 0.5rem;
+}
+
+.home-index a {
+  display: block;
+  padding-block: 0.3rem;
+  color: var(--blume-muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.home-index a:hover {
+  color: var(--blume-foreground);
 }
 
 @media (max-width: 40rem) {
-  .family-by {
+  .home-sky {
+    height: 15rem;
+  }
+
+  [data-blume-header] a.bg-accent {
     display: none;
   }
+}
+
+.prose h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+[data-blume-callout] {
+  border-color: var(--blume-border);
+  background: var(--blume-muted);
+}
+
+[data-blume-callout] svg {
+  color: var(--blume-accent);
+}
+
+.prose > pre[data-language]:not([data-title]) {
+  padding-block: 1rem;
+}
+
+.prose > pre[data-language]:not([data-title])::before,
+.prose > pre[data-language]:not([data-title])::after {
+  content: none;
+}
+
+.prose > pre[data-language]:not([data-title]) > code {
+  padding-right: 3.25rem;
 }

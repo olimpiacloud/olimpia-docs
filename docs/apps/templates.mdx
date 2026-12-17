@@ -1,73 +1,44 @@
 ---
 title: Templates
-description: Herramientas open source como n8n, cal.com o Infisical, listas para deployar con su base y sus secretos configurados.
-sidebar:
-  icon: layout-grid
+description: Herramientas open source como n8n, cal.com o Metabase, con su base y sus claves listas.
 ---
 
-Un template es una herramienta open source que ya viene preparada para Olimpia: la imagen, el puerto, las variables de entorno y, si las necesita, una base Postgres y un Redis. No hay que leer la documentación de la herramienta para levantarla.
+En **Apps → Nueva app → Templates**, buscá la herramienta, elegí un nombre y desplegá. Olimpia crea la app, la base Postgres y el Redis si los necesita, y genera las claves.
 
-<Steps>
-  <Step title="Buscá el template">
-    En **Apps → Nueva app**, elegí **Templates** y buscá por nombre, uso o etiqueta: `n8n`, `analytics`, `wiki`.
-  </Step>
-  <Step title="Elegí el nombre">
-    Es también el subdominio: `n8n` queda en `https://n8n.olimpia.cc`. Si el template usa Postgres o Redis, se llaman igual que la app.
-  </Step>
-  <Step title="Deployá">
-    Olimpia crea las bases, genera las claves, carga las variables y arranca el primer deploy. Lo seguís en vivo en **Deploys**.
-  </Step>
-</Steps>
+Después es una app más, con sus [variables](/apps/variables), [dominios](/apps/dominios) y [logs](/apps/logs-y-metricas).
 
-## El catálogo
+El catálogo reúne herramientas que corren en un solo contenedor. Las que necesitan disco persistente o varios contenedores todavía no entran.
 
-El catálogo reúne herramientas open source que corren como **una sola app** en Olimpia (un contenedor web que guarda sus datos en Postgres, en Redis o en ningún lado), algunas con ajustes preparados por Olimpia. Cada tarjeta muestra si el template usa Postgres o Redis.
+## Antes de usarlos
 
-Si la herramienta que buscás no está, probablemente necesita disco persistente, varios contenedores o archivos de configuración montados, algo que las apps de Olimpia todavía no soportan.
+- El primer arranque puede tardar unos minutos si corre migraciones. Se ve en **Logs**.
+- Si cambiás el subdominio o agregás un dominio propio, actualizá las variables que tienen la URL vieja.
+- Para actualizar, tocá **Deployar**. Para otra versión, cambiá la imagen en **Configuración**.
 
-## Qué se crea
+## n8n
 
-- **Una app** con la imagen del template, como cualquier [imagen de Docker](/apps/docker).
-- **Una base Postgres y un Redis** en el mismo proyecto, si el template los necesita, ya conectados a la app por la [red interna](/plataforma/red-interna). Reemplazan a los que traía la herramienta, así tenés backups, explorador de datos y métricas como en cualquier base de Olimpia.
-- **Las variables de entorno**: las claves secretas se generan al azar para cada app, en el formato que espera la herramienta, y las URLs usan el subdominio de la app. Las ves y las cambiás en [Variables](/apps/variables).
-
-Después del primer deploy es una app más: podés cambiarle variables, agregarle [dominios propios](/apps/dominios), ver sus [logs](/apps/logs-y-metricas) o volver a un deploy anterior.
-
-:::tip
-Algunas herramientas corren migraciones en el primer arranque y tardan unos minutos en responder. El avance se ve en **Logs**.
-:::
-
-## Templates preparados por Olimpia
-
-### n8n
-
-Abrí la URL y creá la cuenta de dueño. Los workflows, las credenciales y los archivos que procesan se guardan en Postgres, así que sobreviven a cada deploy. Los webhooks usan la URL de la app (`N8N_WEBHOOK_URL`).
+Abrí la URL y creá la cuenta de dueño. Los workflows, las credenciales y los archivos quedan en Postgres.
 
 :::warning
-No cambies ni borres `N8N_ENCRYPTION_KEY`: con esa clave n8n cifra las credenciales guardadas, y sin ella no las puede volver a leer.
+No cambies `N8N_ENCRYPTION_KEY`. Sin esa clave, n8n no puede leer las credenciales guardadas.
 :::
 
-### Centrifugo
+## Umami
 
-El panel de admin está en la URL de la app, con la contraseña de `CENTRIFUGO_ADMIN_PASSWORD`.
+Entrá con `admin` y `umami`, y cambiá la contraseña.
 
-- Tu backend publica con la API HTTP en `/api/*`, mandando `CENTRIFUGO_HTTP_API_KEY` en el header `X-API-Key`.
-- Los clientes se conectan a `wss://<subdominio>.olimpia.cc/connection/websocket` con un JWT firmado con `CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY`.
-- `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` viene en `*`. Conviene cambiarlo por el origen de tu frontend, por ejemplo `https://miapp.com` (si son varios, separados por espacios).
+## Metabase
 
-Corre con el motor en memoria, pensado para una sola instancia. Si necesitás historial persistente, creá un [Redis](/redis) y cargá `CENTRIFUGO_ENGINE_TYPE=redis` y `CENTRIFUGO_ENGINE_REDIS_ADDRESS` con su URL interna.
+El primer arranque tarda unos minutos. Para consultar una base de Olimpia, usá el host interno que muestra su pestaña **Conexión**.
 
-### Umami
+## Centrifugo
 
-El usuario inicial es `admin` con contraseña `umami`. Cambiala apenas entres.
+El panel está en la URL de la app, con la contraseña de `CENTRIFUGO_ADMIN_PASSWORD`.
 
-### Metabase
+| | |
+| --- | --- |
+| Publicar | `/api/*`, con `CENTRIFUGO_HTTP_API_KEY` en el header `X-API-Key` |
+| Conectarse | `wss://<subdominio>.olimpia.cc/connection/websocket`, con un JWT firmado con `CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY` |
+| Orígenes | `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` viene en `*`. Poné el de tu frontend. |
 
-El primer arranque corre las migraciones de Metabase y tarda unos minutos. Después, el asistente te pide crear la cuenta de admin. Para consultar una base de Olimpia desde Metabase, usá su host interno, que está en la pestaña **Conexión** de la base.
-
-## Para tener en cuenta
-
-- **Las variables se completan una sola vez**, al crear la app. Si después cambiás el subdominio o pasás a usar un dominio propio, actualizá a mano las que tienen la URL vieja.
-- **Los usuarios iniciales** suelen venir en variables como `ADMIN_EMAIL` y `ADMIN_PASSWORD`. Los emails generados son `admin@example.com`; cambialos desde la herramienta después de entrar.
-- **Para actualizar**, tocá **Deployar**: Olimpia vuelve a descargar el tag del template. Si preferís otra versión, cambiá la imagen en **Configuración**.
-- **Desde tu agente**, `list_templates` busca en el catálogo y `deploy_template` hace todo lo de arriba. Ver [herramientas](/agentes/herramientas#templates).
+Guarda el historial en memoria. Para conservarlo, creá un [Redis](/redis) y cargá `CENTRIFUGO_ENGINE_TYPE=redis` y `CENTRIFUGO_ENGINE_REDIS_ADDRESS`.

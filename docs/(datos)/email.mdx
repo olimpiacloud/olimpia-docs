@@ -1,0 +1,67 @@
+---
+title: Email
+description: Emails transaccionales desde tu propio dominio.
+---
+
+Está incluido en Hobby y Pro.
+
+## Verificar el dominio
+
+1. En **Email**, tocá **Agregar dominio**. Conviene un subdominio, como `mail.tuempresa.com`, para cuidar la reputación del correo de tu equipo.
+2. Cargá en tu DNS los registros que muestra la consola: DKIM, SPF, `MX` y, si podés, DMARC.
+3. Tocá **Verificar**. Puede tardar unos minutos.
+
+Después agregá el dominio en las [variables](/apps/variables) de tu app y desplegá.
+
+## Enviar
+
+```js
+await fetch(`${process.env.EMAIL_API_URL}/v1/emails`, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.EMAIL_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    from: `Tienda <hola@${process.env.EMAIL_DOMAIN}>`,
+    to: "cliente@example.com",
+    subject: "Tu pedido está en camino",
+    html: "<p>Llega mañana.</p>",
+  }),
+});
+```
+
+Responde `{ "emailId": "..." }`.
+
+| Campo | |
+| --- | --- |
+| `from` | Una dirección del dominio, con nombre opcional. |
+| `to`, `cc`, `bcc` | Uno o varios, hasta 50 en total. |
+| `subject` | El asunto. |
+| `html`, `text` | Al menos uno. Con los dos, llega mejor. |
+| `replyTo`, `headers` | Opcionales. |
+| `attachments` | `[{ filename, content }]`, en base64. |
+
+`POST /v1/emails/batch` recibe un array de hasta 100 emails. `GET /v1/emails/{emailId}` devuelve sus eventos: enviado, entregado, abierto, rebotado.
+
+## Errores
+
+Responden `{ "error": { "code", "message" } }`.
+
+| | |
+| --- | --- |
+| `400` | Falta un campo, sobra uno o hay demasiados destinatarios. |
+| `401` | La key falta o no es válida. |
+| `403` | El `from` es de otro dominio, o el dominio está sin verificar o suspendido. |
+| `429` | Llegaste al cupo del mes. |
+| `502` | El envío no respondió. Reintentá más tarde. |
+
+## Límites
+
+Son 3.000 destinatarios por mes por equipo.
+
+Si en 7 días mandás 50 emails o más y rebota más del 10 %, o más del 0,3 % se marca como spam, el dominio se suspende. Para reactivarlo, escribinos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
+
+## La key
+
+Solo manda desde su dominio. Si se filtra, rotala desde el detalle del dominio y redesplegá las apps que la usan, que ya tienen la nueva cargada.

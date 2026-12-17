@@ -1,82 +1,40 @@
 ---
 title: Connection
-description: >-
-  Connect to your database from your apps over the internal network, or from
-  anywhere over TLS with external access.
-sidebar:
-  icon: plug
+description: Over the private network from your apps, or over TLS from outside.
 ---
-The **Connection** tab for each database has everything you need: the connection URL, the internal URL, host, port, database, user, and password. **Copy as .env** copies everything, ready to paste.
 
-## From your apps [#desde-tus-apps]
+The **Connection** tab has the URLs and the password.
 
-Use the internal URL. Olimpia puts this URL in `DATABASE_URL` when you connect the database to an app:
+## From your apps
 
-```txt
-postgresql://app:<contraseña>@<host-interno>:5432/app
-```
-
-It doesn't need TLS or extra parameters, and its traffic never goes over the internet.
-
-## External access [#acceso-externo]
-
-By default, the database only accepts connections from your apps on Olimpia. To connect from your computer, a BI tool, or an app on another cloud, click **Allow external connections**. The public URL looks like this:
+Use the internal URL, the one Olimpia sets in `DATABASE_URL`. It doesn't need TLS and only works inside Olimpia.
 
 ```txt
-postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require
+postgresql://app:<password>@<internal-host>:5432/app
 ```
 
-<Tabs>
-  <Tab title="psql">
-    ```bash
-    psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
-    ```
-  </Tab>
-  <Tab title="Node">
-    ```js
-    import postgres from "postgres";
+## From outside
 
-    const sql = postgres(process.env.DATABASE_URL, { ssl: "require" });
-    ```
-  </Tab>
-  <Tab title="Python">
-    ```python
-    import os
-    import psycopg
+Click **Allow external connections** and use the public URL:
 
-    conn = psycopg.connect(os.environ["DATABASE_URL"])
-    ```
-  </Tab>
-</Tabs>
+```bash
+psql "postgresql://app:<password>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
+```
 
-### Requirements [#requisitos]
+TLS is required. The client has to send SNI, as libpq 14 or newer and current drivers do.
 
-- **TLS is required**, with `sslmode=require`. Connections without TLS are dropped.
-- **SNI.** Olimpia routes each connection by its hostname, so your client must send SNI. libpq 14 or newer (`psql`, `pg_dump`) does this, and so do current drivers for Node, Python, Go, Java, and Rust. If yours doesn't, use the [URL for clients without SNI](#clientes-sin-sni).
-- A connection that doesn't authenticate within 10 seconds is dropped.
+When you're done, click **Block external connections**. Your apps stay connected.
 
-:::tip
-When you no longer need it, click **Block external connections**. Your apps stay connected over the internal network.
-:::
+## Clients without SNI
 
-## Clients without SNI [#clientes-sin-sni]
-
-Some tools don't send the hostname in TLS: old JDBC drivers, Google Datastream, AWS DMS, and several BI tools. For them, a database with external access has a second URL, **Connection URL for clients without SNI**, in the **Connection** tab:
+Datastream, AWS DMS and some older JDBC drivers don't send the host name. For those, use the shared host and add the database id to the user:
 
 ```txt
-postgresql://app.pg-<id>:<contraseña>@db.olimpia.cc:5432/app?sslmode=require
+postgresql://app.pg-<id>:<password>@db.olimpia.cc:5432/app?sslmode=require
 ```
 
-It's the same database, with the same port and password. Only the host and the user change: the host is `db.olimpia.cc` for every database, and the user carries the database id after a dot. For [replication](/postgres/replicacion), the user is `cdc.pg-<id>`.
+If the tool won't let you change the user, leave `app` and pass `options=olimpia=pg-<id>`. It also works with `sslmode=verify-full`.
 
-If your tool doesn't let you change the user, keep `app` and pass the id in `options`: `options=olimpia=pg-<id>` (in a URL, `options=olimpia%3Dpg-<id>`).
+## Change the password
 
-TLS is still required: a connection without TLS is refused with an error that asks for `sslmode=require`. The certificate for `db.olimpia.cc` is valid, so `sslmode=verify-full` works too.
-
-## Rotate the password [#rotar-la-contraseña]
-
-**Rotate password** generates a new password, and the old one stops working immediately. Update `DATABASE_URL` in your apps (from **Variables**, by adding the database again) and deploy.
-
-## From your agent [#desde-tu-agente]
-
-`get_connection` returns the internal URL, the public URL, and the one for clients without SNI (`public_url_without_sni`). `set_public_access` turns external access on or off. See [Tools](/agentes/herramientas).
+**Rotate password** generates a new one, and the old one stops working right away. Add the database to your apps' variables again and deploy.

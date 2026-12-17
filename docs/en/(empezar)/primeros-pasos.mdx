@@ -1,70 +1,44 @@
 ---
-title: Getting started
-description: >-
-  Create your account, deploy your first app from GitHub, and connect a Postgres
-  database in five minutes.
-sidebar:
-  icon: rocket
+title: Quickstart
+description: From a GitHub repository to an app online with its own Postgres.
 ---
-You'll end up with an app online at `https://<tu-app>.olimpia.cc`, with HTTPS, connected to a Postgres database over the internal network, and redeploying automatically on every push.
 
-:::tip[Want your agent to do it?]
-Connect Claude Code, Codex, or Cursor and ask it to "deploy this folder to Olimpia". The guide is in [Connect your agent](/agentes/conectar).
-:::
+Rather skip the console? [Connect your agent](/en/agentes) and ask it to "deploy this folder to Olimpia".
 
-<Steps>
-  <Step title="Create your account">
-    Go to [olimpia.dev/signup](https://olimpia.dev/signup) and sign up with GitHub or with your email. With an email, we send you a link to confirm it and choose a password. No card is required.
+## 1. Create your account
 
-    When you sign in, you already have a project called `personal`. Use it to get started: one app and one Postgres database fit in the [Free plan](/cuenta/facturacion#plan-free).
-  </Step>
-  <Step title="Connect GitHub">
-    In **Apps → New app**, choose **Connect GitHub**. GitHub opens so you can install the Olimpia GitHub App: choose the account or organization and which repositories it can access. Olimpia only asks for read access to your code.
-  </Step>
-  <Step title="Choose the repository">
-    Select the repository and branch. If your app lives in a subfolder of a monorepo, fill in **Root folder** (for example `apps/web`).
+Sign up at [olimpia.dev/signup](https://olimpia.dev/signup) with GitHub or your email. You start with one project, `personal`.
 
-    Olimpia detects the language with [Railpack](/apps/builds): Node, Bun, Deno, Python, Go, Rust, PHP, Ruby, Java, Elixir, or a static site. If there's a `Dockerfile`, it uses that.
-  </Step>
-  <Step title="Check the port">
-    Your app must listen on `0.0.0.0` and on the port in the `PORT` variable (3000 by default). If it listens on a different port, set it in **Port**.
+## 2. Prepare the app
 
-    ```js server.js
-    app.listen(process.env.PORT || 3000, "0.0.0.0");
-    ```
-  </Step>
-  <Step title="Deploy">
-    Confirm and watch the build live. The first one usually takes between one and four minutes. When the status changes to **Online**, your app responds at `https://<subdominio>.olimpia.cc`.
-  </Step>
-  <Step title="Create a Postgres database">
-    In **Postgres → Create database**, choose a name. In a few seconds you have Postgres 18 ready, with a generated username and password.
-  </Step>
-  <Step title="Connect it to your app">
-    In your app, open **Variables** and add the project's database: Olimpia sets `DATABASE_URL` to the internal URL. Save and click **Deploy** to apply the change.
+It has to listen on `0.0.0.0` and on the port in the `PORT` variable.
 
-    ```js db.js
-    import postgres from "postgres";
+```js server.js
+app.listen(process.env.PORT || 3000, "0.0.0.0");
+```
 
-    export const sql = postgres(process.env.DATABASE_URL);
-    ```
-  </Step>
-</Steps>
+## 3. Deploy
 
-Done. From now on, every push to the branch you chose triggers a build and a zero-downtime deploy.
+1. In **Apps → New app**, click **Connect GitHub** and choose which repositories Olimpia can access. It only asks to read them.
+2. Choose the repository and branch. In a monorepo, fill in **Root directory**, for example `apps/web`.
+3. Confirm. The first build usually takes one to four minutes.
 
-## Next steps [#siguientes-pasos]
+Once it says **Online**, your app answers at `https://<subdomain>.olimpia.cc`. Every push to that branch deploys it again.
 
-<CardGroup cols={2}>
-  <Card title="Use your domain" href="/apps/dominios" icon="globe">
-    Add a CNAME and a TXT record, and Olimpia issues the HTTPS certificate.
-  </Card>
-  <Card title="Schedule backups" href="/postgres/backups" icon="archive-restore">
-    Automatic copies of your database in your own S3 bucket.
-  </Card>
-  <Card title="Environment variables" href="/apps/variables" icon="key-round">
-    Encrypted secrets, available at build time and at runtime.
-  </Card>
-  <Card title="If something fails" href="/apps/problemas" icon="life-buoy">
-    The most common errors and how to fix them.
-  </Card>
-</CardGroup>
+## 4. Add a database
+
+1. In **Databases**, choose Postgres and click **Create database**.
+2. In your app, open **Variables** and add the database. Olimpia fills in `DATABASE_URL`.
+3. Click **Deploy** to apply the change.
+
+```js db.js
+import postgres from "postgres";
+
+export const sql = postgres(process.env.DATABASE_URL);
+```
+
+## What's next
+
+- [Use your own domain](/en/apps/dominios)
+- [Schedule backups](/en/postgres/backups). A new database doesn't come with them set up.
+- [Fix a failed deploy](/en/apps/problemas)

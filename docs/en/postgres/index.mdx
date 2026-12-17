@@ -1,90 +1,46 @@
 ---
 title: Postgres
-description: >-
-  Managed Postgres 18, ready in seconds, connected to your apps over the
-  internal network, with backups in your own S3.
+description: Postgres 18 on the same network as your apps.
 sidebar:
-  label: Introduction
-  icon: database
+  label: Create a database
 ---
-An Olimpia Postgres database is a full Postgres 18 instance with its own user and password. It is created in seconds, and your apps connect to it over the [internal network](/plataforma/red-interna) without any TLS setup.
 
-## Create a database [#crear-una-base]
+In **Databases**, choose Postgres and click **Create database**. In seconds you have an `app` database with its `app` user and a generated password.
 
-<Steps>
-  <Step title="Open Postgres">
-    In the console, go to **Postgres → Create database**.
-  </Step>
-  <Step title="Choose a name">
-    Use 3 to 63 characters: lowercase letters, numbers, and hyphens. The user and password are generated automatically.
-  </Step>
-  <Step title="Choose extensions (optional)">
-    Check the ones you already know you'll use, such as `vector`, `pg_cron`, or `postgis`. They are created with the database, and you can turn any extension on or off later from the [Extensions](/postgres/extensiones) tab.
-  </Step>
-  <Step title="Connect it to your app">
-    In the app, open **Variables** and add the database. Olimpia sets `DATABASE_URL`. Deploy to apply the change.
-  </Step>
-</Steps>
+To use it, add it in your app's [variables](/en/apps/variables). Any Postgres ORM or driver works with `DATABASE_URL`.
 
-## What's included [#qué-incluye]
-
-- **Postgres 18**, with the `app` database and the `app` user, which owns the database.
-- **[37 extensions](/postgres/extensiones)** ready to turn on, including pgvector, pg_cron, PostGIS, h3, pg_partman, and pg_stat_statements, with no superuser needed.
-- **[Logical replication](/postgres/replicacion)** to send changes from your tables to Datastream, Debezium, Fivetran, or Airbyte.
-- **Internal connection** for your apps and [optional external access](/postgres/conexion#acceso-externo) over TLS.
-- **[Data explorer](/postgres/explorador)** to view tables and rows from the console.
-- **[Scheduled backups](/postgres/backups)** to an Olimpia bucket or to your own S3.
-- **[Logs and metrics](/postgres/logs-y-metricas)**: errors, slow queries, CPU, memory, connections, and transactions per second.
-- **Disk billed by usage.** You don't pick a disk size: Olimpia measures what the database takes up every minute and bills per GB.
-
-## What you can and can't do [#lo-que-podés-y-no-podés-hacer]
-
-The `app` user owns its database but is not a superuser:
-
-| You can | You can't |
-| --- | --- |
-| Create tables, indexes, views, functions, and schemas | Use `ALTER SYSTEM` or change the server configuration |
-| Turn on any extension in the [catalog](/postgres/extensiones), and create trusted ones (`pgcrypto`, `citext`, `pg_trgm`…) yourself with `CREATE EXTENSION` | Install extensions outside the catalog, such as ones that run commands, read files, or make HTTP requests from the database |
-| Schedule jobs with `pg_cron` and create publications for [logical replication](/postgres/replicacion) | Create other superusers |
-| Run migrations with any ORM | Create replication slots: the [`cdc` user](/postgres/replicacion) creates them |
-
-## Limits [#límites]
-
-| Limit | Value |
-| --- | --- |
-| Memory | 8 GB per database (512 MB on Free). |
-| CPU | 4 vCPU per database (1 on Free). |
-| Connections | 20 at the same time with the `app` user, plus 10 for the `cdc` [replication user](/postgres/replicacion). |
-| `pg_cron` jobs | 4 running at the same time. |
-
-If several apps share a database, split the connections across their pools: for example, a maximum of 8 in the API and 3 in a worker. Prices are in [Pricing and billing](/cuenta/facturacion).
-
-## Embeddings with pgvector [#embeddings-con-pgvector]
-
-Turn on `vector` when you create the database or from the **Extensions** tab, and use it in your migrations:
-
-```sql
-CREATE TABLE documentos (id bigserial PRIMARY KEY, texto text, embedding vector(1536));
-```
-
-From your agent, `create_resource` with `extensions: ["vector"]` creates the database with the extension already on. If your database was created before December 5, 2026, see [Older databases](/postgres/extensiones#bases-anteriores).
-
-## With your ORM [#con-tu-orm]
-
-`DATABASE_URL` works as is with Prisma, Drizzle, Knex, TypeORM, SQLAlchemy, Django, Ecto, sqlx, and any Postgres driver.
-
-:::warning[Migrations on startup]
-The build runs on separate machines and can't reach your database. Run migrations when the app starts:
-
-```json package.json
-{
-  "scripts": {
-    "start": "prisma migrate deploy && node server.js"
-  }
-}
-```
+:::warning
+A new database has no backups until you [schedule them](/en/postgres/backups).
 :::
 
-## Delete a database [#borrar-una-base]
+## Permissions
 
-Use the database's actions menu. This deletes the database and all its data, and it can't be undone. The console asks you to type the name to confirm. Backups already in your S3 are not affected.
+`app` owns the database and isn't a superuser. It can create tables, functions, schemas and publications, and turn on the [extensions](/en/postgres/extensiones) in the catalog. It can't change the server's configuration or create superusers.
+
+## Browse the data
+
+The **Data** tab lists tables and views, and lets you search and filter rows. The search box also runs SQL: type the query and press Enter.
+
+- A read shows up to 200 rows and has 8 seconds.
+- A write asks for confirmation, runs in a transaction and has 30 seconds.
+
+## Logs and metrics
+
+**Logs** shows errors, warnings and queries that take more than a second. Add `?application_name=api` to the connection URL to know which app sent each one.
+
+**Metrics** keeps 7 days of CPU, memory, disk, connections and transactions.
+
+## Limits
+
+| | Free | Hobby and Pro |
+| --- | --- | --- |
+| Databases | 1 | 10 |
+| Memory | 512 MB | 8 GB |
+| CPU | 1 vCPU | 4 vCPU |
+| Connections for `app` | 20 | 20 |
+
+If several apps share the database, split the 20 connections across their pools. The disk has no fixed size: you pay for what it takes up.
+
+## Delete
+
+This deletes the database and its data for good. The backups in your bucket stay.

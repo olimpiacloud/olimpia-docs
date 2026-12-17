@@ -6,13 +6,13 @@ Documentación de [Olimpia](https://olimpia.dev), publicada en [docs.olimpia.dev
 
 ```bash
 bun install
-bun run dev
+bun run dev --host 127.0.0.1
 ```
 
-El sitio queda en http://localhost:4321. Para el build estático (`dist/`):
+El sitio queda en http://localhost:4321. Antes de desplegar:
 
 ```bash
-bun run build
+bunx blume build --isolated
 bunx blume validate
 ```
 
@@ -20,23 +20,15 @@ bunx blume validate
 
 | Ruta | Qué hay |
 | --- | --- |
-| `pages/index.astro` | Home, con las pestañas "Para humanos" y "Para agentes". |
-| `docs/` | Contenido en MDX. Cada carpeta es un grupo del sidebar, ordenado por su `meta.ts`. |
-| `docs/agentes/` | Pestaña "Para agentes" (MCP, skill, herramientas, prompts). |
-| `docs/proximamente/` | Módulos todavía no habilitados en Olimpia. |
-| `public/arte/` | Ilustraciones en dither estilo cómic (tinta, celeste y blanco). Salen de las acuarelas de `art-src/` con `uv run --with pillow --with numpy python scripts/comic.py art-src public/arte`. |
-| `blume.config.ts` y `theme.css` | Configuración y estética (paleta y tipografías de olimpia.dev). |
+| `docs/` | Contenido en español. Cada carpeta es un grupo del menú, ordenado por su `meta.ts`. |
+| `docs/en/` | Lo mismo en inglés, con los mismos nombres de archivo. |
+| `components/Home.astro` | Portada: una franja de cielo y el índice, que sale del menú. |
+| `blume.config.ts` | Configuración y redirecciones de las rutas viejas. |
+| `theme.css` | Paleta y tipografías de olimpia.dev. |
+| `public/olimpo/` | Arte copiado de `olimpia-cloud/apps/web/public/art/olimpo`. |
 
-Cuando un módulo de `docs/proximamente/` se habilita en Olimpia, su página se mueve a su propia sección y se le saca el badge `Pronto`.
-
-## Para agentes
-
-El build genera `llms.txt`, `llms-full.txt`, `skill.md` y el Markdown de cada página (`/<ruta>.md`).
+El build genera `llms.txt`, `llms-full.txt` y el Markdown de cada página (`/<ruta>.md`).
 
 ## Deploy
 
-El sitio corre en Olimpia: proyecto `olimpia-internal`, app `docs` (`https://docs-1078.olimpia.cc`), construida con el `Dockerfile` (Blume + Caddy sirviendo `dist/`).
-
-`docs.olimpia.dev` es un dominio propio de esa app.
-
-Para desplegar una versión nueva, subí el código a la app `docs` (desde tu agente: "desplegá esta carpeta en la app docs de olimpia-internal").
+Un push no despliega. El sitio es la app `docs` del proyecto `olimpia-internal` en Olimpia, construida con el `Dockerfile`. Para publicar, subí la carpeta a esa app: "desplegá esta carpeta en la app docs de olimpia-internal".

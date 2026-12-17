@@ -1,53 +1,35 @@
 ---
-title: Logs y métricas
-description: El log de cada build, los logs de tu app en vivo, las métricas de CPU, memoria y disco de los últimos 7 días y las visitas reales de tu web.
+title: Logs, métricas y visitas
+description: Qué escribe tu app, cuánto consume y quién la visita.
 sidebar:
-  icon: activity
+  label: Logs y métricas
 ---
 
-## Logs del build
+## Logs
 
-Cada deploy guarda su log de build. Mientras construye lo ves en vivo; cuando termina, queda en el historial durante 30 días. Si un build falla, el final del log suele decir por qué: un comando de inicio que falta, un error de TypeScript, un lockfile desactualizado. Ver [Si algo falla](/apps/problemas).
+**Logs** muestra lo que la app escribe en stdout y stderr, en vivo. La sección **Logs** del proyecto junta las de todas sus apps.
 
-## Logs de la app
+| Filtro | Muestra |
+| --- | --- |
+| `level:error` | Solo errores |
+| `service:api` | Una app |
+| `http.status_code:>=500` | Pedidos que fallaron |
+| `-healthcheck` | Todo menos esa palabra |
 
-La pestaña **Logs** muestra lo que tu app escribe en stdout y stderr, en vivo y con búsqueda. Para que aparezcan, tu app tiene que escribir sus logs ahí, no en archivos.
-
-La sección **Logs** del proyecto junta las líneas de todas sus apps en un solo lugar. Filtrá con `level:error`, `service:api` o `-healthcheck`, mirá los picos junto a los deploys y abrí cada línea con sus atributos.
+Si escribís JSON en una línea, cada campo se puede filtrar:
 
 ```js
 console.log(JSON.stringify({ level: "info", msg: "pedido creado", id }));
 ```
 
-:::tip
-Logs en una línea de JSON son más fáciles de buscar y filtrar.
-:::
+El log de cada build queda 30 días en el historial de deploys.
 
 ## Métricas
 
-La pestaña **Métricas** mide tu app cada minuto y guarda 7 días:
-
-| Métrica | Qué mide |
-| --- | --- |
-| **CPU** | Uso de CPU. 100 % equivale a 1 vCPU. |
-| **Memoria** | RSS y caché activa e inactiva. |
-| **IOPS** | Lecturas y escrituras de disco. |
-
-Elegí el período: última hora, 24 horas o 7 días.
+CPU, memoria y disco, medidos cada minuto y guardados 7 días. En CPU, 100 % es 1 vCPU.
 
 ## Analytics
 
-La pestaña **Analytics** muestra las visitas reales de tu web, medidas en el navegador de cada visitante en todas las páginas HTML de tu subdominio y tus dominios propios. No hace falta instalar nada ni agregar un script: se mide sola, sin cookies.
+Visitas, páginas, orígenes, países, dispositivos y Core Web Vitals, medidos en el navegador de tus visitantes. Funciona sin cookies y sin agregar un script.
 
-| Dato | Qué es |
-| --- | --- |
-| **Visitas** | Entradas a tu web desde otro sitio o escribiendo la dirección. |
-| **Páginas vistas** | Cada página cargada, también al navegar dentro de tu web. |
-| **Páginas, orígenes, países, dispositivos y navegadores** | Lo más visto, de dónde llegan (*Directo* es sin referencia), desde qué países y con qué equipos. |
-| **LCP, INP y CLS** | Core Web Vitals (percentil 75): cuánto tarda en verse lo principal, cuánto tarda en responder a un clic y cuánto se mueve la página al cargar. En verde, bien; en amarillo, mejorable; en rojo, malo. |
-
-Elegí el período: 24 horas, 7 días o 30 días. Los datos llegan con unos minutos de demora. Solo se miden las respuestas HTML que carga un navegador: una API o un webhook no suman visitas.
-
-## Desde tu agente
-
-Tu agente puede leer los logs con `get_logs`, las visitas y los Web Vitals con `get_analytics`, y el estado de cada deploy, con el final del log de build, con `get_deployment`. Ver [Herramientas](/agentes/herramientas).
+Cuenta las páginas HTML de tu subdominio y de tus dominios propios. Los datos llegan con unos minutos de demora.

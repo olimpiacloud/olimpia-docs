@@ -1,54 +1,35 @@
 ---
 title: Dominios
-description: Tu app responde en un subdominio de olimpia.cc y en hasta 10 dominios propios, con certificado HTTPS automático.
-sidebar:
-  icon: globe
+description: Cada app tiene un subdominio de olimpia.cc y hasta 10 dominios propios, con HTTPS.
 ---
 
-## Tu subdominio de Olimpia
+## Agregar tu dominio
 
-Cada app responde en `https://<subdominio>.olimpia.cc`, con HTTPS incluido. Por defecto el subdominio es el nombre de la app; lo cambiás en **Configuración**.
+1. En **Configuración → Dominios**, tocá **Agregar dominio** y escribilo, por ejemplo `app.tuempresa.com`.
+2. Creá en tu proveedor de DNS los dos registros que te muestra la consola.
+3. Esperá. Olimpia revisa cada 30 segundos, aunque cierres la página, y emite el certificado.
 
-:::warning
-Al cambiar el subdominio, la dirección anterior deja de responder en el momento.
-:::
+| Tipo | Nombre | Valor |
+| --- | --- | --- |
+| `CNAME` | `app` | `domains.olimpia.cc` |
+| `TXT` | `_olimpia.app` | El que indica la consola |
 
-Si tu app solo usa dominios propios, podés desactivar el subdominio de Olimpia desde **Configuración → Dominios**: la app deja de responder ahí, el subdominio queda reservado para vos y lo restaurás cuando quieras.
+El `TXT` prueba que el dominio es tuyo. Sin él no se emite el certificado ni llega tráfico.
 
-## Agregar un dominio propio
+## Migrar sin cortes
 
-<Steps>
-  <Step title="Agregá el dominio">
-    En **Configuración → Dominios**, tocá **Agregar dominio** y escribí el dominio o subdominio, por ejemplo `app.tuempresa.com`.
-  </Step>
-  <Step title="Cargá los registros DNS">
-    La consola te muestra los registros a crear en tu proveedor de DNS:
+Si el dominio ya tiene tráfico, cargá primero el `TXT`. Cuando se verifica, la consola puede darte otro `TXT` para emitir el certificado antes de mover el `CNAME`.
 
-    | Tipo | Nombre | Valor |
-    | --- | --- | --- |
-    | `CNAME` | `app` | `domains.olimpia.cc` |
-    | `TXT` | `_olimpia.app` | (el que indique la consola) |
+## Dominio raíz
 
-    El `TXT` de `_olimpia` es obligatorio: prueba que el dominio es tuyo. Hasta que Olimpia lo ve, no emite el certificado ni le manda tráfico a tu app. Alcanza con que lo vea una vez.
+Para usar `tuempresa.com`, tu proveedor tiene que aceptar un `CNAME` en la raíz (lo llaman *CNAME flattening* o `ALIAS`). Si no, usá `www` y redirigí la raíz.
 
-    Si estás migrando un dominio que ya tiene tráfico, cargá primero ese `TXT`. Una vez verificado, la consola puede mostrarte otro `TXT`, opcional, para validar el certificado antes de apuntar el `CNAME`.
-  </Step>
-  <Step title="Esperá la verificación">
-    Olimpia revisa el DNS cada 30 segundos, aunque cierres la página. Cuando ve el `TXT` y el `CNAME` apunta bien, emite el certificado HTTPS; suele tardar unos minutos. El dominio pasa por **Esperando DNS → Emitiendo certificado → Activo**.
-  </Step>
-</Steps>
+## Tu subdominio
 
-## Dominios raíz
-
-Para usar un dominio raíz (`tuempresa.com`), tu proveedor de DNS tiene que permitir un `CNAME` en la raíz, con **CNAME flattening** o un registro **ALIAS**. Cloudflare, DNSimple y otros lo soportan. Si tu proveedor no, usá `www.tuempresa.com` y redirigí la raíz hacia ahí.
+Se cambia en **Configuración**, y la dirección anterior deja de responder en el momento. Si solo usás dominios propios, podés desactivarlo; queda reservado para vos.
 
 ## Reglas
 
-- Hasta **10 dominios** por app.
-- Un dominio no puede estar en dos apps a la vez.
-- Un dominio que no se verifica en **7 días** se quita solo, para que nadie reserve dominios ajenos.
-- Si la app todavía no tiene un deploy online, el dominio queda en **Espera el primer deploy**.
-
-## Quitar un dominio
-
-**Quitar dominio** deja de servir la app en ese dominio al instante. Podés volver a agregarlo cuando quieras. Acordate de borrar también el registro DNS.
+- Un dominio no puede estar en dos apps.
+- Si no se verifica en 7 días, se quita solo.
+- Si la app no tiene un deploy online, el dominio espera al primero.

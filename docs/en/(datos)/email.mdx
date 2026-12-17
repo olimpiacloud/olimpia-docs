@@ -1,0 +1,67 @@
+---
+title: Email
+description: Transactional email from your own domain.
+---
+
+It's included in Hobby and Pro.
+
+## Verify the domain
+
+1. In **Email**, click **Add domain**. A subdomain such as `mail.yourcompany.com` protects the reputation of your team's mail.
+2. Add the records the console shows to your DNS: DKIM, SPF, `MX` and, if you can, DMARC.
+3. Click **Verify**. It can take a few minutes.
+
+Then add the domain in your app's [variables](/en/apps/variables) and deploy.
+
+## Send
+
+```js
+await fetch(`${process.env.EMAIL_API_URL}/v1/emails`, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.EMAIL_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    from: `Store <hello@${process.env.EMAIL_DOMAIN}>`,
+    to: "customer@example.com",
+    subject: "Your order is on its way",
+    html: "<p>It arrives tomorrow.</p>",
+  }),
+});
+```
+
+It answers `{ "emailId": "..." }`.
+
+| Field | |
+| --- | --- |
+| `from` | An address on the domain, with an optional name. |
+| `to`, `cc`, `bcc` | One or more, up to 50 in total. |
+| `subject` | The subject. |
+| `html`, `text` | At least one. With both, delivery is better. |
+| `replyTo`, `headers` | Optional. |
+| `attachments` | `[{ filename, content }]`, in base64. |
+
+`POST /v1/emails/batch` takes an array of up to 100 emails. `GET /v1/emails/{emailId}` returns its events: sent, delivered, opened, bounced.
+
+## Errors
+
+They answer `{ "error": { "code", "message" } }`.
+
+| | |
+| --- | --- |
+| `400` | A field is missing or unknown, or there are too many recipients. |
+| `401` | The key is missing or isn't valid. |
+| `403` | The `from` is on another domain, or the domain is unverified or suspended. |
+| `429` | You reached the month's quota. |
+| `502` | Sending didn't respond. Try again later. |
+
+## Limits
+
+You get 3,000 recipients a month per team.
+
+If in 7 days you send 50 emails or more and over 10% bounce, or over 0.3% are marked as spam, the domain is suspended. To get it back, write to [hola@olimpia.dev](mailto:hola@olimpia.dev).
+
+## The key
+
+It only sends from its own domain. If it leaks, rotate it in the domain's page and redeploy the apps that use it, which already have the new one set.

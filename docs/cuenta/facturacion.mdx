@@ -1,85 +1,52 @@
 ---
-title: Precios y facturación
-description: Los planes de Olimpia, el precio de cada recurso y dónde ves tu uso, tu plan y tus facturas en la consola.
-sidebar:
-  label: Precios y facturación
-  icon: credit-card
+title: Precios
+description: Pagás lo que tus servicios usan, medido cada minuto.
 ---
-
-Empezás gratis, sin tarjeta. En los planes pagos, Olimpia cobra por el uso real de tus servicios: la memoria, la CPU y el disco que usan de verdad, medidos por minuto, no lo que reservan. Un servicio apagado no cuesta nada. Hobby y Pro traen uso incluido, y los precios están en dólares, más impuestos.
 
 ## Planes
 
 | | Free | Hobby | Pro |
 | --- | --- | --- | --- |
-| **Precio** | USD 0, sin tarjeta | USD 5 por mes | USD 20 por mes |
-| **Uso incluido** | Lo que entra en sus topes | USD 5 por mes | USD 20 por mes |
+| **Precio por mes** | USD 0, sin tarjeta | USD 5 | USD 20 |
+| **Uso incluido** | Lo que entra en sus topes | USD 5 | USD 20 |
 | **Proyectos** | 1 | 20 | 20 |
-| **Apps** | 1 de 512 MB | 20 de hasta 4 GB | 20 de hasta 4 GB |
-| **Postgres** | 1 de 512 MB | 10 de hasta 8 GB | 10 de hasta 8 GB |
-| **Buckets** | 1, hasta 1 GB | 10, sin tope de espacio | 10, sin tope de espacio |
-| **Redis** | No | 10 | 10 |
-| **Dominios de email** | No | 10 | 10 |
-| **Soporte** | — | Por email | Prioritario, en un día hábil |
+| **Apps** | 1 de 512 MB | 20 de 4 GB | 20 de 4 GB |
+| **Postgres** | 1 de 512 MB | 10 de 8 GB | 10 de 8 GB |
+| **Buckets** | 1 de 1 GB | 10 sin tope | 10 sin tope |
+| **Redis** | | 10 de 2 GB | 10 de 2 GB |
+| **Dominios de email** | | 10 | 10 |
+| **Soporte** | | Email | Prioritario, en un día hábil |
 
-### Plan Free [#plan-free]
+En Hobby y Pro pagás el plan, y solo si usás más de lo incluido, la diferencia. Con Hobby, si usás USD 3 pagás 5, y si usás USD 8 pagás 8. Lo que no usás no pasa al mes siguiente.
 
-- **No vence y no se cobra.** Toda cuenta nueva empieza en Free.
-- **Si tenés varios equipos en Free**, tus apps, bases y buckets se cuentan entre todos.
-- **Si llegás a un tope**, lo que ya creaste sigue funcionando. Para crear más, elegí Hobby o Pro.
-- **Si el bucket pasa 1 GB**, deja de aceptar archivos nuevos. Podés seguir leyendo y borrando, y vuelve a aceptar subidas a los pocos minutos de bajar de 1 GB o de elegir un plan.
-- **Cuando elegís Hobby o Pro**, tu app y tu base pasan a los límites del plan en un minuto, sin reiniciarse.
-- **Si un plan termina**, no se borra ni se apaga nada. La app toma el tamaño de Free en su próximo deploy, y los buckets que sumen más de 1 GB dejan de aceptar archivos nuevos.
+Los precios están en dólares, más impuestos.
 
-### Hobby y Pro [#hobby-y-pro]
+## Uso
 
-- Lo que pase del uso incluido se paga por uso. Con Hobby, si usás USD 3 pagás 5; si usás USD 8, pagás 8.
-- El uso incluido no se acumula de un mes al otro.
-- Los dos planes tienen las mismas funciones.
-
-## Precios del uso
-
-| Recurso | Precio |
+| | |
 | --- | --- |
-| **Memoria** | USD 10 por GB por mes |
-| **CPU** | USD 20 por vCPU por mes |
-| **Disco de Postgres** | USD 0,25 por GB por mes |
-| **Buckets** | USD 0,03 por GB por mes |
-| **Email** | USD 0,50 cada 1.000 destinatarios |
+| Memoria | USD 10 por GB por mes |
+| CPU | USD 20 por vCPU por mes |
+| Disco de Postgres | USD 0,25 por GB por mes |
+| Buckets | USD 0,03 por GB por mes |
+| Email | USD 0,50 cada 1.000 destinatarios |
 
-- **Postgres y Redis se cobran igual que una app**: su memoria y su CPU, y en Postgres también el disco que ocupa la base. No hay tamaños fijos de base.
-- **La memoria se mide sin la caché de archivos**, y la CPU es la que tus servicios usan, no la que tienen disponible.
-- **No se cobran** los builds, los certificados HTTPS, los dominios propios, los logs, las métricas ni el servidor MCP.
+Se mide el consumo real de cada servicio. La memoria no cuenta la caché de archivos.
 
-Un ejemplo: una app y una base que en promedio usan 0,5 GB de memoria y 0,1 vCPU entre las dos, con 2 GB en Postgres, suman USD 5 + USD 2 + USD 0,50 = USD 7,50 de uso por mes. En Hobby pagás USD 7,50; en Pro, USD 20.
+Los builds, los certificados, los dominios, los logs, las métricas y el servidor MCP no se cobran. El tráfico de salida tiene precio (USD 0,05 por GB) y todavía no se cobra.
 
-## En la consola
+**Un ejemplo.** Una app y un Postgres que juntos promedian 0,5 GB de memoria y 0,1 vCPU, con 2 GB de disco, usan USD 7,50 por mes. En Hobby pagás 7,50 y en Pro, 20.
 
-**Cuenta → Facturación** muestra:
+## Plan Free
 
-- **Tu plan**: cuánto cuesta, cuándo se renueva y **Administrar suscripción y facturas**, que abre el portal de pagos para cambiar la tarjeta, cambiar o cancelar el plan y bajar tus facturas. Un plan cancelado sigue activo hasta el final del período.
-- **Elegí un plan**, si estás en Free: Hobby o Pro. Te lleva al pago y volvés a la consola con el plan activo.
-- **Uso de este período**: memoria, CPU, disco, buckets y emails enviados, con lo usado contra lo incluido y el estimado a pagar.
-- **Consumo por proyecto**: lo que usó cada proyecto en cada mes, a precio de lista. El email se cuenta por cuenta, no por proyecto.
+No vence. Si tenés varios equipos en Free, los topes se cuentan entre todos.
 
-## Lo que todavía no está
+Al llegar a un tope, lo que ya creaste sigue funcionando y no podés crear más. Al pasar a Hobby o Pro, tu app y tu base crecen en un minuto, sin reiniciarse.
 
-- **El tope de gasto** todavía no se puede configurar.
-- **El tráfico de salida** (USD 0,05 por GB) todavía no se mide ni se cobra.
+Si un plan termina, no se borra ni se apaga nada. La app toma el tamaño de Free en su próximo deploy.
 
-## Límites
+## Facturas
 
-El precio depende del uso, pero cada servicio tiene un techo de recursos:
+En **Equipo → Facturación** ves el uso del período, el consumo por proyecto y el estimado a pagar. Desde ahí cambiás la tarjeta o el plan y bajás las facturas. Si cancelás, el plan sigue activo hasta el final del período.
 
-| Servicio | Free | Hobby y Pro |
-| --- | --- | --- |
-| App | 512 MB y 1 vCPU | 4 GB y 4 vCPU |
-| Postgres | 512 MB y 1 vCPU | 8 GB y 4 vCPU |
-| Redis | — | 2 GB y 2 vCPU |
-
-## Desde tu agente
-
-- `get_usage` devuelve el plan de la cuenta y el uso actual de un proyecto.
-- `estimate_cost` simula el costo mensual de una configuración a partir de su uso promedio, y cuánto pagarías en Hobby y en Pro.
-
-Ver [Herramientas](/agentes/herramientas#costos).
+Todavía no se puede poner un tope de gasto.

@@ -1,39 +1,34 @@
 ---
-title: Proyectos
-description: Agrupá apps, bases y buckets por producto o cliente, con sus ambientes, y movelos entre proyectos sin recrearlos.
-sidebar:
-  icon: folders
+title: Proyectos y ambientes
+description: Un proyecto por producto o cliente, con producción y staging separados.
 ---
 
-Todo lo que creás en Olimpia vive dentro de un proyecto, en uno de sus [ambientes](/cuenta/ambientes): producción y hasta cuatro más, como staging. La consola recuerda el último que abriste y todo cuelga de su URL: `olimpia.dev/dashboard/<proyecto>/...`, o `<proyecto>.<ambiente>` fuera de producción.
+## Proyectos
 
-## Crear un proyecto
+Creá uno con **Nuevo proyecto**, en el selector de arriba del menú. Cambiarle el nombre solo cambia la URL de la consola.
 
-Desde el selector de proyectos, en la parte de arriba de la barra lateral, tocá **Nuevo proyecto**. El nombre aparece en la URL de la consola y lo podés cambiar cuando quieras sin afectar tus apps ni tus bases.
+Podés mover una app, una base o un bucket a otro proyecto desde sus acciones. Conserva sus datos, sus URLs y sus credenciales.
+
+Solo se borra un proyecto vacío, y nunca el último que te queda.
+
+## Ambientes
+
+Cada proyecto arranca con producción y puede sumar cuatro más. Lo que pasa en uno no toca a los otros.
+
+**Nuevo ambiente**, en la barra de arriba, copia los servicios del que estás viendo:
+
+| | La copia |
+| --- | --- |
+| Apps | Mismo código y configuración, con su propio subdominio y su primer deploy. |
+| Bases y buckets | Nuevos y vacíos, con otras credenciales. |
+| Variables | Las mismas. Las que apuntaban a una base o un bucket apuntan a su copia. |
+
+Los datos, los dominios propios y los backups no se copian.
+
+Las apps de GitHub siguen la misma rama. Para que staging siga otra, cambiala en **Configuración**.
+
+Borrar un ambiente borra todo lo que tiene adentro.
 
 ## Servidor
 
-Cada proyecto corre en un servidor de la [región Buenos Aires](/plataforma/buenos-aires), y sus apps y bases quedan juntas ahí. No tenés que hacer nada: Olimpia lo elige solo.
-
-Si querés elegirlo vos, está en **Configuración avanzada**, al crear el proyecto o una app. Solo se puede cambiar mientras el proyecto no tenga apps ni bases; después, para usar otro servidor, creá un proyecto nuevo. Los buckets no cuentan: su almacenamiento es global.
-
-## Ideas para organizarte
-
-Para separar producción de staging con las mismas apps, no hace falta otro proyecto: usá [ambientes](/cuenta/ambientes).
-
-| Proyecto | Para |
-| --- | --- |
-| `tienda`, `backoffice` | Un proyecto por producto. |
-| `cliente-acme` | Un proyecto por cliente, si sos una agencia. |
-
-## Mover recursos
-
-Podés mover una app, una base, una instancia de Redis o un bucket a otro proyecto o ambiente desde sus acciones. No se recrea nada: las URLs, los datos y las credenciales siguen iguales. El nombre tiene que estar libre en el proyecto de destino.
-
-## Vista del proyecto
-
-La página del proyecto muestra todos sus recursos y su estado: apps online, desplegando o con errores, y el uso de bases y buckets.
-
-## Borrar un proyecto
-
-Solo se puede borrar un proyecto vacío, en todos sus ambientes, y nunca el último que tenés. Mové o borrá sus recursos primero (borrar un ambiente que no sea producción se lleva todo lo suyo).
+Las apps y las bases de un proyecto corren juntas en un servidor de [Buenos Aires](/plataforma), que Olimpia elige. Para elegirlo vos, abrí **Configuración avanzada** al crear el proyecto. Se puede cambiar mientras no tenga apps ni bases.

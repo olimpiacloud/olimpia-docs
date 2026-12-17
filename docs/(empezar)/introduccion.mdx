@@ -1,58 +1,30 @@
 ---
 title: Introducción
-description: Qué es Olimpia, qué podés correr hoy y cómo está pensada para personas y para agentes.
-sidebar:
-  icon: compass
+description: Olimpia corre tus apps, tus bases y tus archivos en Buenos Aires.
 ---
 
-![Ruinas clásicas frente al Río de la Plata](/arte/banner.webp)
+Traés tu código, le conectás una base y queda online con HTTPS. Lo manejás desde la [consola](https://olimpia.dev/dashboard) o se lo pedís a [tu agente](/agentes).
 
-Olimpia es una plataforma cloud para correr tu producto en producción. Subís tu código, conectás una base de datos y en unos minutos tenés tu app online con HTTPS, corriendo en Buenos Aires.
+## Qué podés correr
 
-Todo vive dentro de **proyectos**: tus apps, tus bases Postgres, tus instancias de Redis y tus buckets. Los manejás desde la [consola](https://olimpia.dev/dashboard) o le pedís a tu agente que lo haga por vos, por MCP.
+| | |
+| --- | --- |
+| [Apps](/apps) | Webs, APIs y workers desde GitHub, una carpeta, una imagen de Docker o un template. |
+| [Postgres](/postgres) | Postgres 18 con 37 extensiones, backups y replicación lógica. |
+| [Redis](/redis) | Redis 8 persistente para caché, sesiones y colas. |
+| [Buckets](/buckets) | Archivos, con la API de S3. |
+| [Email](/email) | Emails transaccionales desde tu dominio. |
 
-## Qué podés correr hoy
+## Cómo se organiza
 
-<CardGroup cols={2}>
-  <Card title="Apps" href="/apps" icon="rocket">
-    Servicios web y APIs desde GitHub, desde una imagen de Docker, desde tu carpeta local o desde un template como n8n o cal.com. Deploy automático en cada push, sin cortes.
-  </Card>
-  <Card title="Postgres" href="/postgres" icon="database">
-    Postgres 18 administrado, con explorador de datos, logs, métricas y backups programados en tu propio S3.
-  </Card>
-  <Card title="Redis" href="/redis" icon="zap">
-    Redis 8 persistente para caché, sesiones y colas. Nunca borra claves por falta de memoria.
-  </Card>
-  <Card title="Buckets" href="/buckets" icon="archive">
-    Object storage compatible con S3, con credenciales propias por bucket. Tus SDKs de S3 funcionan sin cambios.
-  </Card>
-</CardGroup>
+Todo vive en un **proyecto**. Cada proyecto tiene [ambientes](/cuenta/proyectos#ambientes), como producción y staging, con sus propias apps, bases y buckets.
 
-Además, cada app tiene [Olimpia CDN](/cdn) y [Analytics](/apps/logs-y-metricas#analytics) sin instalar nada, y tus apps pueden mandar [email](/email) transaccional desde tu dominio.
+Las apps hablan con las bases por una [red privada](/plataforma#red-privada). Una base no acepta conexiones de internet hasta que vos lo habilitás.
 
-## Por qué Olimpia
+## Nombres
 
-- **Corre en Buenos Aires.** La región BUE está acá: tus datos quedan cerca de tus usuarios en Argentina. [Más sobre la región](/plataforma/buenos-aires).
-- **Red interna.** Tus apps llegan a sus bases por una red privada. Las bases no aceptan conexiones de afuera hasta que vos lo habilitás. [Cómo funciona](/plataforma/red-interna).
-- **CI/CD con GitHub.** Conectás un repositorio y cada push a la rama elegida se construye y se publica solo, sin downtime y con rollback en un clic. [Deploy desde GitHub](/apps/github).
-- **Backups en tu S3.** Programás copias de tus bases en AWS S3, Cloudflare R2, Backblaze B2, MinIO o cualquier servicio compatible. [Configurar backups](/postgres/backups).
-- **Hecha para agentes.** Olimpia tiene un servidor MCP con 44 herramientas. Claude Code, Codex, Cursor y cualquier cliente MCP pueden desplegar, consultar y depurar por vos. [Para agentes](/agentes).
-- **Sin cambiar tu código.** Postgres y Redis son los de siempre y los buckets hablan la API de S3. Tus drivers, ORMs y SDKs funcionan igual.
+Proyectos, apps, bases y buckets usan entre 3 y 63 caracteres: minúsculas, números y guiones, sin guion al principio ni al final.
 
-## Cómo seguir
+## Precio
 
-<Steps>
-  <Step title="Seguí los primeros pasos">
-    En [Primeros pasos](/primeros-pasos) creás tu cuenta, desplegás una app y le conectás una base.
-  </Step>
-  <Step title="Entendé los conceptos">
-    [Conceptos](/conceptos) explica proyectos, recursos, nombres y cómo se cobra.
-  </Step>
-  <Step title="Conectá tu agente">
-    Si trabajás con Claude Code, Codex o Cursor, [conectalo a Olimpia](/agentes/conectar) y pedile que despliegue por vos.
-  </Step>
-</Steps>
-
-:::note[Acceso anticipado]
-El registro está abierto: creá tu cuenta en [olimpia.dev/signup](https://olimpia.dev/signup). Si algo no funciona, escribinos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
-:::
+Empezás gratis y sin tarjeta, con una app, un Postgres y un bucket. Después pagás la memoria, la CPU y el disco que usás. Ver [Precios](/cuenta/facturacion).

@@ -1,0 +1,46 @@
+---
+title: CDN
+description: Your apps are served from the point closest to each visitor.
+---
+
+Every app uses Olimpia CDN on its subdomain and its own domains. The **CDN** tab shows requests, traffic and the ten paths that most often reach your app without going through the cache.
+
+## What gets cached
+
+- **Static files**: images, JS, CSS and fonts, with your app's `Cache-Control`.
+- **Pages that are the same for everyone**: static Next pages, HTML files and the ones you mark with `s-maxage`.
+
+```txt
+Cache-Control: public, s-maxage=60
+```
+
+Your API's responses always come from your app.
+
+## Page cache
+
+After each deploy, Olimpia tries your home page and some of its links. If they're the same for everyone, it turns the page cache on. Every deploy clears it.
+
+You can turn it on or off in **Cache pages**. From then on it stays the way you leave it.
+
+These aren't cached:
+
+- A request with `Authorization` or with cookies, other than those from Google Analytics, Google Ads, Meta and PostHog.
+- A response with `Set-Cookie`, `no-store`, `no-cache` or `private`.
+- A response whose `Vary` lists anything besides the language or Next's headers.
+
+:::warning
+Don't use `s-maxage` on a page with a user's data. If your app changes by country without saying so in `Vary`, turn the page cache off.
+:::
+
+## Clear the cache
+
+**Purge everything** clears what's stored on all of the app's domains. **Purge prefix** clears one path, such as `/blog`. You get up to 10 purges every 10 minutes per account.
+
+From the [API](/en/cuenta/api):
+
+| | Path | |
+| --- | --- | --- |
+| `GET` | `/apps/cdn?project={id}&period=day` | Traffic per app. `day` or `week`. |
+| `GET` | `/apps/{id}/cdn?period=day` | One app in detail. |
+| `PUT` | `/apps/{id}/cdn` | `{"cache": true}` |
+| `POST` | `/apps/{id}/cdn/purge` | Everything, or `{"prefix": "/blog"}`. |

@@ -1,70 +1,44 @@
 ---
 title: Upload your folder
-description: >-
-  Deploy code that isn't on GitHub by uploading a .tar.gz of your folder from
-  your agent, a script, or your CI.
-sidebar:
-  icon: folder-up
+description: Deploy code without GitHub, from your machine or your CI.
 ---
-An app with uploaded code isn't tied to any repository. You send a `.tar.gz` of your folder, and Olimpia builds and publishes it. Agents use this method by default. It is also the best option when you deploy from your own CI.
 
-:::tip
-The simplest way is to ask your agent: "deploy this folder to Olimpia". See [Connect your agent](/agentes/conectar).
-:::
+The shortest way is to ask [your agent](/en/agentes): "deploy this folder to Olimpia". With the API it takes four requests, and you need a [token](/en/cuenta/api#tokens) in `$OLIMPIA_TOKEN`.
 
-## The flow [#el-flujo]
+## With the API
 
-The examples use a [personal token](/cuenta/tokens) stored in `$OLIMPIA_TOKEN`.
+Create the app once. The project `id` comes from `GET /projects`.
 
-<Steps>
-  <Step title="Create the app">
-    You create apps with uploaded code from your agent or through the [API](/cuenta/api). To find your project's `id`, call `GET /projects`.
+```bash
+curl -fsS -X POST https://api.olimpia.dev/apps \
+  -H "Authorization: Bearer $OLIMPIA_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{"project_id": "<id>", "name": "my-api", "source": "upload", "port": 3000}'
+```
 
-    ```bash
-    curl -fsS -X POST -H "Authorization: Bearer $OLIMPIA_TOKEN" \
-      -H "content-type: application/json" \
-      -d '{"project_id": "<id del proyecto>", "name": "mi-api", "source": "upload", "port": 3000}' \
-      https://api.olimpia.dev/apps
-    ```
+Save the `id` from the response in `$APP_ID`. Then, on every deploy:
 
-    Save the `id` from the response in `$APP_ID`.
-  </Step>
-  <Step title="Request an upload URL">
-    Each upload uses a signed URL that expires after 15 minutes.
+```bash deploy.sh
+api=https://api.olimpia.dev
+auth="Authorization: Bearer $OLIMPIA_TOKEN"
 
-    ```bash
-    curl -fsS -X POST -H "Authorization: Bearer $OLIMPIA_TOKEN" \
-      https://api.olimpia.dev/apps/$APP_ID/source
-    ```
+upload=$(curl -fsS -X POST -H "$auth" "$api/apps/$APP_ID/source")
+git archive --format=tar.gz --prefix=src/ -o /tmp/src.tar.gz HEAD
+curl -fsS -X PUT -T /tmp/src.tar.gz "$(echo "$upload" | jq -r .upload_url)"
+curl -fsS -X POST -H "$auth" -H "content-type: application/json" \
+  -d "{\"source\": \"$(echo "$upload" | jq -r .key)\"}" \
+  "$api/apps/$APP_ID/deployments"
+```
 
-    The response includes `upload_url` and `key`.
-  </Step>
-  <Step title="Package and upload the folder">
-    From your project's root, with git:
+`git archive` uploads the latest commit. The upload URL expires after 15 minutes.
 
-    ```bash
-    git add -A && ref=$(git stash create)
-    git archive --format=tar.gz --prefix=src/ -o /tmp/src.tar.gz "${ref:-HEAD}"
-    curl -fsS -X PUT -T /tmp/src.tar.gz "$UPLOAD_URL"
-    ```
+## The file
 
-    This includes uncommitted changes and respects `.gitignore`. It doesn't create any commits or stashes.
-  </Step>
-  <Step title="Deploy">
-    ```bash
-    curl -fsS -X POST -H "Authorization: Bearer $OLIMPIA_TOKEN" \
-      -H "content-type: application/json" \
-      -d "{\"source\": \"$KEY\", \"message\": \"primer deploy\"}" \
-      https://api.olimpia.dev/apps/$APP_ID/deployments
-    ```
-  </Step>
-</Steps>
+- A `.tar.gz` of up to 300 MB.
+- Everything inside a single top-level folder, which is what `--prefix=src/` does.
+- Without `node_modules`, builds or `.env`.
 
-## Archive requirements [#requisitos-del-archivo]
-
-- A `.tar.gz` with all files inside **a single** top-level folder. This is why the example uses `--prefix=src/`.
-- Up to **300 MB**.
-- No `node_modules`, build folders, virtual environments, or `.env` files. If you don't use git, exclude them yourself:
+Without git:
 
 ```bash
 tar --exclude=node_modules --exclude=.git --exclude='.env*' --exclude=dist \
@@ -72,14 +46,40 @@ tar --exclude=node_modules --exclude=.git --exclude='.env*' --exclude=dist \
   -czf /tmp/src.tar.gz --transform 's,^\.,src,' .
 ```
 
-## Rebuild [#volver-a-construir]
+Olimpia keeps the last upload of each app. A deploy with no `source` rebuilds it, which is how you apply new variables.
 
-A deploy without `source` rebuilds the most recent upload. Use it to apply new environment variables without uploading the code again.
+## From your CI
 
-## Monorepos
+Store the token as a secret and the app `id` as a variable. With `deploy.sh` in your repository:
 
-Upload the entire repository and set the app's **Root folder** (for example, `apps/web`).
+```yaml .github/workflows/deploy.yml
+on:
+  push:
+    branches: [main]
 
-## Retention [#retención]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test
 
-Olimpia keeps the most recent upload for each app and deletes older uploads the next day. When you delete the app, all of its uploads are deleted.
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -e deploy.sh
+        env:
+          OLIMPIA_TOKEN: ${{ secrets.OLIMPIA_TOKEN }}
+          APP_ID: ${{ vars.OLIMPIA_APP_ID }}
+```
+
+The deploy request answers right away. To make the pipeline fail when the deploy fails, add this at the end of the script:
+
+```bash
+until status=$(curl -fsS -H "$auth" "$api/apps/$APP_ID/deployments" | jq -r '.[0].status')
+  [ "$status" = active ] || [ "$status" = failed ] || [ "$status" = canceled ]
+do sleep 10; done
+[ "$status" = active ]
+```

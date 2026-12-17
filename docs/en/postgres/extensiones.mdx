@@ -1,73 +1,52 @@
 ---
 title: Extensions
-description: >-
-  pgvector, pg_cron, PostGIS, and a catalog of 37 extensions you turn on from
-  the console or from your agent, with no superuser.
-sidebar:
-  icon: puzzle
+description: pgvector, pg_cron, PostGIS and 34 more, without being a superuser.
 ---
-New databases use an Olimpia Postgres 18 image that includes pgvector and a fixed catalog of 37 extensions. Olimpia creates each one with the privileges it needs, so the `app` user doesn't need to be a superuser. Changes apply instantly, without restarting the database.
 
-## Turn extensions on and off [#prender-y-apagar]
-
-- **When you create the database**, check the ones you want under **Extensions (optional)**.
-- **Later**, in the database's **Extensions** tab, search for the extension and flip its switch. The tab shows each extension's version and how many you have on.
-
-Turning an extension off runs `DROP EXTENSION`: the functions, types, and tables it created are deleted. If something of yours depends on it (a column, an index, or another extension), Postgres refuses and nothing changes: remove it first and try again. Turning off `pg_cron` deletes all its jobs and their history.
-
-## Catalog [#catálogo]
+Turn them on when you create the database or later, in the **Extensions** tab. They apply right away.
 
 | For | Extensions |
 | --- | --- |
-| Vectors and text search | `vector`, `pg_trgm`, `fuzzystrmatch`, `unaccent` |
+| Vectors and text | `vector`, `pg_trgm`, `fuzzystrmatch`, `unaccent` |
 | Scheduled jobs | `pg_cron` |
 | Geography | `postgis`, `postgis_raster`, `postgis_topology`, `h3`, `h3_postgis`, `earthdistance`, `cube` |
-| Partitioning and maintenance | `pg_partman`, `pg_repack`, `pg_prewarm` |
+| Maintenance | `pg_partman`, `pg_repack`, `pg_prewarm` |
 | Performance | `pg_stat_statements`, `hypopg`, `pg_buffercache`, `pgstattuple` |
-| Incremental materialized views | `pg_ivm` |
-| Approximate analytics | `hll`, `tdigest` |
+| Analytics | `pg_ivm`, `hll`, `tdigest` |
 | Other databases | `postgres_fdw`, `dblink` |
 | Indexes | `btree_gin`, `btree_gist` |
 | Types and utilities | `pg_uuidv7`, `uuid-ossp`, `pgcrypto`, `citext`, `hstore`, `ltree`, `intarray`, `isn`, `seg`, `tablefunc`, `moddatetime` |
 
-When you turn some of them on, Olimpia grants `app` what it needs to use them: the `cron` schema with `pg_cron`, statistics for every query with `pg_stat_statements`, the `topology` schema with `postgis_topology`, and permission to create servers with `postgres_fdw`.
+There are no extensions that run commands, read files or make HTTP requests from the database.
 
-Extensions that run commands, read files, or make HTTP requests from the database, and untrusted languages, are left out on purpose.
+Turning an extension off deletes what it created. If something of yours depends on it, Postgres refuses and nothing changes. Turning off `pg_cron` deletes its jobs.
 
-## pg_cron [#pg_cron]
-
-Jobs run in the `app` database as the `app` user, on a UTC schedule, with up to 4 at a time:
+## Vectors
 
 ```sql
-SELECT cron.schedule('limpiar-sesiones', '0 3 * * *', $$DELETE FROM sesiones WHERE vence < now()$$);
-SELECT jobname, status, start_time FROM cron.job_run_details ORDER BY start_time DESC LIMIT 10;
-SELECT cron.unschedule('limpiar-sesiones');
+CREATE TABLE documents (id bigserial PRIMARY KEY, body text, embedding vector(1536));
 ```
 
-## pg_stat_statements [#pg_stat_statements]
+## Scheduled jobs
 
-Shows which queries take the most time:
+They run as `app`, in UTC, up to 4 at a time.
+
+```sql
+SELECT cron.schedule('clean-sessions', '0 3 * * *', $$DELETE FROM sessions WHERE expires_at < now()$$);
+SELECT jobname, status, start_time FROM cron.job_run_details ORDER BY start_time DESC LIMIT 10;
+SELECT cron.unschedule('clean-sessions');
+```
+
+## Slow queries
 
 ```sql
 SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;
 ```
 
-## From your agent [#desde-tu-agente]
+## Older databases
 
-- `list_extensions` lists the database's catalog, with each extension's version and whether it is on.
-- `set_extension` turns an extension on (`enabled: true`) or off (`enabled: false`). Turning one off requires `confirm` with the exact database name.
-- `create_resource` accepts `extensions`, for example `["pg_cron", "postgis"]`, to create the database with them already on.
-
-See [Tools](/agentes/herramientas#extensiones-y-replicación). With the [REST API](/agentes/conectar#ci-y-tokens): `GET /postgres/<id>/extensions` and `PUT /postgres/<id>/extensions/<name>` with `{"enabled": true}`.
-
-## Older databases [#bases-anteriores]
-
-Databases created before December 5, 2026 keep their image, Postgres 18 or Postgres 18 + pgvector, and the tab only offers the extensions that image includes: the contrib ones (`pg_trgm`, `citext`, `hstore`, `postgres_fdw`…) and `vector` if you created it with pgvector. `pg_cron`, `pg_stat_statements`, PostGIS, and [logical replication](/postgres/replicacion) need the new image.
-
-The image doesn't change by itself. To move, create a new database, turn on the same extensions, and copy the data with [external access](/postgres/conexion#acceso-externo) enabled on both:
+Databases created before December 5, 2026 only have the contrib extensions, plus `vector` if you chose it. To get the full catalog and [replication](/en/postgres/replicacion), copy the data to a new database:
 
 ```bash
-pg_dump --no-owner --no-acl "<public URL of the old database>" | psql "<public URL of the new database>"
+pg_dump --no-owner --no-acl "<old public URL>" | psql "<new public URL>"
 ```
-
-Then connect the new database to your apps and block external connections.

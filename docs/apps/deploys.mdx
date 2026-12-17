@@ -1,44 +1,30 @@
 ---
 title: Deploys y rollbacks
-description: Los estados de un deploy, cómo publica Olimpia sin cortes y cómo volver a una versión anterior en segundos.
-sidebar:
-  icon: history
+description: Cómo se publica una versión y cómo volver a la anterior.
 ---
+
+La versión nueva arranca antes de bajar la que está. Si no levanta, la anterior sigue atendiendo y el deploy queda como **Falló**.
 
 ## Estados
 
 | Estado | Qué pasa |
 | --- | --- |
-| **En cola** | El deploy espera su turno. |
-| **Construyendo** | Se está construyendo la imagen. Ves el log en vivo. |
-| **Deployando** | La imagen está lista y se está levantando el contenedor nuevo. |
+| **En cola** | Espera su turno. |
+| **Construyendo** | Arma la imagen. El log se ve en vivo. |
+| **Deployando** | Levanta el contenedor nuevo. |
 | **Online** | El contenedor arrancó y recibe tráfico. |
-| **Falló** | El build o el arranque fallaron. El log muestra el motivo. |
-| **Cancelado** | Lo cancelaste vos o lo reemplazó un deploy más nuevo antes de empezar. |
-| **Reemplazado** | Estuvo online y lo reemplazó un deploy posterior. |
+| **Falló** | El log dice por qué. |
+| **Cancelado** | Lo cancelaste, o entró uno más nuevo antes de empezar. |
+| **Reemplazado** | Estuvo online hasta que entró otro. |
 
-Cada deploy muestra su origen: **Primer deploy**, **Push**, **Manual** o **Rollback**.
+Hay un solo deploy en curso por app.
 
-## Sin cortes
+## Volver atrás
 
-Olimpia arranca el contenedor nuevo antes de bajar el anterior. Si el nuevo no levanta, el anterior sigue atendiendo y el deploy queda como **Falló**. Tus usuarios no ven un error mientras desplegás.
+En **Deploys**, abrí uno que haya estado online y tocá **Volver a esta versión**. Reusa la imagen ya construida, así que tarda segundos.
 
-:::note
-**Online** significa que el contenedor arrancó. Si tu app arranca pero falla al atender pedidos, mirá los [logs](/apps/logs-y-metricas).
-:::
-
-## Rollback
-
-En **Deploys**, abrí un deploy anterior que haya estado online y tocá **Volver a esta versión**. Olimpia reusa la imagen ya construida, sin build, así que el rollback tarda segundos.
-
-Olimpia guarda la imagen activa y las 5 más recientes de cada app. Las más viejas se borran solas.
+Se guardan la imagen activa y las 5 más recientes.
 
 ## Cancelar
 
-Un deploy **En cola** o **Construyendo** se puede cancelar. La versión online no se toca.
-
-## Concurrencia
-
-- Un solo deploy en curso por app.
-- Si llega un deploy nuevo, los que seguían en cola para esa app se cancelan.
-- Los builds de distintas apps corren en paralelo.
+Podés cancelar un deploy **En cola** o **Construyendo**. La versión online no se toca.

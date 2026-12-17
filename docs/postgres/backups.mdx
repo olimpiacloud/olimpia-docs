@@ -1,84 +1,15 @@
 ---
-title: Backups en tu S3
-description: Programá copias automáticas de tu base en un bucket de Olimpia, AWS S3, Cloudflare R2, Backblaze B2, MinIO o cualquier servicio compatible con S3.
-sidebar:
-  label: Backups
-  icon: archive-restore
+title: Backups
+description: Copias automáticas en un bucket de Olimpia o en tu propio S3.
 ---
 
-Los backups de cada base los programás vos: en un bucket de Olimpia o en **tu propio bucket**, para tener los datos bajo tu control, en tu proveedor y con tu retención. Una base sin backups configurados no tiene copias, así que configuralos apenas la crees.
+## Programarlos
 
-## Configurar
+1. En la base, abrí **Backups → Configurar backups**.
+2. Elegí un bucket de Olimpia, o uno externo compatible con S3.
+3. Elegí la frecuencia y cuántos conservar, de 1 a 90.
 
-<Steps>
-  <Step title="Prepará un bucket">
-    Creá un bucket en tu proveedor y una access key con permisos solo sobre ese bucket. Necesita poder listar, leer y escribir objetos.
-  </Step>
-  <Step title="Abrí Backups">
-    En tu base, abrí **Backups → Configurar backups**.
-  </Step>
-  <Step title="Cargá el destino">
-    | Campo | Ejemplo |
-    | --- | --- |
-    | **Endpoint** | `https://s3.us-east-1.amazonaws.com` o `https://<cuenta>.r2.cloudflarestorage.com` |
-    | **Región** | `us-east-1`, o `auto` si tu proveedor no usa regiones |
-    | **Bucket** | `mi-empresa-backups` |
-    | **Access key ID** y **Secret access key** | Las de la key que creaste |
-  </Step>
-  <Step title="Elegí frecuencia y retención">
-    | Frecuencia | Cuándo |
-    | --- | --- |
-    | Cada hora | Al minuto cero de cada hora |
-    | Cada 6 horas | Cuatro veces por día |
-    | Todos los días | 03:00 UTC |
-    | Los domingos | 03:00 UTC |
-    | Personalizada | Una expresión cron en UTC |
-
-    En **Conservar** indicás cuántos backups guardar, entre 1 y 90. Los más viejos se borran solos.
-  </Step>
-  <Step title="Guardá">
-    Olimpia prueba el acceso a tu bucket antes de guardar. Si algo falla, te dice qué revisar.
-  </Step>
-</Steps>
-
-## Frecuencia personalizada
-
-La expresión cron tiene cinco campos (minuto, hora, día, mes y día de la semana), en UTC, con el minuto fijo: como mucho un backup por hora. La consola te muestra los próximos horarios antes de guardar.
-
-```txt
-30 */4 * * *    cada 4 horas, a los 30 minutos
-0 6 * * 1-5     de lunes a viernes, 06:00 UTC (03:00 en Buenos Aires)
-```
-
-## Qué se guarda
-
-Cada backup es un dump comprimido de la base (`.sql.gz`), con la fecha en el nombre. En **Backups recientes** ves los archivos de tu bucket y los podés descargar directo desde la consola.
-
-Para restaurar uno en otra base:
-
-```bash
-gunzip -c backup.sql.gz | psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
-```
-
-## Hacer un backup ahora
-
-**Hacer backup ahora** corre uno en el momento, sin esperar al próximo horario. Útil antes de una migración grande. Se puede hacer uno cada 10 minutos por base.
-
-## Desactivar
-
-**Desactivar** deja de hacer backups de esa base. Los archivos que ya están en tu bucket no se borran.
-
-## Desde tu agente
-
-Tu agente puede configurarlos con las herramientas del [servidor MCP](/agentes/herramientas#backups). Lo más simple es usar un bucket de Olimpia del mismo proyecto, sin cargar credenciales:
-
-```txt
-Programá backups diarios de la base main en el bucket backups y hacé uno ahora para probar.
-```
-
-También puede usar tu propio S3 si le pasás el endpoint, el bucket y la key, cambiar la frecuencia o la retención, y hacer un backup antes de una migración.
-
-## Ejemplos por proveedor
+Para uno externo necesitás una key que pueda listar, leer y escribir en ese bucket. Olimpia prueba el acceso antes de guardar.
 
 | Proveedor | Endpoint | Región |
 | --- | --- | --- |
@@ -87,6 +18,28 @@ También puede usar tu propio S3 si le pasás el endpoint, el bucket y la key, c
 | Backblaze B2 | `https://s3.<región>.backblazeb2.com` | La del bucket |
 | MinIO | `https://minio.tuempresa.com` | La que configuraste |
 
-:::warning[Requisitos del endpoint]
-El endpoint tiene que ser `https://host` (con puerto opcional, sin ruta) y apuntar a una dirección pública. Olimpia rechaza direcciones privadas o locales. El bucket lleva minúsculas, números, puntos y guiones.
-:::
+El endpoint va sin ruta y tiene que ser una dirección pública.
+
+## Frecuencia
+
+Cada hora, cada 6 horas, todos los días, los domingos o una expresión cron en UTC, con el minuto fijo:
+
+```txt
+0 6 * * 1-5     de lunes a viernes, 06:00 UTC (03:00 en Buenos Aires)
+```
+
+**Hacer backup ahora** corre uno en el momento, hasta uno cada 10 minutos.
+
+## Restaurar
+
+Cada backup es un dump `.sql.gz`. Bajalo desde **Backups** y cargalo en una base nueva:
+
+```bash
+gunzip -c backup.sql.gz | psql "<URL pública de la base nueva>"
+```
+
+## Con tu agente
+
+```txt wrap
+Programá backups diarios de la base main en el bucket backups y hacé uno ahora para probar.
+```

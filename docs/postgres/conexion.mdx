@@ -1,81 +1,40 @@
 ---
 title: Conexión
-description: Conectate a tu base desde tus apps por la red interna, o desde cualquier lado por TLS con el acceso externo.
-sidebar:
-  icon: plug
+description: Por la red privada desde tus apps, o por TLS desde afuera.
 ---
 
-La pestaña **Conexión** de cada base tiene todo lo que necesitás: la URL de conexión, la URL interna, host, puerto, base, usuario y contraseña. **Copiar como .env** copia todo listo para pegar.
+La pestaña **Conexión** tiene las URLs y la contraseña.
 
 ## Desde tus apps
 
-Usá la URL interna. Es la que Olimpia carga en `DATABASE_URL` cuando conectás la base a una app:
+Usá la URL interna, la que Olimpia carga en `DATABASE_URL`. No necesita TLS y solo funciona dentro de Olimpia.
 
 ```txt
 postgresql://app:<contraseña>@<host-interno>:5432/app
 ```
 
-No necesita TLS ni parámetros extra, y no sale a internet.
+## Desde afuera
 
-## Acceso externo
+Tocá **Permitir conexiones externas** y usá la URL pública:
 
-Por defecto la base solo acepta conexiones de tus apps en Olimpia. Para conectarte desde tu compu, una herramienta de BI o una app en otra nube, tocá **Permitir conexiones externas**. La URL pública queda así:
-
-```txt
-postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require
+```bash
+psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
 ```
 
-<Tabs>
-  <Tab title="psql">
-    ```bash
-    psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
-    ```
-  </Tab>
-  <Tab title="Node">
-    ```js
-    import postgres from "postgres";
+TLS es obligatorio. El cliente tiene que mandar SNI, como hacen libpq 14 o más nuevo y los drivers actuales.
 
-    const sql = postgres(process.env.DATABASE_URL, { ssl: "require" });
-    ```
-  </Tab>
-  <Tab title="Python">
-    ```python
-    import os
-    import psycopg
-
-    conn = psycopg.connect(os.environ["DATABASE_URL"])
-    ```
-  </Tab>
-</Tabs>
-
-### Requisitos
-
-- **TLS obligatorio**, con `sslmode=require`. Una conexión sin TLS se corta.
-- **SNI.** Olimpia enruta cada conexión por el nombre del host, así que tu cliente tiene que mandar SNI: libpq 14 o más nuevo (`psql`, `pg_dump`) y los drivers actuales de Node, Python, Go, Java y Rust lo hacen. Si el tuyo no lo manda, usá la [URL para clientes sin SNI](#clientes-sin-sni).
-- Una conexión que no se autentica en 10 segundos se corta.
-
-:::tip
-Cuando ya no lo necesites, tocá **Bloquear conexiones externas**. Tus apps siguen conectadas por la red interna.
-:::
+Cuando termines, tocá **Bloquear conexiones externas**. Tus apps no se enteran.
 
 ## Clientes sin SNI
 
-Algunas herramientas no mandan el nombre del host en TLS: drivers JDBC viejos, Google Datastream, AWS DMS y varias herramientas de BI. Para ellas, una base con acceso externo tiene una segunda URL, **URL para clientes sin SNI**, en la pestaña **Conexión**:
+Datastream, AWS DMS y algunos JDBC viejos no mandan el nombre del host. Para esos, usá el host compartido y sumá el id de la base al usuario:
 
 ```txt
 postgresql://app.pg-<id>:<contraseña>@db.olimpia.cc:5432/app?sslmode=require
 ```
 
-Es la misma base, con el mismo puerto y la misma contraseña: cambian el host, que es `db.olimpia.cc` para todas las bases, y el usuario, que lleva el id de la base después de un punto. Para la [replicación](/postgres/replicacion), el usuario es `cdc.pg-<id>`.
+Si la herramienta no deja cambiar el usuario, dejá `app` y pasá `options=olimpia=pg-<id>`. También funciona con `sslmode=verify-full`.
 
-Si tu herramienta no deja cambiar el usuario, dejá `app` y pasá el id en `options`: `options=olimpia=pg-<id>` (en una URL, `options=olimpia%3Dpg-<id>`).
+## Cambiar la contraseña
 
-TLS sigue siendo obligatorio: una conexión sin TLS se rechaza con un error que pide `sslmode=require`. El certificado de `db.olimpia.cc` es válido, así que también funciona `sslmode=verify-full`.
-
-## Rotar la contraseña
-
-**Rotar contraseña** genera una nueva y la anterior deja de funcionar al instante. Actualizá `DATABASE_URL` en tus apps (desde **Variables**, volviendo a agregar la base) y desplegá.
-
-## Desde tu agente
-
-`get_connection` devuelve la URL interna, la pública y la de clientes sin SNI (`public_url_without_sni`); `set_public_access` prende o apaga el acceso externo. Ver [Herramientas](/agentes/herramientas).
+**Rotar contraseña** genera otra, y la anterior deja de valer al instante. Volvé a agregar la base en las variables de tus apps y desplegá.

@@ -1,0 +1,34 @@
+---
+title: Frequently asked questions
+description: What we get asked the most.
+sidebar:
+  label: Questions
+---
+
+### Do I have to change my code?
+
+Your app has to listen on `0.0.0.0` and `$PORT`. Everything else stays the same: Postgres, Redis and the S3 API are the standard ones.
+
+### Can I use only the database?
+
+Yes. Create the database, allow [external connections](/en/postgres/conexion#from-outside) and connect from wherever your app runs.
+
+### Can I run workers and scheduled jobs?
+
+A worker is one more [app](/en/apps). For scheduled jobs, use [`pg_cron`](/en/postgres/extensiones#scheduled-jobs) or a cron inside a worker.
+
+### What happens to the files my app writes?
+
+They're lost on the next deploy. Keep them in a [bucket](/en/buckets).
+
+### Are backups on by default?
+
+No. [Schedule them](/en/postgres/backups) when you create the database, on Olimpia or in your own S3.
+
+### How much does it cost?
+
+Start free with no card. Paid plans start at USD 5 a month with that much usage included. See [Pricing](/en/cuenta/facturacion).
+
+### How do I contact you?
+
+By email, at [hola@olimpia.dev](mailto:hola@olimpia.dev).

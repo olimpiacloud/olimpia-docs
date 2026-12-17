@@ -1,37 +1,29 @@
 ---
-title: Account and access
-description: >-
-  How to sign in to Olimpia, recover your password, and manage your active
-  sessions.
-sidebar:
-  label: Access
-  icon: user-round
+title: Team and access
+description: Who gets into your account and what they can do.
 ---
-## Sign in [#entrar]
 
-You can sign in to [olimpia.dev](https://olimpia.dev/login) in two ways:
+## Teams
 
-- **Email and password.**
-- **GitHub.** If your GitHub account has the same verified email as your Olimpia account, the two accounts are linked automatically.
+A team has its own projects, members and billing. Your personal space is yours alone: to work with others, click **Create team** in the picker.
 
-The sign-in screen remembers which method you used last time.
+In **Team → Members**, invite people by email. The invite expires in 7 days, and anyone without an account creates one when they accept.
 
-:::note
-If you don't have an account yet, create one at [olimpia.dev/signup](https://olimpia.dev/signup) with GitHub or your email.
-:::
+| Role | Can |
+| --- | --- |
+| **Member** | Deploy and manage databases, buckets, domains and variables. |
+| **Owner** | All of that, plus members, billing, settings and deleting projects. |
 
-## Recover your password [#recuperar-la-contraseña]
+When you leave a team, your tokens for that team are revoked.
 
-On the sign-in screen, tap **Can't sign in?**, enter your email, and we'll send you a link. The link expires in one hour. Changing your password signs you out of all your other sessions.
+## Sign in
 
-## Devices [#dispositivos]
+With email and password or with GitHub. If the email is the same and verified on GitHub, the accounts are linked for you.
 
-In **Devices**, from your account menu, you can see where you're signed in and when each session was last used. Sign out of any sessions you don't recognize, or sign out of all the others at once. Signing out of a session invalidates it immediately.
+If you forgot your password, ask for a link on the sign-in page. It expires in an hour, and changing the password closes your other sessions.
 
-## Security limits [#límites-de-seguridad]
+## Sessions and activity
 
-To stop brute-force attacks, sign-in, sign-up, and password recovery accept a limited number of attempts per minute from each IP address, and each account accepts a limited number of incorrect passwords every 15 minutes. If you reach the limit, wait a few minutes.
+**Settings → Devices** shows where your account is open, so you can close anything you don't recognize.
 
-## Language and theme [#idioma-y-tema]
-
-The console is available in Spanish and English, with light and dark themes.
+**Team → Activity** shows what was done from the console, the API and agents, when and from where.

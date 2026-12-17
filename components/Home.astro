@@ -1,0 +1,94 @@
+---
+import PageLayout from "blume/components/layout/PageLayout.astro";
+import data from "blume:data";
+
+interface Props {
+  locale: "es" | "en";
+}
+
+const copy = {
+  es: {
+    title: "Documentación",
+    body: "Todo para correr tu producto en Olimpia, desde la consola o con tu agente.",
+    start: { href: "/primeros-pasos", label: "Primeros pasos" },
+    agent: { href: "/agentes", label: "Conectá tu agente" },
+    index: "Índice",
+  },
+  en: {
+    title: "Documentation",
+    body: "Everything you need to run your product on Olimpia, from the console or with your agent.",
+    start: { href: "/en/primeros-pasos", label: "Get started" },
+    agent: { href: "/en/agentes", label: "Connect your agent" },
+    index: "Index",
+  },
+};
+
+const { locale } = Astro.props;
+const { config } = data;
+const t = copy[locale];
+const home = (code: string) => (code === config.i18n?.defaultLocale ? "/" : `/${code}`);
+const navigation = data.navigationByLocale?.[locale] ?? data.navigation;
+const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
+  code: item.code,
+  label: item.label,
+  dir: item.dir ?? "ltr",
+  href: home(item.code),
+  current: item.code === locale,
+  untranslated: false,
+}));
+---
+
+<PageLayout
+  site={{ title: config.title, description: t.body }}
+  logo={config.logo && { ...config.logo, href: home(locale) }}
+  analytics={config.analytics}
+  navigation={navigation}
+  favicon={config.favicon}
+  appleIcon={config.appleIcon}
+  fontCssVars={data.fontCssVars}
+  themeMode={config.theme.mode}
+  searchEnabled={config.search.enabled}
+  siteUrl={config.site}
+  ogEnabled={config.og.enabled}
+  ogImage="/olimpo/og.png"
+  ogImageAlt={`Olimpia. ${t.title}`}
+  ogImageSize={{ width: 1200, height: 630 }}
+  structuredDataEnabled={config.structuredData}
+  locale={locale}
+  localeSwitch={localeSwitch}
+  page={{ title: config.title, description: t.body, route: home(locale) }}
+>
+  <div class="home-sky">
+    <img src="/olimpo/obelisco-s.webp" alt="" width="58" height="430" />
+  </div>
+  <header class="home-intro">
+    <h1>{t.title}</h1>
+    <p>{t.body}</p>
+    <div>
+      <a class="home-pill" href={t.start.href}>{t.start.label}</a>
+      <a class="home-link" href={t.agent.href}>{t.agent.label}</a>
+    </div>
+  </header>
+  <nav class="home-index" aria-label={t.index}>
+    {
+      navigation.sidebar.map(
+        (group) =>
+          group.kind === "group" && (
+            <section>
+              <h2>{group.label}</h2>
+              <ul>
+                {group.children.map(
+                  (page) =>
+                    page.kind === "page" && (
+                      <li>
+                        <a href={page.route}>{page.label}</a>
+                      </li>
+                    )
+                )}
+              </ul>
+            </section>
+          )
+      )
+    }
+  </nav>
+</PageLayout>

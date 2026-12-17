@@ -1,108 +1,60 @@
 ---
-title: Replicación
-description: Replicación lógica para mandar los cambios de tus tablas a Datastream, Debezium, Fivetran o Airbyte, sin superusuario.
+title: Replicación lógica
+description: Mandá cada cambio de tus tablas a Datastream, Debezium, Fivetran o Airbyte.
 sidebar:
-  icon: arrow-left-right
+  label: Replicación
 ---
 
-Las bases nuevas tienen la replicación lógica lista. Un consumidor de captura de cambios (CDC) lee cada `INSERT`, `UPDATE` y `DELETE` de tus tablas casi en tiempo real, por ejemplo para llevarlos a BigQuery con Datastream. Todo se maneja desde la pestaña **Replicación** de la base, sin superusuario.
+Necesita una base creada desde el 5 de diciembre de 2026. Para una más vieja, ver [Bases anteriores](/postgres/extensiones#bases-anteriores).
 
-:::note
-Las bases creadas antes del 5 de diciembre de 2026 no tienen replicación lógica. Para usarla, creá una base nueva y pasá tus datos: ver [Bases anteriores](/postgres/extensiones#bases-anteriores).
-:::
+## Activarla
 
-## Cómo funciona
+1. Si el consumidor corre fuera de Olimpia, tocá **Permitir conexiones externas** en **Conexión**.
+2. En **Replicación**, tocá **Activar usuario de replicación**. Te da el usuario `cdc`, que lee todas tus tablas y tiene 10 conexiones propias.
+3. Tocá **Nueva publicación** y elegí las tablas.
+4. Creá el slot, si tu herramienta no lo crea sola:
 
-- **Usuario de replicación.** Un usuario aparte, `cdc`, con permiso de replicación y lectura sobre tus tablas, incluidas las que crees después. Tiene su propia contraseña y hasta 10 conexiones, aparte de las 20 de `app`.
-- **Publicación.** Elige las tablas cuyos cambios reciben los consumidores: todas, incluidas las que crees después, o una lista fija.
-- **Slot.** Cada consumidor guarda su posición en un slot lógico con el plugin `pgoutput`, así retoma donde quedó después de un corte.
-
-## Activar
-
-<Steps>
-  <Step title="Abrí la base a internet">
-    Si el consumidor corre fuera de Olimpia, tocá **Permitir conexiones externas** en la pestaña **Conexión**. Ver [Acceso externo](/postgres/conexion#acceso-externo).
-  </Step>
-  <Step title="Activá el usuario de replicación">
-    En la pestaña **Replicación**, tocá **Activar usuario de replicación**. Ahí ves el host, el puerto, la base, el usuario y la contraseña, y el host y el usuario para [clientes sin SNI](/postgres/conexion#clientes-sin-sni).
-  </Step>
-  <Step title="Creá una publicación">
-    Tocá **Nueva publicación**, elegí un nombre (minúsculas, números y `_`, empezando con una letra) y las tablas. Tu app también puede crear una de todas las tablas desde SQL:
-
-    ```sql
-    SELECT olimpia.create_publication('cdc');
-    ```
-  </Step>
-  <Step title="Creá el slot">
-    Algunos consumidores lo crean solos. Si el tuyo te pide uno ya creado, crealo con el usuario de replicación, con cualquier nombre que no empiece con `olimpia`:
-
-    ```bash
-    psql "postgresql://cdc:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require" \
-      -c "SELECT pg_create_logical_replication_slot('datastream', 'pgoutput');"
-    ```
-  </Step>
-</Steps>
-
-## Tablas sin clave primaria
-
-Mientras una publicación incluya una tabla sin clave primaria (una publicación de todas las tablas las incluye a todas), los `UPDATE` y `DELETE` sobre esa tabla fallan. La pestaña **Replicación** las lista en **Tablas sin clave primaria**. Agregales una clave primaria o pedile a Postgres que mande la fila entera:
-
-```sql
-ALTER TABLE public.eventos REPLICA IDENTITY FULL;
+```bash
+psql "postgresql://cdc:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require" \
+  -c "SELECT pg_create_logical_replication_slot('datastream', 'pgoutput');"
 ```
 
-## Slots y almacenamiento
+El nombre del slot no puede empezar con `olimpia`.
 
-- **Sobreviven a los failovers.** Si la base cambia de servidor, el slot sigue en la misma posición. La entrega es al menos una vez: después de un failover, el consumidor puede recibir de nuevo algunos cambios.
-- **Nunca se borran por tamaño.** Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese WAL cuenta como almacenamiento de la base. La pestaña muestra el estado, el atraso, el WAL retenido y el cliente de cada slot.
-- **Borrá los que ya no uses** con el ícono de borrar. Si había un consumidor conectado se corta, y la próxima vez que se conecte tiene que empezar de cero con un snapshot nuevo.
+## Configurar la herramienta
 
-**Desactivar usuario de replicación** borra el usuario `cdc` y corta los consumidores conectados. Las publicaciones y los slots quedan, y los slots siguen reteniendo WAL: borralos si no vas a volver a usarlos. Si lo volvés a activar, mantiene la misma contraseña.
+| | Con SNI | Sin SNI |
+| --- | --- | --- |
+| Host | `pg-<id>.db.olimpia.cc` | `db.olimpia.cc` |
+| Usuario | `cdc` | `cdc.pg-<id>` |
+
+Puerto `5432`, base `app`, plugin `pgoutput` y TLS obligatorio.
+
+**Debezium.** Usá `plugin.name=pgoutput` y `publication.autocreate.mode=disabled`, y completá `publication.name` y `slot.name`. Crea el slot si falta.
+
+**Fivetran y Airbyte.** Creá antes la publicación y el slot.
 
 ## Google Datastream
 
-Probado de punta a punta con Datastream hacia BigQuery. Datastream no manda el host de tu base al conectarse, así que va al host compartido con el usuario `cdc.pg-<id>`.
+Lo probamos de punta a punta hacia BigQuery.
 
-<Steps>
-  <Step title="Prepará la base">
-    Seguí los pasos de [Activar](#activar): la base abierta a internet, el usuario de replicación, una publicación y un slot creado con `pgoutput`.
-  </Step>
-  <Step title="Creá el perfil de conexión">
-    En Datastream, creá un perfil de conexión de PostgreSQL:
+1. Creá un perfil de PostgreSQL con los datos de la columna **Sin SNI**.
+2. En encriptación, elegí verificar el servidor. Subí [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) como certificado de la CA y poné `db.olimpia.cc` como nombre del servidor.
+3. En conectividad, elegí **Lista de IP permitidas**.
+4. Creá el stream con el nombre del slot y de la publicación.
 
-    | Campo | Valor |
-    | --- | --- |
-    | Host | `db.olimpia.cc` |
-    | Puerto | `5432` |
-    | Usuario | `cdc.pg-<id>`, el que muestra la pestaña **Replicación** en **Clientes sin SNI** |
-    | Contraseña | La del usuario de replicación |
-    | Base | `app` |
-  </Step>
-  <Step title="Configurá la encriptación">
-    Elegí la opción que verifica el servidor. Como certificado de la CA subí ISRG Root X1 ([`isrgrootx1.pem`](https://letsencrypt.org/certs/isrgrootx1.pem)) y como nombre del servidor poné `db.olimpia.cc`.
-  </Step>
-  <Step title="Elegí la conectividad">
-    **Lista de IP permitidas** alcanza: no hace falta conectividad privada.
-  </Step>
-  <Step title="Creá el stream">
-    Usá el perfil como origen, completá el nombre del slot y de la publicación de Olimpia y elegí los esquemas y tablas. Como destino, BigQuery. Datastream copia primero las filas que ya existen y después transmite los cambios.
-  </Step>
-</Steps>
+## Cuidá los slots
 
-## Debezium, Fivetran, Airbyte y otros
+Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borrá los que no uses. La pestaña muestra el atraso de cada uno.
 
-Cualquier herramienta de CDC para Postgres con `pgoutput` funciona con el usuario `cdc`, el nombre de la publicación y el nombre del slot.
+Si la base cambia de servidor, el slot sigue donde estaba y el consumidor puede recibir algunos cambios repetidos.
 
-- Si la herramienta manda SNI, usá el host `pg-<id>.db.olimpia.cc` con el usuario `cdc`. Si no, `db.olimpia.cc` con el usuario `cdc.pg-<id>`.
-- TLS es obligatorio, con `sslmode=require` o equivalente.
-- En **Debezium**, configurá `plugin.name=pgoutput`, `publication.name` con tu publicación, `publication.autocreate.mode=disabled` y `slot.name`: si el slot no existe, Debezium lo crea.
-- **Fivetran** y **Airbyte** te piden el nombre de la publicación y del slot: crealos antes, como en [Activar](#activar).
+**Desactivar usuario de replicación** corta a los consumidores y deja los slots, que siguen guardando WAL.
 
-## Desde tu agente
+## Tablas sin clave primaria
 
-- `get_replication` muestra el estado: si está disponible, el usuario y su contraseña, las publicaciones, los slots con su atraso y WAL retenido, y las tablas sin clave primaria.
-- `set_replication` activa o desactiva el usuario de replicación. Desactivarlo pide `confirm` con el nombre exacto de la base.
-- `create_publication` crea una publicación de todas las tablas o de las que pases en `tables`.
-- `drop_publication` y `drop_replication_slot` borran una publicación o un slot, y piden `confirm`.
+Sus `UPDATE` y `DELETE` fallan mientras estén en una publicación. Agregales una clave, o mandá la fila entera:
 
-Ver [Herramientas](/agentes/herramientas#extensiones-y-replicación). Con la [API REST](/agentes/conectar#ci-y-tokens): `GET` y `PUT /postgres/<id>/replication` con `{"enabled": true}`, `POST /postgres/<id>/publications` con `{"name": "cdc"}` (y `tables` para una lista), `DELETE /postgres/<id>/publications/<nombre>` y `DELETE /postgres/<id>/slots/<nombre>`.
+```sql
+ALTER TABLE eventos REPLICA IDENTITY FULL;
+```

@@ -1,109 +1,54 @@
 ---
 title: Builds
-description: >-
-  How Olimpia builds your app with Railpack or your own Dockerfile, which
-  languages it detects, and how to handle edge cases.
-sidebar:
-  icon: hammer
+description: Olimpia detects your language or uses your Dockerfile.
 ---
-Each build runs on its own isolated machine, separate from where your apps run. If your repository has a `Dockerfile` at the configured path, Olimpia uses it. If not, [Railpack](https://railpack.com) detects the language and builds an optimized image.
 
-You can also choose [Acropolis](/productos/acropolis), our experimental builder, in **Settings → Builder**. It ignores the Dockerfile. If it can't build the app, the build falls back to the Dockerfile or Railpack.
+If there's a `Dockerfile` at the configured path, that's what gets built. Otherwise [Railpack](https://railpack.com) detects the language and builds the image.
 
-## Detected languages [#lenguajes-detectados]
-
-| Language | How it is detected | How it starts |
+| Language | Detected by | Starts with |
 | --- | --- | --- |
-| Node | `package.json` and the lockfile (npm, pnpm, yarn) | `start` script |
+| Node | `package.json` and the lockfile | `start` script |
 | Bun | `bun.lock` | `start` script |
-| Deno | `deno.json` | `start` task or the main file |
-| Python | `requirements.txt`, `pyproject.toml` (uv, poetry), or `Pipfile` | `Procfile` or `main.py` |
-| Go | `go.mod` | The compiled binary |
-| Rust | `Cargo.toml` | The release binary |
-| PHP | `composer.json` or `index.php` | PHP server |
+| Deno | `deno.json` | `start` task |
+| Python | `requirements.txt`, `pyproject.toml`, `Pipfile` | `Procfile` or `main.py` |
+| Go | `go.mod` | The binary |
+| Rust | `Cargo.toml` | The binary |
+| PHP | `composer.json`, `index.php` | PHP server |
 | Ruby | `Gemfile` | `Procfile` or Rails |
-| Java | `pom.xml` or `build.gradle` | The compiled jar |
-| Elixir | `mix.exs` | Mix release |
-| Static site | Only `index.html`, or the `dist` folder from a build | File server |
+| Java | `pom.xml`, `build.gradle` | The jar |
+| Elixir | `mix.exs` | The release |
+| Static | `index.html` or the `dist` of a build | File server |
 
-## Examples by stack [#ejemplos-por-stack]
+## Change the start command
 
-<Tabs>
-  <Tab title="Node">
-    ```json package.json
-    {
-      "scripts": {
-        "build": "tsc",
-        "start": "node dist/server.js"
-      },
-      "engines": { "node": "22" }
-    }
-    ```
+Any of these works:
 
-    Next.js: `"start": "next start"` reads `PORT` automatically.
-  </Tab>
-  <Tab title="Python">
-    ```txt Procfile
-    web: uvicorn main:app --host 0.0.0.0 --port $PORT
-    ```
+- A `start` script in `package.json`.
+- A `Procfile`, for example `web: uvicorn main:app --host 0.0.0.0 --port $PORT`.
+- A `railpack.json`:
 
-    Django: `gunicorn proyecto.wsgi --bind 0.0.0.0:$PORT`, with `collectstatic` in the build.
-  </Tab>
-  <Tab title="Go">
-    ```go main.go
-    port := os.Getenv("PORT")
-    if port == "" {
-        port = "3000"
-    }
-    http.ListenAndServe("0.0.0.0:"+port, mux)
-    ```
-  </Tab>
-  <Tab title="Rust">
-    ```rust main.rs
-    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".into());
-    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{port}")).await?;
-    ```
-  </Tab>
-</Tabs>
+```json railpack.json
+{ "deploy": { "startCommand": "node dist/server.js" } }
+```
 
-## When detection isn't enough [#cuando-la-detección-no-alcanza]
+## Migrations
 
-If Railpack picks the wrong command, the build log shows its plan. Fix it with:
+The build runs on another machine and can't reach your databases. Run migrations on startup:
 
-- a `start` script in `package.json`,
-- a `Procfile` with a `web:` line,
-- a `railpack.json`:
+```json package.json
+{ "scripts": { "start": "prisma migrate deploy && node server.js" } }
+```
 
-  ```json railpack.json
-  {
-    "deploy": { "startCommand": "node dist/server.js" }
-  }
-  ```
+## Public variables
 
-- or a `Dockerfile`.
+`NEXT_PUBLIC_*` and `VITE_*` are copied into the bundle during the build. If you change them, deploy again.
 
-## Dockerfile
+## Acropolis
 
-Set **Dockerfile** to the path relative to the root folder (`Dockerfile` or `docker/Dockerfile.prod`). Multi-stage builds work. The image must listen on `$PORT`.
+[Acropolis](https://acropolis.olimpia.dev) is our own builder, open source and still experimental. Choose it in **Settings → Builder**.
 
-## Variables in the build [#variables-en-el-build]
+It ignores the `Dockerfile`. If it can't build the app, the default builder takes over. A push only redeploys when it touches files the image depends on.
 
-All of your app's variables are passed to the build as build args and as BuildKit secrets. They are also available to the container at runtime. Keep two things in mind:
+## Limits
 
-- **The build can't reach your databases.** It runs on other machines, outside the internal network. Run migrations at startup, not during the build:
-
-  ```json package.json
-  {
-    "scripts": {
-      "start": "prisma migrate deploy && node server.js"
-    }
-  }
-  ```
-
-- **Public variables get baked in.** Frameworks like Next.js (`NEXT_PUBLIC_*`) or Vite (`VITE_*`) copy them into the bundle during the build. If you change them, you need a new build.
-
-## Limits [#límites]
-
-- Each build can run for up to **30 minutes**.
-- Builds for different apps run in parallel, each on its own machine.
-- The container's disk does not persist between deploys. Store your data in Postgres, Redis, or a bucket.
+Each build has 30 minutes at most. Builds of different apps run in parallel.

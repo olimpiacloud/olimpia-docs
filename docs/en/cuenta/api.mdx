@@ -1,119 +1,104 @@
 ---
-title: REST API
-description: >-
-  The Olimpia API at api.olimpia.dev, with token authentication, for automating
-  projects, apps, deploys, and databases.
-sidebar:
-  icon: braces
+title: API and tokens
+description: The same API the console uses, at api.olimpia.dev.
 ---
-The Olimpia console uses the same API that you can use. Base URL:
 
-```txt
-https://api.olimpia.dev
-```
+## Tokens
 
-:::note[Early access]
-The API may change while Olimpia is in early access. For stable automation, use the [MCP server](/agentes) instead, which keeps its tools compatible.
-:::
-
-## Authentication [#autenticación]
-
-Send a [personal token](/cuenta/tokens) with every request:
+In **Team → Agents & tokens**, create one with a name that says where you'll use it. It's shown once and expires after 90 days.
 
 ```bash
 curl -H "Authorization: Bearer $OLIMPIA_TOKEN" https://api.olimpia.dev/projects
 ```
 
-Request bodies use JSON (`content-type: application/json`). Errors return an HTTP status code and a body like `{"error": "invalid_name"}`.
+A token can do what you can in that team, except see sessions, create other tokens and link GitHub. Don't put it in your code. **Revoke** disables it right away.
 
-## Projects [#proyectos]
+## Responses
 
-| Method | Path | What it does |
+Bodies are JSON. An error answers with its HTTP status and `{"error": "invalid_name"}`.
+
+The API may change during early access. The [MCP server](/en/agentes) keeps its tools compatible.
+
+## Projects
+
+| | Path | |
 | --- | --- | --- |
-| `GET` | `/projects` | Lists your projects. |
-| `POST` | `/projects` | Creates a project: `{"name": "staging"}`. |
-| `POST` | `/projects/{id}/move` | Moves a resource to this project: `{"kind": "apps", "id": "..."}` (`apps`, `postgres`, `redis`, or `buckets`). |
+| `GET` | `/projects` | List |
+| `POST` | `/projects` | Create: `{"name": "store"}` |
+| `POST` | `/projects/{id}/move` | Bring in a resource: `{"kind": "apps", "id": "..."}` |
+
+`kind` is `apps`, `postgres`, `redis` or `buckets`.
 
 ## Apps
 
-| Method | Path | What it does |
+| | Path | |
 | --- | --- | --- |
-| `GET` | `/apps?project={id}` | Lists the apps in a project. |
-| `POST` | `/apps` | Creates an app. See below. |
-| `GET` | `/apps/{id}` | App details. |
-| `PATCH` | `/apps/{id}` | Changes `slug`, `branch`, `root_dir`, `dockerfile`, `image`, `port`, or `auto_deploy`. |
-| `DELETE` | `/apps/{id}` | Deletes the app. |
-| `GET` | `/apps/{id}/env` | Reads the variables. |
-| `PUT` | `/apps/{id}/env` | Replaces all variables: `{"vars": [{"key": "K", "value": "V"}]}`. |
-| `POST` | `/apps/{id}/source` | Returns `{key, upload_url}` for uploading code. |
-| `GET` | `/apps/{id}/deployments` | Last 50 deploys, newest first. |
-| `POST` | `/apps/{id}/deployments` | Deploys. See below. |
-| `POST` | `/apps/{id}/deployments/{deployment}/cancel` | Cancels a queued or building deploy. |
-| `GET` | `/apps/{id}/deployments/{deployment}/log` | Build log. |
-| `GET` | `/apps/logs?project={id}&app={id}` | Logs for one app; without `app`, for every app in the project. |
-| `GET` | `/apps/{id}/metrics` | CPU, memory, and disk metrics. |
-| `GET` | `/apps/{id}/analytics?period=week` | Visits and Core Web Vitals. `period` is `day`, `week`, or `month`. |
-| `GET` | `/apps/{id}/cdn?period=day` | Traffic and caching for the app. See [CDN](/cdn#desde-la-api). |
-| `GET` | `/apps/{id}/domains` | Custom domains. |
-| `POST` | `/apps/{id}/domains` | Adds a domain: `{"hostname": "app.tuempresa.com"}`. |
-| `DELETE` | `/apps/{id}/domains/{domain}` | Removes a domain. |
-| `POST` | `/apps/{id}/domains/{domain}/check` | Checks a domain now. |
+| `GET` | `/apps?project={id}` | List |
+| `POST` | `/apps` | Create |
+| `GET` | `/apps/{id}` | Detail |
+| `PATCH` | `/apps/{id}` | Change `slug`, `branch`, `root_dir`, `dockerfile`, `image`, `port`, `auto_deploy` |
+| `DELETE` | `/apps/{id}` | Delete |
+| `GET` `PUT` | `/apps/{id}/env` | Read or replace all: `{"vars": [{"key": "K", "value": "V"}]}` |
+| `POST` | `/apps/{id}/source` | Returns `key` and `upload_url` to [upload code](/en/apps/subir-codigo) |
+| `GET` | `/apps/{id}/deployments` | Last 50 deploys |
+| `POST` | `/apps/{id}/deployments` | Deploy |
+| `POST` | `/apps/{id}/deployments/{deployment}/cancel` | Cancel |
+| `GET` | `/apps/{id}/deployments/{deployment}/log` | Build log |
+| `GET` | `/apps/logs?project={id}&app={id}` | Logs. Without `app`, the whole project's |
+| `GET` | `/apps/{id}/metrics` | CPU, memory and disk |
+| `GET` | `/apps/{id}/analytics?period=week` | Visits. `day`, `week` or `month` |
+| `GET` `POST` | `/apps/{id}/domains` | List or add: `{"hostname": "app.yourcompany.com"}` |
+| `POST` | `/apps/{id}/domains/{domain}/check` | Check now |
+| `DELETE` | `/apps/{id}/domains/{domain}` | Remove |
 
-### Create an app [#crear-una-app]
+To create an app:
 
 ```json
 {
-  "project_id": "<id del proyecto>",
-  "name": "mi-api",
+  "project_id": "<id>",
+  "name": "my-api",
   "source": "upload",
   "port": 3000,
-  "root_dir": "",
   "env": [{ "key": "LOG_LEVEL", "value": "info" }]
 }
 ```
 
-`source` is `upload` (uploaded code), `image` (with `"image": "nginx:1.29"`), or `github`. It is best to create GitHub apps from the console, which handles the installation and the repository.
+`source` is `upload`, `image` (with `"image": "nginx:1.29"`) or `github`. GitHub apps are easier to create in the console.
 
-### Deploy [#desplegar]
+To deploy:
 
-| Body | What it deploys |
+| Body | Deploys |
 | --- | --- |
-| `{"source": "<key>", "message": "..."}` | A new upload. |
-| `{}` | Rebuilds the latest upload, the latest commit on the branch, or the image again. |
-| `{"from": "<id de un deploy>"}` | Rolls back to that deploy, without a build. |
+| `{"source": "<key>"}` | A new upload |
+| `{}` | The latest: upload, commit or image |
+| `{"from": "<deploy>"}` | A previous version, without a build |
 
-## Postgres
+The cache has its own paths in [CDN](/en/apps/cdn#clear-the-cache).
 
-| Method | Path | What it does |
+## Databases and buckets
+
+All three share these paths, with `/postgres`, `/redis` or `/buckets`:
+
+| | Path | |
 | --- | --- | --- |
-| `GET` | `/postgres?project={id}` | Lists the databases. |
-| `POST` | `/postgres` | Creates a database: `{"project_id": "...", "name": "main"}`. |
-| `GET` | `/postgres/{id}` | Details and credentials. |
-| `PATCH` | `/postgres/{id}` | External access: `{"public": true}`. |
-| `DELETE` | `/postgres/{id}` | Deletes the database and its data. |
-| `POST` | `/postgres/{id}/password` | Rotates the password. |
-| `GET` | `/postgres/{id}/tables` | Tables and views. |
-| `POST` | `/postgres/{id}/query` | Runs SQL: `{"sql": "select 1"}`, or `{"sql": "...", "write": true}`. |
-| `POST` | `/postgres/{id}/backups/run` | Runs a backup now. |
+| `GET` | `/postgres?project={id}` | List |
+| `POST` | `/postgres` | Create: `{"project_id": "...", "name": "main"}` |
+| `GET` | `/postgres/{id}` | Detail and credentials |
+| `PATCH` | `/postgres/{id}` | External access: `{"public": true}` |
+| `DELETE` | `/postgres/{id}` | Delete with its data |
 
-## Redis
+And each one adds its own:
 
-| Method | Path | What it does |
+| | Path | |
 | --- | --- | --- |
-| `GET` | `/redis?project={id}` | Lists the instances. |
-| `POST` | `/redis` | Creates an instance: `{"project_id": "...", "name": "cache"}`. |
-| `GET` | `/redis/{id}` | Details and credentials. |
-| `PATCH` | `/redis/{id}` | External access: `{"public": true}`. |
-| `DELETE` | `/redis/{id}` | Deletes the instance. |
-| `POST` | `/redis/{id}/password` | Rotates the password. |
-
-## Buckets
-
-| Method | Path | What it does |
-| --- | --- | --- |
-| `GET` | `/buckets?project={id}` | Lists the buckets. |
-| `POST` | `/buckets` | Creates a bucket: `{"project_id": "...", "name": "uploads"}`. |
-| `GET` | `/buckets/{id}` | Details and credentials. |
-| `PATCH` | `/buckets/{id}` | Public access: `{"public": true}`. |
-| `DELETE` | `/buckets/{id}` | Deletes the bucket and its objects. |
-| `POST` | `/buckets/{id}/keys` | Rotates the access key. |
+| `POST` | `/postgres/{id}/password`, `/redis/{id}/password` | Rotate the password |
+| `POST` | `/buckets/{id}/keys` | Rotate the key |
+| `GET` | `/postgres/{id}/tables` | Tables and views |
+| `POST` | `/postgres/{id}/query` | SQL: `{"sql": "select 1"}`. To write, `"write": true` |
+| `POST` | `/postgres/{id}/backups/run` | Back up now |
+| `GET` | `/postgres/{id}/extensions` | Extensions |
+| `PUT` | `/postgres/{id}/extensions/{name}` | `{"enabled": true}` |
+| `GET` `PUT` | `/postgres/{id}/replication` | `{"enabled": true}` |
+| `POST` | `/postgres/{id}/publications` | `{"name": "cdc", "tables": ["orders"]}` |
+| `DELETE` | `/postgres/{id}/publications/{name}` | Delete |
+| `DELETE` | `/postgres/{id}/slots/{name}` | Delete |

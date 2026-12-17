@@ -1,89 +1,46 @@
 ---
 title: Postgres
-description: Postgres 18 administrado, listo en segundos, conectado a tus apps por la red interna y con backups en tu propio S3.
+description: Postgres 18 en la misma red que tus apps.
 sidebar:
-  label: Introducción
-  icon: database
+  label: Crear una base
 ---
 
-Una base Postgres de Olimpia es un Postgres 18 completo, con su propio usuario y su propia contraseña. Se crea en segundos y tus apps se conectan por la [red interna](/plataforma/red-interna), sin configurar TLS.
+En **Bases de datos**, elegí Postgres y tocá **Crear base**. En segundos tenés una base `app` con su usuario `app` y una contraseña generada.
 
-## Crear una base
+Para usarla, agregala en las [variables](/apps/variables) de tu app. Cualquier ORM o driver de Postgres funciona con `DATABASE_URL`.
 
-<Steps>
-  <Step title="Abrí Postgres">
-    En la consola, entrá a **Postgres → Crear base**.
-  </Step>
-  <Step title="Elegí un nombre">
-    Entre 3 y 63 caracteres: minúsculas, números y guiones. El usuario y la contraseña se generan solos.
-  </Step>
-  <Step title="Elegí extensiones (opcional)">
-    Marcá las que ya sabés que vas a usar, como `vector`, `pg_cron` o `postgis`. Se crean junto con la base, y las demás se prenden o se apagan después desde la pestaña [Extensiones](/postgres/extensiones).
-  </Step>
-  <Step title="Conectala a tu app">
-    En la app, abrí **Variables** y agregá la base: Olimpia carga `DATABASE_URL`. Desplegá para aplicarlo.
-  </Step>
-</Steps>
+:::warning
+Una base nueva no tiene backups hasta que [los programás](/postgres/backups).
+:::
 
-## Qué incluye
+## Permisos
 
-- **Postgres 18**, con la base `app` y el usuario `app`, dueño de la base.
-- **[37 extensiones](/postgres/extensiones)** listas para prender, entre ellas pgvector, pg_cron, PostGIS, h3, pg_partman y pg_stat_statements, sin necesitar superusuario.
-- **[Replicación lógica](/postgres/replicacion)** para mandar los cambios de tus tablas a Datastream, Debezium, Fivetran o Airbyte.
-- **Conexión interna** para tus apps y [acceso externo opcional](/postgres/conexion#acceso-externo) por TLS.
-- **[Explorador de datos](/postgres/explorador)** para ver tablas y filas desde la consola.
-- **[Backups programados](/postgres/backups)** en un bucket de Olimpia o en tu propio S3.
-- **[Logs y métricas](/postgres/logs-y-metricas)**: errores, consultas lentas, CPU, memoria, conexiones y transacciones por segundo.
-- **Disco por uso.** No elegís un tamaño de disco: Olimpia mide lo que ocupa la base cada minuto y cobra por GB.
+`app` es dueño de la base y no es superusuario. Puede crear tablas, funciones, esquemas y publicaciones, y prender las [extensiones](/postgres/extensiones) del catálogo. No puede cambiar la configuración del servidor ni crear superusuarios.
 
-## Lo que podés y no podés hacer
+## Ver los datos
 
-El usuario `app` es dueño de su base pero no es superusuario:
+La pestaña **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El buscador también corre SQL: escribí la consulta y dale Enter.
 
-| Podés | No podés |
-| --- | --- |
-| Crear tablas, índices, vistas, funciones y esquemas | `ALTER SYSTEM` ni cambiar la configuración del servidor |
-| Prender cualquier extensión del [catálogo](/postgres/extensiones), y crear vos mismo las confiables (`pgcrypto`, `citext`, `pg_trgm`…) con `CREATE EXTENSION` | Instalar extensiones fuera del catálogo, como las que corren comandos, leen archivos o hacen pedidos HTTP desde la base |
-| Programar jobs con `pg_cron` y crear publicaciones para [replicación lógica](/postgres/replicacion) | Crear otros superusuarios |
-| Correr migraciones con cualquier ORM | Crear slots de replicación: los crea el [usuario `cdc`](/postgres/replicacion) |
+- Una lectura muestra hasta 200 filas y tiene 8 segundos.
+- Una escritura pide confirmación, corre en una transacción y tiene 30 segundos.
+
+## Logs y métricas
+
+**Logs** muestra errores, advertencias y consultas de más de un segundo. Agregá `?application_name=api` a la URL de conexión para saber qué app mandó cada una.
+
+**Métricas** guarda 7 días de CPU, memoria, disco, conexiones y transacciones.
 
 ## Límites
 
-| Límite | Valor |
-| --- | --- |
-| Memoria | 8 GB por base (512 MB en Free). |
-| CPU | 4 vCPU por base (1 en Free). |
-| Conexiones | 20 simultáneas con el usuario `app`, más 10 para el [usuario de replicación](/postgres/replicacion) `cdc`. |
-| Jobs de `pg_cron` | 4 corriendo a la vez. |
+| | Free | Hobby y Pro |
+| --- | --- | --- |
+| Bases | 1 | 10 |
+| Memoria | 512 MB | 8 GB |
+| CPU | 1 vCPU | 4 vCPU |
+| Conexiones de `app` | 20 | 20 |
 
-Si varias apps comparten una base, repartí las conexiones entre sus pools: por ejemplo, un máximo de 8 en la API y 3 en un worker. Los precios están en [Precios y facturación](/cuenta/facturacion).
+Si varias apps comparten la base, repartí las 20 conexiones entre sus pools. El disco no tiene tamaño fijo: se cobra lo que ocupa.
 
-## Embeddings con pgvector
+## Borrar
 
-Prendé `vector` al crear la base o desde la pestaña **Extensiones**, y usalo en tus migraciones:
-
-```sql
-CREATE TABLE documentos (id bigserial PRIMARY KEY, texto text, embedding vector(1536));
-```
-
-Desde tu agente, `create_resource` con `extensions: ["vector"]` crea la base con la extensión ya prendida. Si tu base es de antes del 5 de diciembre de 2026, fijate en [Bases anteriores](/postgres/extensiones#bases-anteriores).
-
-## Con tu ORM
-
-`DATABASE_URL` funciona tal cual con Prisma, Drizzle, Knex, TypeORM, SQLAlchemy, Django, Ecto, sqlx y cualquier driver de Postgres.
-
-:::warning[Migraciones al arrancar]
-El build corre en otras máquinas y no llega a tu base. Corré las migraciones cuando arranca la app:
-
-```json package.json
-{
-  "scripts": {
-    "start": "prisma migrate deploy && node server.js"
-  }
-}
-```
-:::
-
-## Borrar una base
-
-Desde el menú de acciones de la base. Se borran la base y todos sus datos, y no se puede deshacer: la consola te pide escribir el nombre para confirmar. Los backups que ya estaban en tu S3 no se tocan.
+Borra la base y sus datos, sin vuelta atrás. Los backups en tu bucket quedan.
