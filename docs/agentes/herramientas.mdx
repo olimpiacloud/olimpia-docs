@@ -48,7 +48,7 @@ Detalle de una app: URL, origen, configuración de build, bases conectadas, domi
 
 ### `get_usage`
 
-Uso actual de un proyecto: apps online y construyendo, objetos y bytes en buckets, dominios de email y destinatarios enviados en el mes, contra el cupo mensual. Para estimar cuánto cuesta, usá [`estimate_cost`](#costos).
+El plan de la cuenta (`account.plan`: `free`, `credits`, `hobby`, `pro` o `exempt`, y en `free` sus topes en `account.limits`) y el uso actual de un proyecto: apps online y construyendo, objetos y bytes en buckets, dominios de email y destinatarios enviados en el mes, contra el cupo mensual. Para estimar cuánto cuesta, usá [`estimate_cost`](#costos).
 
 ## Desplegar
 
@@ -165,7 +165,7 @@ Agrega, cambia o borra variables, combinándolas con las existentes. Se aplican 
 
 ### `create_project`
 
-Crea un proyecto.
+Crea un proyecto. Toda cuenta empieza con uno, y el plan Free incluye solo ese.
 
 | Parámetro | Tipo | |
 | --- | --- | --- |
@@ -368,7 +368,7 @@ Simula el costo mensual aproximado de una configuración a partir de su uso prom
 | `bucket_gb` | number | GB guardados en buckets. |
 | `emails` | number | Destinatarios de email por mes. |
 
-Todos son opcionales y no hace falta `project`. Devuelve cada línea en USD (`lines`, con `kind`, `quantity`, `unit`, `usd_per_unit` y `usd`), el total de uso (`usage_usd`) y lo que cobraría cada plan (`monthly_usd.hobby` y `monthly_usd.pro`): Hobby, USD 5 por mes con USD 5 de uso incluido, y Pro, USD 20 por mes con USD 20, pagando el uso que pase de lo incluido. Es una estimación: el uso real cambia con el tráfico. Ver [Precios y facturación](/cuenta/facturacion).
+Todos son opcionales y no hace falta `project`. Devuelve cada línea en USD (`lines`, con `kind`, `quantity`, `unit`, `usd_per_unit` y `usd`), el total de uso (`usage_usd`) y lo que cobraría cada plan (`monthly_usd.hobby` y `monthly_usd.pro`): Hobby, USD 5 por mes con USD 5 de uso incluido, y Pro, USD 20 por mes con USD 20, pagando el uso que pase de lo incluido. Si lo que necesitás entra en el [plan Free](/cuenta/facturacion#plan-free), no pagás nada. Es una estimación: el uso real cambia con el tráfico. Ver [Precios y facturación](/cuenta/facturacion).
 
 ## Borrar
 

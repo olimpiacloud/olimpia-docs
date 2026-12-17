@@ -22,7 +22,7 @@ Any MCP client that supports headers can skip OAuth:
 
 ## REST API
 
-Base URL `https://api.olimpia.dev`, header `Authorization: Bearer $OLIMPIA_TOKEN`, JSON bodies. Errors come as `{"error": "<code>"}`, some with a `message`. The limits of the MCP server apply here too: 20 apps per account (`app_limit`) and 30 creations per hour (`too_many_creates`).
+Base URL `https://api.olimpia.dev`, header `Authorization: Bearer $OLIMPIA_TOKEN`, JSON bodies. Errors come as `{"error": "<code>"}`, some with a `message`. The limits of the MCP server apply here too: 20 apps per account (`app_limit`), 1 project, app, Postgres and bucket on the Free plan (`plan_limit`), and 30 creations per hour (`too_many_creates`).
 
 | Action | Request |
 | --- | --- |
@@ -35,6 +35,8 @@ Base URL `https://api.olimpia.dev`, header `Authorization: Bearer $OLIMPIA_TOKEN
 | Deployments | `GET /apps/<app_id>/deployments` |
 | Build log | `GET /apps/<app_id>/deployments/<deployment_id>/log?offset=0` |
 | Env vars | `GET` / `PUT /apps/<app_id>/env` with `{"vars": [{"key": "...", "value": "..."}]}` (PUT replaces all), or `PATCH` with `{"set": {"KEY": "value"}, "remove": ["OLD"]}` to merge |
+| Postgres extensions | `GET /postgres/<database_id>/extensions`; `PUT /postgres/<database_id>/extensions/<name>` with `{"enabled": true}` (`false` drops it) |
+| Postgres replication | `GET` / `PUT /postgres/<database_id>/replication` with `{"enabled": true}`; `POST /postgres/<database_id>/publications` with `{"name": "cdc", "tables": ["orders"]}` (omit `tables` for all); `DELETE /postgres/<database_id>/publications/<name>`; `DELETE /postgres/<database_id>/slots/<name>` |
 
 ## Deploy from GitHub Actions
 

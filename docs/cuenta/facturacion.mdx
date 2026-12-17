@@ -6,15 +6,32 @@ sidebar:
   icon: credit-card
 ---
 
-Olimpia cobra por el uso real de tus servicios: la memoria, la CPU y el disco que usan de verdad, medidos por minuto, no lo que reservan. Un servicio apagado no cuesta nada. Cada plan trae uso incluido, y los precios están en dólares, más impuestos.
+Empezás gratis, sin tarjeta. En los planes pagos, Olimpia cobra por el uso real de tus servicios: la memoria, la CPU y el disco que usan de verdad, medidos por minuto, no lo que reservan. Un servicio apagado no cuesta nada. Hobby y Pro traen uso incluido, y los precios están en dólares, más impuestos.
 
 ## Planes
 
-| | Hobby | Pro |
-| --- | --- | --- |
-| **Precio** | USD 5 por mes | USD 20 por mes |
-| **Uso incluido** | USD 5 por mes | USD 20 por mes |
-| **Soporte** | Por email | Prioritario, en un día hábil |
+| | Free | Hobby | Pro |
+| --- | --- | --- | --- |
+| **Precio** | USD 0, sin tarjeta | USD 5 por mes | USD 20 por mes |
+| **Uso incluido** | Lo que entra en sus topes | USD 5 por mes | USD 20 por mes |
+| **Proyectos** | 1 | 20 | 20 |
+| **Apps** | 1 de 512 MB | 20 de hasta 4 GB | 20 de hasta 4 GB |
+| **Postgres** | 1 de 512 MB | 10 de hasta 8 GB | 10 de hasta 8 GB |
+| **Buckets** | 1, hasta 1 GB | 10, sin tope de espacio | 10, sin tope de espacio |
+| **Redis** | No | 10 | 10 |
+| **Dominios de email** | No | 10 | 10 |
+| **Soporte** | — | Por email | Prioritario, en un día hábil |
+
+### Plan Free [#plan-free]
+
+- **No vence y no se cobra.** Toda cuenta nueva empieza en Free.
+- **Si tenés varios equipos en Free**, tus apps, bases y buckets se cuentan entre todos.
+- **Si llegás a un tope**, lo que ya creaste sigue funcionando. Para crear más, elegí Hobby o Pro.
+- **Si el bucket pasa 1 GB**, deja de aceptar archivos nuevos. Podés seguir leyendo y borrando, y vuelve a aceptar subidas a los pocos minutos de bajar de 1 GB o de elegir un plan.
+- **Cuando elegís Hobby o Pro**, tu app y tu base pasan a los límites del plan en un minuto, sin reiniciarse.
+- **Si un plan termina**, no se borra ni se apaga nada. La app toma el tamaño de Free en su próximo deploy, y los buckets que sumen más de 1 GB dejan de aceptar archivos nuevos.
+
+### Hobby y Pro [#hobby-y-pro]
 
 - Lo que pase del uso incluido se paga por uso. Con Hobby, si usás USD 3 pagás 5; si usás USD 8, pagás 8.
 - El uso incluido no se acumula de un mes al otro.
@@ -41,35 +58,28 @@ Un ejemplo: una app y una base que en promedio usan 0,5 GB de memoria y 0,1 vCPU
 **Cuenta → Facturación** muestra:
 
 - **Tu plan**: cuánto cuesta, cuándo se renueva y **Administrar suscripción y facturas**, que abre el portal de pagos para cambiar la tarjeta, cambiar o cancelar el plan y bajar tus facturas. Un plan cancelado sigue activo hasta el final del período.
-- **Elegí un plan**, si todavía no tenés uno: Hobby o Pro. Te lleva al pago y volvés a la consola con el plan activo.
+- **Elegí un plan**, si estás en Free: Hobby o Pro. Te lleva al pago y volvés a la consola con el plan activo.
 - **Uso de este período**: memoria, CPU, disco, buckets y emails enviados, con lo usado contra lo incluido y el estimado a pagar.
 - **Consumo por proyecto**: lo que usó cada proyecto en cada mes, a precio de lista. El email se cuenta por cuenta, no por proyecto.
 
-## Durante el acceso anticipado
-
-Olimpia no pide tarjeta para empezar. Tu uso se mide desde el primer día y lo ves en **Facturación**; el cobro arranca cuando elegís un plan.
-
 ## Lo que todavía no está
 
-- **La prueba gratis** que figura en [olimpia.dev](https://olimpia.dev) (USD 5 de uso por única vez, durante 30 días) todavía no está activa.
 - **El tope de gasto** todavía no se puede configurar.
 - **El tráfico de salida** (USD 0,05 por GB) todavía no se mide ni se cobra.
 
 ## Límites
 
-El precio depende del uso, pero cada servicio tiene un techo de recursos, igual en todos los planes:
+El precio depende del uso, pero cada servicio tiene un techo de recursos:
 
-| Servicio | Memoria | CPU |
+| Servicio | Free | Hobby y Pro |
 | --- | --- | --- |
-| App | 4 GB | 4 vCPU |
-| Postgres | 8 GB | 4 vCPU |
-| Redis | 2 GB | 2 vCPU |
-
-Además, cada cuenta puede tener hasta 20 apps.
+| App | 512 MB y 1 vCPU | 4 GB y 4 vCPU |
+| Postgres | 512 MB y 1 vCPU | 8 GB y 4 vCPU |
+| Redis | — | 2 GB y 2 vCPU |
 
 ## Desde tu agente
 
-- `get_usage` devuelve el uso actual de un proyecto.
+- `get_usage` devuelve el plan de la cuenta y el uso actual de un proyecto.
 - `estimate_cost` simula el costo mensual de una configuración a partir de su uso promedio, y cuánto pagarías en Hobby y en Pro.
 
 Ver [Herramientas](/agentes/herramientas#costos).

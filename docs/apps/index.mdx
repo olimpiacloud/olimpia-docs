@@ -35,7 +35,7 @@ Una app de Olimpia es un contenedor que corre tu código y responde en `https://
 - **[Logs y métricas](/apps/logs-y-metricas)**: el log de cada build, los logs de la app en vivo y CPU, memoria y disco de los últimos 7 días.
 - **[Red interna](/plataforma/red-interna)** hacia tus bases Postgres y Redis.
 - **[Olimpia CDN](/cdn) y [Analytics](/apps/logs-y-metricas#analytics)** en cada app, sin instalar nada.
-- **Pago por uso.** Cada app corre con hasta 4 GB de memoria y 4 vCPU, y pagás solo lo que usa. Ver [Límites](#límites).
+- **Pago por uso.** Cada app corre con hasta 4 GB de memoria y 4 vCPU, y pagás solo lo que usa. La primera entra en el plan Free. Ver [Límites](#límites).
 
 ## Lo que tu app necesita
 
@@ -63,11 +63,11 @@ Cada app tiene estas pestañas:
 
 | Límite | Valor |
 | --- | --- |
-| Memoria | 4 GB por app. Si el proceso la supera, se corta y la app se reinicia. |
-| CPU | 4 vCPU por app. |
+| Memoria | 4 GB por app (512 MB en Free). Si el proceso la supera, se corta y la app se reinicia. |
+| CPU | 4 vCPU por app (1 en Free). |
 | Disco del contenedor | Temporal. Una app que escribe más de 5 GB en su contenedor se recrea. |
-| Apps | 20 por cuenta. |
+| Apps | 20 por cuenta (1 en Free). |
 | Variables | 200 por app, de hasta 32 KB cada una. |
 | Dominios propios | 10 por app. |
 
-Los límites son iguales en todos los planes. Los precios están en [Precios y facturación](/cuenta/facturacion).
+Los planes y los precios están en [Precios y facturación](/cuenta/facturacion).

@@ -49,7 +49,7 @@ Details of an app: URL, source, build settings, connected databases, domains, an
 
 ### `get_usage`
 
-Current usage of a project: apps online and building, objects and bytes in buckets, email domains, and recipients sent this month, against the monthly quota. To estimate what it costs, use [`estimate_cost`](#costos).
+The account's plan (`account.plan`: `free`, `credits`, `hobby`, `pro`, or `exempt`, and on `free` its caps in `account.limits`) and the current usage of a project: apps online and building, objects and bytes in buckets, email domains, and recipients sent this month, against the monthly quota. To estimate what it costs, use [`estimate_cost`](#costos).
 
 ## Deploy [#desplegar]
 
@@ -166,7 +166,7 @@ Adds, changes, or deletes variables, merging them with the existing ones. They a
 
 ### `create_project`
 
-Creates a project.
+Creates a project. Every account starts with one, and the Free plan includes only that one.
 
 | Parameter | Type | |
 | --- | --- | --- |
@@ -369,7 +369,7 @@ Simulates the approximate monthly cost of a setup from its expected average usag
 | `bucket_gb` | number | GB stored in buckets. |
 | `emails` | number | Email recipients per month. |
 
-All of them are optional and `project` is not needed. It returns each line in USD (`lines`, with `kind`, `quantity`, `unit`, `usd_per_unit`, and `usd`), the usage total (`usage_usd`), and what each plan would charge (`monthly_usd.hobby` and `monthly_usd.pro`): Hobby, USD 5 per month with USD 5 of usage included, and Pro, USD 20 per month with USD 20, paying for the usage above what is included. It is an estimate: real usage varies with traffic. See [Pricing and billing](/cuenta/facturacion).
+All of them are optional and `project` is not needed. It returns each line in USD (`lines`, with `kind`, `quantity`, `unit`, `usd_per_unit`, and `usd`), the usage total (`usage_usd`), and what each plan would charge (`monthly_usd.hobby` and `monthly_usd.pro`): Hobby, USD 5 per month with USD 5 of usage included, and Pro, USD 20 per month with USD 20, paying for the usage above what is included. If what you need fits in the [Free plan](/cuenta/facturacion#plan-free), you pay nothing. It is an estimate: real usage varies with traffic. See [Pricing and billing](/cuenta/facturacion).
 
 ## Delete [#borrar]
 

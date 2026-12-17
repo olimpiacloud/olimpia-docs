@@ -6,15 +6,32 @@ sidebar:
   icon: credit-card
 ---
 
-Olimpia charges for what your services really use: the memory, CPU, and disk they actually consume, measured every minute, not what they reserve. A stopped service costs nothing. Every plan includes usage, and prices are in US dollars, plus taxes.
+You start for free, with no card. On the paid plans, Olimpia charges for what your services really use: the memory, CPU, and disk they actually consume, measured every minute, not what they reserve. A stopped service costs nothing. Hobby and Pro include usage, and prices are in US dollars, plus taxes.
 
 ## Plans [#planes]
 
-| | Hobby | Pro |
-| --- | --- | --- |
-| **Price** | USD 5 per month | USD 20 per month |
-| **Included usage** | USD 5 per month | USD 20 per month |
-| **Support** | By email | Priority, within one business day |
+| | Free | Hobby | Pro |
+| --- | --- | --- | --- |
+| **Price** | USD 0, no card | USD 5 per month | USD 20 per month |
+| **Included usage** | Whatever fits in its caps | USD 5 per month | USD 20 per month |
+| **Projects** | 1 | 20 | 20 |
+| **Apps** | 1 with 512 MB | 20 with up to 4 GB | 20 with up to 4 GB |
+| **Postgres** | 1 with 512 MB | 10 with up to 8 GB | 10 with up to 8 GB |
+| **Buckets** | 1, up to 1 GB | 10, no storage cap | 10, no storage cap |
+| **Redis** | No | 10 | 10 |
+| **Email domains** | No | 10 | 10 |
+| **Support** | — | By email | Priority, within one business day |
+
+### Free plan [#plan-free]
+
+- **It does not expire and is never billed.** Every new account starts on Free.
+- **If you have several teams on Free**, your apps, databases, and buckets count together across them.
+- **If you reach a cap**, what you already created keeps running. To create more, choose Hobby or Pro.
+- **If the bucket goes over 1 GB**, it stops accepting new files. You can still read and delete, and uploads come back a few minutes after you drop below 1 GB or choose a plan.
+- **When you choose Hobby or Pro**, your app and database move to the limits of the plan within a minute, without restarting.
+- **If a plan ends**, nothing is deleted or stopped. The app takes the Free size on its next deploy, and buckets that add up to more than 1 GB stop accepting new files.
+
+### Hobby and Pro [#hobby-y-pro]
 
 - Usage above what is included is paid by usage. On Hobby, if you use USD 3 you pay 5; if you use USD 8, you pay 8.
 - Included usage does not roll over from one month to the next.
@@ -41,35 +58,28 @@ An example: an app and a database that together average 0.5 GB of memory and 0.1
 **Account → Billing** shows:
 
 - **Your plan**: what it costs, when it renews, and **Manage subscription and invoices**, which opens the payment portal to change your card, change or cancel the plan, and download your invoices. A canceled plan stays active until the end of the period.
-- **Choose a plan**, if you don't have one yet: Hobby or Pro. It takes you to the payment page and brings you back to the console with the plan active.
+- **Choose a plan**, if you are on Free: Hobby or Pro. It takes you to the payment page and brings you back to the console with the plan active.
 - **Usage this period**: memory, CPU, disk, buckets, and emails sent, with what you used against what is included and the estimated amount to pay.
 - **Usage by project**: what each project used in each month, at list price. Email is counted per account, not per project.
 
-## During early access [#durante-el-acceso-anticipado]
-
-Olimpia does not ask for a card to get started. Your usage is measured from day one and you can see it in **Billing**; charges start when you choose a plan.
-
 ## What is not available yet [#lo-que-todavía-no-está]
 
-- **The free trial** shown on [olimpia.dev](https://olimpia.dev) (USD 5 of usage, once, for 30 days) is not active yet.
 - **Spending caps** cannot be configured yet.
 - **Outbound traffic** (USD 0.05 per GB) is not measured or billed yet.
 
 ## Limits [#límites]
 
-The price depends on usage, but every service has a resource ceiling, the same on every plan:
+The price depends on usage, but every service has a resource ceiling:
 
-| Service | Memory | CPU |
+| Service | Free | Hobby and Pro |
 | --- | --- | --- |
-| App | 4 GB | 4 vCPU |
-| Postgres | 8 GB | 4 vCPU |
-| Redis | 2 GB | 2 vCPU |
-
-Each account can also have up to 20 apps.
+| App | 512 MB and 1 vCPU | 4 GB and 4 vCPU |
+| Postgres | 512 MB and 1 vCPU | 8 GB and 4 vCPU |
+| Redis | — | 2 GB and 2 vCPU |
 
 ## From your agent [#desde-tu-agente]
 
-- `get_usage` returns the current usage of a project.
+- `get_usage` returns the account's plan and the current usage of a project.
 - `estimate_cost` simulates the monthly cost of a setup from its average usage, and what you would pay on Hobby and on Pro.
 
 See [Tools](/agentes/herramientas#costos).

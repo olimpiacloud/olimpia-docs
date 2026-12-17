@@ -36,7 +36,7 @@ An Olimpia app is a container that runs your code and responds at `https://<subd
 - **[Logs and metrics](/apps/logs-y-metricas)**: the log for each build, live app logs, and CPU, memory, and disk usage for the last 7 days.
 - **[Private network](/plataforma/red-interna)** access to your Postgres and Redis databases.
 - **[Olimpia CDN](/cdn) and [Analytics](/apps/logs-y-metricas#analytics)** on every app, with nothing to install.
-- **Usage-based pricing.** Each app runs with up to 4 GB of memory and 4 vCPU, and you pay only for what it uses. See [Limits](#límites).
+- **Usage-based pricing.** Each app runs with up to 4 GB of memory and 4 vCPU, and you pay only for what it uses. The first one fits in the Free plan. See [Limits](#límites).
 
 ## What your app needs [#lo-que-tu-app-necesita]
 
@@ -64,11 +64,11 @@ Each app has these tabs:
 
 | Limit | Value |
 | --- | --- |
-| Memory | 4 GB per app. If the process goes over it, it is stopped and the app restarts. |
-| CPU | 4 vCPU per app. |
+| Memory | 4 GB per app (512 MB on Free). If the process goes over it, it is stopped and the app restarts. |
+| CPU | 4 vCPU per app (1 on Free). |
 | Container disk | Temporary. An app that writes more than 5 GB to its container is recreated. |
-| Apps | 20 per account. |
+| Apps | 20 per account (1 on Free). |
 | Variables | 200 per app, up to 32 KB each. |
 | Custom domains | 10 per app. |
 
-The limits are the same on every plan. Prices are in [Pricing and billing](/cuenta/facturacion).
+Plans and prices are in [Pricing and billing](/cuenta/facturacion).

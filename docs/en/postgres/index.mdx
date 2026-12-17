@@ -52,8 +52,8 @@ The `app` user owns its database but is not a superuser:
 
 | Limit | Value |
 | --- | --- |
-| Memory | 8 GB per database. |
-| CPU | 4 vCPU per database. |
+| Memory | 8 GB per database (512 MB on Free). |
+| CPU | 4 vCPU per database (1 on Free). |
 | Connections | 20 at the same time with the `app` user, plus 10 for the `cdc` [replication user](/postgres/replicacion). |
 | `pg_cron` jobs | 4 running at the same time. |
 

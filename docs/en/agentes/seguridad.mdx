@@ -36,6 +36,7 @@ Every tool calls the same API the console uses, with the token from the request.
 | --- | --- |
 | Calls to `/mcp` | 240 per minute per token |
 | Apps, databases, buckets, email domains, projects, and environments created | 30 per hour per account, counting the console and the API |
+| Resources per plan | Past the cap, creating answers `plan_limit`. See [Plans](/cuenta/facturacion#planes) |
 | Failed connection code attempts | 10 every 10 minutes per agent |
 | Rows per read query | 200 |
 | SQL write duration | 30 seconds |
