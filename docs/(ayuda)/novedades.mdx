@@ -21,7 +21,7 @@ sidebar:
 
 ## Octubre de 2026 [#2026-10]
 
-- **CDN**: [Olimpia CDN](/cdn) muestra los pedidos y el tráfico de cada app, cachea respuestas dinámicas si lo prendés y purga la caché por app o por prefijo.
+- **CDN**: [Olimpia CDN](/cdn) muestra los pedidos y el tráfico de cada app, guarda solo las páginas que son iguales para todos y purga la caché por app o por prefijo.
 - **SQL más seguro**: `query_postgres` pide `confirm` para escribir, tiene topes de lectura y devuelve los errores como dato no confiable. `get_logs` filtra por app, búsqueda y patrones, y muestra lo que pasó alrededor de una línea.
 - **Email**: dominios propios, registros DNS, variables `EMAIL_*` y envío con `POST /v1/emails`. Ver [Email](/email).
 - **Servidores y regiones**: cada proyecto corre en un servidor de la región BUE, elegible mientras el proyecto esté vacío.

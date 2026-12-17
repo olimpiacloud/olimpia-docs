@@ -1,6 +1,6 @@
 ---
 title: CDN
-description: Olimpia CDN serves your apps from the location closest to each user. Per-app metrics, optional response caching, and purging by domain or by prefix.
+description: Olimpia CDN serves your apps from the location closest to each user. Per-app metrics, automatic page caching, and purging by domain or by prefix.
 sidebar:
   label: Overview
   icon: earth
@@ -11,7 +11,7 @@ All web traffic to your apps goes through Olimpia CDN, which handles it from the
 ## Where to find it [#dónde-está]
 
 - **CDN**, in the project sidebar, lists every app with its domains, its requests, and how much was served from the cache.
-- The **CDN** tab of each app has the details, response caching, and purging.
+- The **CDN** tab of each app has the details, page caching, and purging.
 
 ## Metrics [#métricas]
 
@@ -28,26 +28,32 @@ The app tab adds **Paths reaching your app**: the ten paths with the most reques
 
 ## What gets cached [#qué-se-cachea]
 
-Out of the box, Olimpia CDN caches static files (images, JS, CSS, fonts) and honors the `Cache-Control` your app serves them with. HTML and API responses always reach your app.
+Out of the box, Olimpia CDN caches static files (images, JS, CSS, fonts) and honors the `Cache-Control` your app serves them with. It also stores the [pages that are the same for everyone](#respuestas-dinamicas). API responses always reach your app.
 
-## Caching dynamic responses [#respuestas-dinamicas]
+## Caching pages [#respuestas-dinamicas]
 
-To also cache HTML and API responses, turn on **Cache dynamic responses** in the app's **CDN** tab and mark in your code what can be stored:
+After each deploy, Olimpia CDN requests your home page and some of its links, in Spanish and English. If the home page can be stored and no page changes with the language, it turns page caching on by itself. It stores:
+
+- **Static Next pages**, which are already marked.
+- **HTML files**: responses with `Last-Modified` and no `Cache-Control`, `Expires`, or `Pragma`, such as those of a static site served by nginx or Caddy.
+- **Pages you mark** with `s-maxage`:
 
 ```txt
 Cache-Control: public, s-maxage=60
 ```
 
-With the option on:
+These always reach your app:
 
-- **Only responses that carry `Cache-Control` are cached.** A response without that header is not cached, not even a static file.
-- **`Vary` is ignored.** Do not mark as `public` a response that changes with the cookie or the language.
-- **Every deploy purges the app's cache**, so the new version never mixes with old responses.
+- Requests with `Authorization` or with cookies, other than those of Google Analytics, Google Ads, Meta, and PostHog.
+- Responses with `Set-Cookie`, `no-store`, `no-cache`, or `private`.
+- API responses.
 
-The change applies in under a minute, both when you turn it on and when you turn it off.
+**`Vary` is honored** for the language and Next's headers; with any other header, such as `Cookie`, the page is not stored. **Every deploy clears the stored pages.** Between deploys, a change to a Next page or an HTML file can take about a minute to show.
+
+You can turn **Cache pages** on or off in the app's **CDN** tab. From then on it stays the way you leave it, and deploys do not change it. The change applies in under a minute.
 
 :::warning
-Never mark a response with one user's data as `public`: the cache would serve it to anyone who requests the same URL.
+Never mark a page with one user's data with `s-maxage`. And if your app changes a page by country without saying so in `Vary`, turn page caching off: the first stored response would be served to everyone.
 :::
 
 ## Purging the cache [#purgar-la-caché]
@@ -67,7 +73,7 @@ With a [personal token](/cuenta/tokens):
 | --- | --- | --- |
 | `GET` | `/apps/cdn?project={id}&period=day` | Traffic for every app in the project. `period` is `day` or `week`. |
 | `GET` | `/apps/{id}/cdn?period=day` | Details for one app, with the paths that reach it. |
-| `PUT` | `/apps/{id}/cdn` | Turns response caching on or off: `{"cache": true}`. |
+| `PUT` | `/apps/{id}/cdn` | Turns page caching on or off: `{"cache": true}`. |
 | `POST` | `/apps/{id}/cdn/purge` | Purges everything, or a prefix with `{"prefix": "/blog"}`. |
 
 The [MCP server](/agentes/herramientas) does not have CDN tools yet.
