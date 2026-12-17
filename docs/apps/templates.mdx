@@ -5,21 +5,21 @@ seo:
   title: Instalar n8n, Metabase, Umami y otros templates
 ---
 
-En **Apps → Nueva app → Templates**, buscá la herramienta, elegí un nombre y desplegá. Olimpia crea la app, la base Postgres y el Redis si los necesita, y genera las claves.
+En **Apps → Nueva app → Templates**, busca la herramienta, elige un nombre y despliega. Olimpia crea la app, la base Postgres y el Redis si los necesita, y genera las claves.
 
 Después es una app más, con sus [variables](/apps/variables), [dominios](/apps/dominios) y [logs](/apps/logs-y-metricas).
 
-El catálogo reúne herramientas que corren en un solo contenedor. Las que necesitan disco persistente o varios contenedores todavía no entran.
+El catálogo reúne herramientas que se ejecutan en un solo contenedor. Las que necesitan disco persistente o varios contenedores todavía no entran.
 
 ## Antes de usarlos
 
-- El primer arranque puede tardar unos minutos si corre migraciones. Se ve en **Logs**.
-- Si cambiás el subdominio o agregás un dominio propio, actualizá las variables que tienen la URL vieja.
-- Para actualizar, tocá **Deployar**. Para otra versión, cambiá la imagen en **Configuración**.
+- El primer arranque puede tardar unos minutos si ejecuta migraciones. Se ve en **Logs**.
+- Si cambias el subdominio o agregas un dominio propio, actualiza las variables que tienen la URL anterior.
+- Para actualizar, selecciona **Desplegar**. Para otra versión, cambia la imagen en **Configuración**.
 
 ## n8n
 
-Abrí la URL y creá la cuenta de dueño. Los workflows, las credenciales y los archivos quedan en Postgres.
+Abre la URL y crea la cuenta de dueño. Los workflows, las credenciales y los archivos quedan en Postgres.
 
 :::warning
 No cambies `N8N_ENCRYPTION_KEY`. Sin esa clave, n8n no puede leer las credenciales guardadas.
@@ -27,11 +27,11 @@ No cambies `N8N_ENCRYPTION_KEY`. Sin esa clave, n8n no puede leer las credencial
 
 ## Umami
 
-Entrá con `admin` y `umami`, y cambiá la contraseña.
+Ingresa con `admin` y `umami`, y cambia la contraseña.
 
 ## Metabase
 
-El primer arranque tarda unos minutos. Para consultar una base de Olimpia, usá el host interno que muestra su pestaña **Conexión**.
+El primer arranque tarda unos minutos. Para consultar una base de Olimpia, usa el host interno que muestra su pestaña **Conexión**.
 
 ## Centrifugo
 
@@ -41,6 +41,6 @@ El panel está en la URL de la app, con la contraseña de `CENTRIFUGO_ADMIN_PASS
 | --- | --- |
 | Publicar | `/api/*`, con `CENTRIFUGO_HTTP_API_KEY` en el header `X-API-Key` |
 | Conectarse | `wss://<subdominio>.olimpia.cc/connection/websocket`, con un JWT firmado con `CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY` |
-| Orígenes | `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` viene en `*`. Poné el de tu frontend. |
+| Orígenes | `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` viene en `*`. Indica el de tu frontend. |
 
-Guarda el historial en memoria. Para conservarlo, creá un [Redis](/redis) y cargá `CENTRIFUGO_ENGINE_TYPE=redis` y `CENTRIFUGO_ENGINE_REDIS_ADDRESS`.
+Guarda el historial en memoria. Para conservarlo, crea un [Redis](/redis) y carga `CENTRIFUGO_ENGINE_TYPE=redis` y `CENTRIFUGO_ENGINE_REDIS_ADDRESS`.

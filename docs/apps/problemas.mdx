@@ -5,29 +5,29 @@ seo:
   title: Errores de deploy y cómo arreglarlos
 ---
 
-Abrí el deploy en **Deploys** y leé el final del log.
+Abre el deploy en **Deploys** y lee el final del log.
 
 ## Errores de deploy
 
 | Error | Qué hacer |
 | --- | --- |
-| `source_failed` | No se pudo traer el código. En GitHub, revisá la rama y el acceso al repositorio. Si lo subiste, subilo otra vez. |
+| `source_failed` | No se pudo descargar el código. En GitHub, revisa la rama y el acceso al repositorio. Si lo subiste, súbelo otra vez. |
 | `build_failed` | El error está en el log del build. |
-| `release_failed` | El proceso termina apenas arranca. Mirá **Logs**. |
+| `release_failed` | El proceso termina apenas arranca. Revisa **Logs**. |
 | `timeout` | El build pasó los 30 minutos. |
-| `import_failed`, `internal_error` | Es nuestro. Desplegá de nuevo y, si se repite, escribinos. |
+| `import_failed`, `internal_error` | Es un error de la plataforma. Despliega de nuevo y, si se repite, escríbenos. |
 
 ## El build falla
 
-**No sabe cómo arrancar.** Agregá un script `start` o un `Procfile`. En un monorepo, revisá la **Carpeta raíz**.
+**No sabe cómo arrancar.** Agrega un script `start` o un `Procfile`. En un monorepo, revisa la **Carpeta raíz**.
 
-**El lockfile no coincide.** Regeneralo en tu máquina, commitealo y desplegá.
+**El lockfile no coincide.** Regenéralo en tu máquina, inclúyelo en un commit y despliega.
 
-**Falta una variable.** Las que se leen durante el build, como `NEXT_PUBLIC_*`, tienen que estar cargadas antes.
+**Falta una variable.** Las que se leen durante el build, como `NEXT_PUBLIC_*`, deben estar cargadas antes.
 
-**Se queda sin memoria.** Bajá el paralelismo o usá un `Dockerfile` multi-stage.
+**Se queda sin memoria.** Baja el paralelismo o usa un `Dockerfile` multi-stage.
 
-**Falla un módulo nativo**, como `sharp` o `canvas`. Usá un `Dockerfile` con una imagen Debian completa.
+**Falla un módulo nativo**, como `sharp` o `canvas`. Usa un `Dockerfile` con una imagen Debian completa.
 
 ## Está Online y no responde
 
@@ -35,9 +35,9 @@ Abrí el deploy en **Deploys** y leé el final del log.
 
 **Se reinicia todo el tiempo.** Falta una variable o la base.
 
-**No conecta con la base.** Usá `DATABASE_URL` como la carga Olimpia, que es la URL interna.
+**No conecta con la base.** Usa `DATABASE_URL` como la carga Olimpia, que es la URL interna.
 
-**404 al recargar una SPA.** Tu servidor tiene que devolver `index.html` en las rutas que no son archivos.
+**404 al recargar una SPA.** Tu servidor debe devolver `index.html` en las rutas que no son archivos.
 
 ## Aparece una página de Olimpia
 
@@ -47,6 +47,6 @@ Ese subdominio no tiene un deploy online: la app no terminó el primero o cambi�
 
 Casi siempre falta el `TXT` de `_olimpia`. La consola muestra qué espera y qué encuentra. Ver [Dominios](/apps/dominios).
 
-## Escribinos
+## Escríbenos
 
 A [hola@olimpia.dev](mailto:hola@olimpia.dev), con el nombre de la app.

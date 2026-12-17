@@ -9,11 +9,11 @@ Está incluido en Hobby y Pro.
 
 ## Verificar el dominio
 
-1. En **Email**, tocá **Agregar dominio**. Conviene un subdominio, como `mail.tuempresa.com`, para cuidar la reputación del correo de tu equipo.
-2. Cargá en tu DNS los registros que muestra la consola: DKIM, SPF, `MX` y, si podés, DMARC.
-3. Tocá **Verificar**. Puede tardar unos minutos.
+1. En **Email**, selecciona **Agregar dominio**. Conviene un subdominio, como `mail.empresa.com`, para cuidar la reputación del correo de tu equipo.
+2. Carga en tu DNS los registros que muestra la consola: DKIM, SPF, `MX` y, si puedes, DMARC.
+3. Selecciona **Verificar**. Puede tardar unos minutos.
 
-Después agregá el dominio en las [variables](/apps/variables) de tu app y desplegá.
+Después agrega el dominio en las [variables](/apps/variables) de tu app y despliega.
 
 ## Enviar
 
@@ -56,14 +56,14 @@ Responden `{ "error": { "code", "message" } }`.
 | `401` | La key falta o no es válida. |
 | `403` | El `from` es de otro dominio, o el dominio está sin verificar o suspendido. |
 | `429` | Llegaste al cupo del mes. |
-| `502` | El envío no respondió. Reintentá más tarde. |
+| `502` | El envío no respondió. Reintenta más tarde. |
 
 ## Límites
 
 Son 3.000 destinatarios por mes por equipo.
 
-Si en 7 días mandás 50 emails o más y rebota más del 10 %, o más del 0,3 % se marca como spam, el dominio se suspende. Para reactivarlo, escribinos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
+Si en 7 días envías 50 emails o más y rebota más del 10 %, o más del 0,3 % se marca como spam, el dominio se suspende. Para reactivarlo, escríbenos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
 ## La key
 
-Solo manda desde su dominio. Si se filtra, rotala desde el detalle del dominio y redesplegá las apps que la usan, que ya tienen la nueva cargada.
+Solo envía desde su dominio. Si se filtra, rótala desde el detalle del dominio y vuelve a desplegar las apps que la usan, que ya tienen la nueva cargada.

@@ -7,7 +7,7 @@ seo:
 
 Las herramientas aceptan nombres o ids. `project` es opcional si hay un solo proyecto, y `tienda.staging` apunta a un [ambiente](/cuenta/proyectos#ambientes).
 
-Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que tiene que aprobar una persona.
+Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que debe aprobar una persona.
 
 ## Ver
 
@@ -15,7 +15,7 @@ Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que tiene
 | --- | --- |
 | `login` | Conecta la cuenta desde el plugin de Claude Code. Con `code`, canjea el código. |
 | `list_projects` | Proyectos y ambientes, con la salud de sus apps. |
-| `get_project` | Apps, bases y buckets de un proyecto. Conviene empezar por acá. |
+| `get_project` | Apps, bases y buckets de un proyecto. Recomendado como primer paso. |
 | `get_app` | URL, configuración, dominios y últimos deploys. |
 | `get_usage` | Plan, topes y uso actual. |
 | `estimate_cost` | Costo mensual aproximado según `memory_gb`, `vcpu`, `disk_gb`, `bucket_gb` y `emails`. |
@@ -70,7 +70,7 @@ Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que tiene
 | `get_connection` | URLs y credenciales. En email, los registros DNS y su estado. |
 | `set_public_access` | Abre o cierra una base o un bucket a internet. ✱ al abrir. |
 | `list_tables` | Tablas y vistas, con filas y tamaño. |
-| `query_postgres` | Corre SQL. ✱ con `write: true`. |
+| `query_postgres` | Ejecuta SQL. ✱ con `write: true`. |
 
 Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escritura acepta varias sentencias, en una transacción de 30 segundos como máximo.
 
@@ -87,13 +87,13 @@ Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escrit
 
 | | |
 | --- | --- |
-| `list_extensions` | El catálogo y cuáles están prendidas. |
-| `set_extension` | Prende o apaga una. ✱ al apagar. |
+| `list_extensions` | El catálogo y cuáles están activas. |
+| `set_extension` | Activa o desactiva una. ✱ al desactivar. |
 | `get_replication` | Usuario, publicaciones, slots y atraso. |
 | `set_replication` | Activa o desactiva el usuario `cdc`. ✱ al desactivar. |
 | `create_publication` | De todas las tablas, o de las que pases en `tables`. |
 | `drop_publication` | Borra una publicación. ✱ |
-| `drop_replication_slot` | Borra un slot. El consumidor empieza de cero. ✱ |
+| `drop_replication_slot` | Borra un slot. El consumidor comienza desde el principio. ✱ |
 
 ## Observar
 
@@ -115,4 +115,4 @@ Lee las últimas 2000 líneas de cada app. Las repetidas se agrupan: `pattern:<h
 
 ## Borrar
 
-`delete_app`, `delete_resource` y `delete_environment` borran todo lo que hay adentro, sin vuelta atrás. ✱
+`delete_app`, `delete_resource` y `delete_environment` borran todo lo que hay adentro, de forma irreversible. ✱

@@ -5,7 +5,7 @@ seo:
   title: Builds con Dockerfile o detección automática
 ---
 
-Si hay un `Dockerfile` en la ruta configurada, se usa ese. Si no, [Railpack](https://railpack.com) detecta el lenguaje y arma la imagen.
+Si hay un `Dockerfile` en la ruta configurada, se usa ese. Si no, [Railpack](https://railpack.com) detecta el lenguaje y genera la imagen.
 
 | Lenguaje | Lo detecta por | Arranca con |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Si hay un `Dockerfile` en la ruta configurada, se usa ese. Si no, [Railpack](htt
 
 ## Cambiar el comando de inicio
 
-Cualquiera de estos alcanza:
+Puedes usar cualquiera de estas opciones:
 
 - Un script `start` en `package.json`.
 - Un `Procfile`, por ejemplo `web: uvicorn main:app --host 0.0.0.0 --port $PORT`.
@@ -35,7 +35,7 @@ Cualquiera de estos alcanza:
 
 ## Migraciones
 
-El build corre en otra máquina y no llega a tus bases. Corré las migraciones al arrancar:
+El build se ejecuta en otra máquina y no llega a tus bases. Ejecuta las migraciones al arrancar:
 
 ```json package.json
 { "scripts": { "start": "prisma migrate deploy && node server.js" } }
@@ -43,14 +43,14 @@ El build corre en otra máquina y no llega a tus bases. Corré las migraciones a
 
 ## Variables públicas
 
-`NEXT_PUBLIC_*` y `VITE_*` se copian al bundle durante el build. Si las cambiás, desplegá de nuevo.
+`NEXT_PUBLIC_*` y `VITE_*` se copian al bundle durante el build. Si las cambias, despliega de nuevo.
 
 ## Acropolis
 
 [Acropolis](https://acropolis.olimpia.dev) es nuestro propio builder, open source y todavía experimental. Se elige en **Configuración → Builder**.
 
-Ignora el `Dockerfile`. Si no puede construir la app, sigue con el builder de siempre. Un push solo redespliega si toca archivos de los que depende la imagen.
+Ignora el `Dockerfile`. Si no puede construir la app, usa el builder predeterminado. Un push solo redespliega si toca archivos de los que depende la imagen.
 
 ## Límites
 
-Cada build tiene 30 minutos como máximo. Los de distintas apps corren en paralelo.
+Cada build tiene 30 minutos como máximo. Los de distintas apps se ejecutan en paralelo.

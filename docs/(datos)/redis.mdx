@@ -5,7 +5,7 @@ seo:
   title: Redis administrado en Buenos Aires
 ---
 
-En **Bases de datos**, elegí Redis y tocá **Crear instancia**. Agregala en las [variables](/apps/variables) de tu app y Olimpia carga `REDIS_URL`. Está incluido en Hobby y Pro.
+En **Bases de datos**, elige Redis y selecciona **Crear instancia**. Agrégala en las [variables](/apps/variables) de tu app y Olimpia carga `REDIS_URL`. Está incluido en Hobby y Pro.
 
 ```js
 import { Queue, Worker } from "bullmq";
@@ -18,13 +18,13 @@ new Worker("emails", async (job) => enviar(job.data), { connection });
 
 ## Memoria
 
-Guarda hasta 1 GB y nunca borra claves para hacer lugar. Al llegar al tope rechaza las escrituras y las lecturas siguen. Es lo que necesita una cola; a lo que uses como caché, ponele vencimiento con `EX`.
+Guarda hasta 1 GB y nunca borra claves para liberar espacio. Al llegar al tope rechaza las escrituras y las lecturas siguen. Es el comportamiento adecuado para una cola. Si lo usas como caché, define un vencimiento con `EX`.
 
 Los datos se guardan en disco y sobreviven a un reinicio.
 
 ## Desde afuera
 
-En **Conexión**, tocá **Permitir conexiones externas**. La URL empieza con `rediss://`, con doble s, porque TLS es obligatorio.
+En **Conexión**, selecciona **Permitir conexiones externas**. La URL empieza con `rediss://`, con doble s, porque TLS es obligatorio.
 
 ```bash
 redis-cli -u "rediss://default:<contraseña>@rd-<id>.db.olimpia.cc:6379" ping
@@ -32,7 +32,7 @@ redis-cli -u "rediss://default:<contraseña>@rd-<id>.db.olimpia.cc:6379" ping
 
 ## Cambiar la contraseña
 
-**Rotar contraseña** reinicia la instancia unos segundos y corta las conexiones abiertas. Después actualizá `REDIS_URL` y desplegá.
+**Rotar contraseña** reinicia la instancia unos segundos y corta las conexiones abiertas. Después actualiza `REDIS_URL` y despliega.
 
 ## Límites
 

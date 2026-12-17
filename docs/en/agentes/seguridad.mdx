@@ -1,13 +1,13 @@
 ---
 title: Permissions and limits
-description: What an agent can do in your account and what it has to ask you.
+description: What an agent can do in your account and what it must ask you first.
 seo:
   title: Agent permissions and limits
 ---
 
 An agent uses the same API as the console, with your permissions. You can see and revoke each connection in **Team → Agents & tokens**.
 
-## What it asks you
+## Actions that require confirmation
 
 These actions require the resource's exact name, and the skill tells the agent to ask for your permission first:
 
@@ -34,7 +34,7 @@ These actions require the resource's exact name, and the skill tells the agent t
 
 ## OAuth
 
-OAuth 2.1 with PKCE S256. Clients register themselves, with Client ID Metadata Document or dynamic registration, and find the server at `/.well-known/oauth-protected-resource`.
+OAuth 2.1 with PKCE S256. Clients register automatically, with Client ID Metadata Document or dynamic registration, and find the server at `/.well-known/oauth-protected-resource`.
 
 | Credential | Lasts |
 | --- | --- |

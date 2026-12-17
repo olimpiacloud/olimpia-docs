@@ -1,5 +1,5 @@
 ---
-title: Qué pedirle
+title: Ejemplos de uso
 description: Pedidos para copiar, y los pasos que sigue el agente en cada uno.
 seo:
   title: Prompts para desplegar con Claude Code, Codex y Cursor
@@ -8,12 +8,12 @@ seo:
 ## Desplegar una carpeta [#desplegar-una-carpeta-local]
 
 ```txt wrap
-Desplegá esta carpeta en Olimpia como una app nueva. Revisá el stack y que escuche en 0.0.0.0 y $PORT. Al terminar, probá la URL con curl y mirá los logs.
+Despliega esta carpeta en Olimpia como una app nueva. Revisa el stack y que escuche en 0.0.0.0 y $PORT. Al terminar, prueba la URL con curl y revisa los logs.
 ```
 
 ```txt
 create_app(name: "web", source: "upload", port: 3000)
-  → correr upload.command_git
+  → ejecutar upload.command_git
 deploy(app: "web", source_key: "<de create_app>")
 get_deployment(app: "web", wait_seconds: 50)
 get_logs(app: "web", since: "5m")
@@ -29,10 +29,10 @@ create_app(name: "api", source: "github", repo: "acme/api", branch: "main")
 
 `invalid_repo` significa que falta darle acceso a Olimpia en ese repositorio, desde **Apps → Nueva app**.
 
-## Sumar una base
+## Agregar una base de datos
 
 ```txt wrap
-Creá una base Postgres, conectala a mi app y hacé que las migraciones corran al arrancar. Después desplegá y verificá que las tablas existan.
+Crea una base Postgres, conéctala a mi app y haz que las migraciones se ejecuten al iniciar. Después despliega y verifica que las tablas existan.
 ```
 
 ```txt
@@ -41,10 +41,10 @@ deploy(app: "api")
 list_tables(database: "main")
 ```
 
-## Arreglar un deploy
+## Corregir un deploy
 
 ```txt wrap
-El último deploy de mi app falló. Leé el log, encontrá la causa en el código, corregila y volvé a desplegar. No reintentes sin cambios.
+El último deploy de mi app falló. Lee el log, encuentra la causa en el código, corrígela y vuelve a desplegar. No reintentes sin cambios.
 ```
 
 ```txt
@@ -64,7 +64,7 @@ rollback(app: "web", deployment: "<id>")
 ## Apuntar un dominio
 
 ```txt wrap
-Apuntá app.miempresa.com a mi app. Decime qué registros DNS crear y verificá hasta que esté activo.
+Apunta app.miempresa.com a mi app. Dime qué registros DNS crear y verifica hasta que esté activo.
 ```
 
 ```txt
@@ -72,10 +72,10 @@ add_domain(app: "web", domain: "app.miempresa.com")
 check_domain(app: "web", domain: "app.miempresa.com")
 ```
 
-## Levantar un template
+## Desplegar un template
 
 ```txt wrap
-Levantá n8n en Olimpia, en una app llamada flujos, y decime cómo entro a crear la cuenta.
+Despliega n8n en Olimpia, en una app llamada flujos, y dime cómo entro a crear la cuenta.
 ```
 
 ```txt
@@ -90,12 +90,12 @@ set_backups(database: "main", bucket: "backups")
 run_backup(database: "main")
 ```
 
-## Mandar email
+## Enviar emails
 
 ```txt
-create_resource(kind: "email", name: "mail.tuempresa.com")
-get_connection(kind: "email", name: "mail.tuempresa.com")
-connect_resource(app: "api", kind: "email", name: "mail.tuempresa.com")
+create_resource(kind: "email", name: "mail.empresa.com")
+get_connection(kind: "email", name: "mail.empresa.com")
+connect_resource(app: "api", kind: "email", name: "mail.empresa.com")
 ```
 
 `get_connection` vuelve a revisar el DNS en cada llamada, hasta `SUCCESS`.
@@ -103,11 +103,11 @@ connect_resource(app: "api", kind: "email", name: "mail.tuempresa.com")
 ## Migrar desde otra nube
 
 ```txt wrap
-Quiero mover esta app a Olimpia. Mirá cómo está configurada hoy, creá la app y los recursos equivalentes, y armame un plan para pasar los datos de Postgres con pg_dump. No borres nada sin preguntarme.
+Quiero mover esta app a Olimpia. Revisa cómo está configurada hoy, crea la app y los recursos equivalentes, y prepárame un plan para pasar los datos de Postgres con pg_dump. No borres nada sin preguntarme.
 ```
 
 ## Revisar un proyecto
 
 ```txt wrap
-Revisá mi proyecto en Olimpia: qué recursos tienen acceso público, qué apps tienen deploys fallidos y qué no usa nadie. No cambies nada.
+Revisa mi proyecto en Olimpia: qué recursos tienen acceso público, qué apps tienen deploys fallidos y qué no usa nadie. No cambies nada.
 ```

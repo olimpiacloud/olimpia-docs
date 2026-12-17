@@ -5,7 +5,7 @@ seo:
   title: "Buckets S3: subir y servir archivos"
 ---
 
-En **Buckets**, tocá **Crear bucket**. Funcionan el AWS SDK, `boto3`, `rclone` y la AWS CLI. Desde la consola también podés subir, buscar, ver y compartir archivos.
+En **Buckets**, selecciona **Crear bucket**. Funcionan el AWS SDK, `boto3`, `rclone` y la AWS CLI. Desde la consola también puedes subir, buscar, ver y compartir archivos.
 
 ## Credenciales
 
@@ -47,11 +47,11 @@ Los SDK de AWS las leen solos. `BUCKET_NAME` es el nombre real, distinto del que
   </Tab>
 </Tabs>
 
-Para cambiar la key, rotala en **Credenciales**. La anterior deja de valer.
+Para cambiar la key, rótala en **Credenciales**. La anterior deja de funcionar.
 
 ## Subir desde el navegador
 
-Firmá una URL en tu backend y que el navegador suba directo. Así la key nunca llega al frontend.
+Firma una URL en tu backend para que el navegador suba el archivo directamente. Así la key nunca llega al frontend.
 
 ```js
 import { PutObjectCommand } from "@aws-sdk/client-s3";
@@ -66,16 +66,16 @@ const url = await getSignedUrl(
 
 ## Acceso público
 
-Un bucket nace privado. **Hacer público** deja leer todos sus archivos por URL:
+Un bucket se crea como privado. **Hacer público** deja leer todos sus archivos por URL:
 
 ```txt
 https://<bucket>.t3.storage.dev/<archivo>
 ```
 
-Si solo algunos son públicos, usá dos buckets. Si la consola pide un medio de pago verificado, escribinos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
+Si solo algunos son públicos, usa dos buckets. Si la consola pide un medio de pago verificado, escríbenos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
 **Hacer privado** corta el acceso al instante. Las URLs firmadas valen hasta que vencen.
 
 ## Límites
 
-En Free tenés un bucket de 1 GB. Al pasarlo, deja de aceptar archivos y podés seguir leyendo y borrando. En Hobby y Pro son 10 buckets, sin tope de espacio.
+En Free tienes un bucket de 1 GB. Al pasarlo, deja de aceptar archivos y puedes seguir leyendo y borrando. En Hobby y Pro son 10 buckets, sin tope de espacio.

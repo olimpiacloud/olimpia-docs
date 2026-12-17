@@ -1,6 +1,6 @@
 ---
 title: Conectar tu agente
-description: Tu agente despliega, crea bases y lee logs por vos.
+description: Tu agente despliega, crea bases de datos y lee logs en tu nombre.
 seo:
   title: Conectar Claude Code, Codex o Cursor por MCP
 ---
@@ -13,21 +13,21 @@ El servidor MCP de Olimpia está en `https://api.olimpia.dev/mcp`. La primera ve
     claude mcp add --transport http olimpia https://api.olimpia.dev/mcp
     ```
 
-    Después corré `/mcp`, elegí `olimpia` y autorizá.
+    Después ejecuta `/mcp`, elige `olimpia` y autoriza.
   </Tab>
   <Tab title="Codex">
     ```bash
     codex mcp add olimpia --url https://api.olimpia.dev/mcp
     ```
 
-    Si no abre el navegador, corré `codex mcp login olimpia`.
+    Si no abre el navegador, ejecuta `codex mcp login olimpia`.
   </Tab>
   <Tab title="Cursor">
     ```json ~/.cursor/mcp.json
     { "mcpServers": { "olimpia": { "url": "https://api.olimpia.dev/mcp" } } }
     ```
 
-    Autorizá en **Settings → MCP**, donde dice **Needs login**.
+    Autoriza en **Settings → MCP**, donde dice **Needs login**.
   </Tab>
   <Tab title="VS Code">
     ```json .vscode/mcp.json
@@ -40,11 +40,11 @@ El servidor MCP de Olimpia está en `https://api.olimpia.dev/mcp`. La primera ve
     ```
   </Tab>
   <Tab title="Claude">
-    En **Settings → Connectors → Add custom connector**, pegá la URL del servidor y autorizá.
+    En **Settings → Connectors → Add custom connector**, pega la URL del servidor y autoriza.
   </Tab>
 </Tabs>
 
-Para probar, preguntale: "¿qué proyectos tengo en Olimpia?".
+Para probar, pregúntale: "¿qué proyectos tengo en Olimpia?".
 
 ## Skill
 
@@ -54,14 +54,14 @@ El servidor le da herramientas. La [skill](https://github.com/olimpiacloud/olimp
 bunx skills add olimpiacloud/olimpia-skills
 ```
 
-En Claude Code, el plugin trae la skill y el servidor juntos:
+En Claude Code, el plugin incluye la skill y el servidor:
 
 ```txt
 /plugin marketplace add olimpiacloud/olimpia-skills
 /plugin install olimpia@olimpia
 ```
 
-Con el plugin, el agente te da un enlace y vos le pasás el código de 8 caracteres que te muestra Olimpia.
+Con el plugin, el agente te da un enlace y le indicas el código de 8 caracteres que te muestra Olimpia.
 
 ## Por SSH o en un contenedor
 
@@ -71,16 +71,16 @@ El plugin funciona sin navegador en esa máquina. Sin el plugin:
 claude mcp login olimpia --no-browser
 ```
 
-Abrí la URL en tu computadora, aprobá y pegá el código donde te pide la URL de retorno.
+Abre la URL en tu computadora, aprueba y pega el código donde se solicita la URL de retorno.
 
 ## En CI [#ci-y-tokens]
 
-Donde no hay una persona que autorice, usá un [token](/cuenta/api#tokens):
+Donde no hay una persona que autorice, usa un [token](/cuenta/api#tokens):
 
 ```bash
 claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \
   --header "Authorization: Bearer $OLIMPIA_TOKEN"
-claude -p "Revisá el último deploy de la app web en Olimpia y, si falló, explicá por qué."
+claude -p "Revisa el último deploy de la app web en Olimpia y, si falló, explica por qué."
 ```
 
 ## Esta documentación, para tu agente [#docs-para-agentes]

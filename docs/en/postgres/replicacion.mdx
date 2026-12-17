@@ -12,7 +12,7 @@ It needs a database created on or after December 5, 2026. For an older one, see 
 ## Turn it on
 
 1. If the consumer runs outside Olimpia, click **Allow external connections** in **Connection**.
-2. In **Replication**, click **Turn on replication user**. You get the `cdc` user, which reads all your tables and has 10 connections of its own.
+2. In **Replication**, click **Turn on replication user**. It creates the `cdc` user, which reads all your tables and has 10 connections of its own.
 3. Click **New publication** and choose the tables.
 4. Create the slot, if your tool doesn't create it:
 
@@ -38,14 +38,14 @@ Port `5432`, database `app`, plugin `pgoutput`, and TLS required.
 
 ## Google Datastream
 
-We tested it end to end into BigQuery.
+We verified the complete integration into BigQuery.
 
 1. Create a PostgreSQL profile with the values in the **Without SNI** column.
 2. For encryption, choose to verify the server. Upload [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) as the CA certificate and set `db.olimpia.cc` as the server name.
 3. For connectivity, choose **IP allowlisting**.
 4. Create the stream with the names of the slot and the publication.
 
-## Watch your slots
+## Slot maintenance
 
 While a slot doesn't advance, the database keeps all the WAL since its position, and you pay for that space. Delete the ones you don't use. The tab shows how far behind each one is.
 

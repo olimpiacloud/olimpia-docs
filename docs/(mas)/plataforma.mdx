@@ -1,6 +1,6 @@
 ---
 title: Buenos Aires, red y seguridad
-description: Dónde corren tus apps, cómo llega el tráfico y cómo se protege.
+description: Dónde se ejecutan tus apps, cómo llega el tráfico y cómo se protege.
 sidebar:
   label: Infraestructura
 seo:
@@ -9,9 +9,9 @@ seo:
 
 ## Buenos Aires
 
-La región se llama EZE. Tus apps, tus Postgres y tus Redis corren y guardan sus datos ahí. Los buckets son globales, para que los archivos lleguen rápido a cualquier lado.
+La región se llama EZE. Tus apps, tus Postgres y tus Redis se ejecutan y guardan sus datos allí. Los buckets son globales, para que los archivos lleguen rápido a cualquier lugar.
 
-Cada proyecto corre en un servidor y tiene una copia al día en cada uno de los otros. Si ese servidor se cae, el proyecto pasa a otro.
+Cada proyecto se ejecuta en un servidor y tiene una copia al día en cada uno de los otros. Si ese servidor falla, el proyecto pasa a otro.
 
 ## Red privada [#red-privada]
 
@@ -19,13 +19,13 @@ Las apps llegan a sus bases por una red interna, sin salir a internet y sin conf
 
 | | Interna | Pública |
 | --- | --- | --- |
-| La usan | Tus apps en Olimpia | Tu compu, otra nube |
-| Está | Siempre activa | Apagada hasta que la habilitás |
+| La usan | Tus apps en Olimpia | Tu computadora, otra nube |
+| Está | Siempre activa | Desactivada hasta que la habilites |
 | TLS | No hace falta | Obligatorio |
 
 ## Cómo llega el tráfico
 
-La web entra por [Olimpia CDN](/apps/cdn), que filtra ataques antes de que lleguen a la región. Los servidores solo aceptan tráfico que viene de ahí.
+La web entra por [Olimpia CDN](/apps/cdn), que filtra ataques antes de que lleguen a la región. Los servidores solo aceptan tráfico que viene de allí.
 
 Las conexiones externas a las bases entran por un proxy con protección anti-DDoS y límites por IP.
 
@@ -38,4 +38,4 @@ Las conexiones externas a las bases entran por un proxy con protección anti-DDo
 
 ## Reportar una vulnerabilidad
 
-Escribinos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
+Escríbenos a [hola@olimpia.dev](mailto:hola@olimpia.dev).

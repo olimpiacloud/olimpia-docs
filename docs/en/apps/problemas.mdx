@@ -15,7 +15,7 @@ Open the deploy in **Deploys** and read the end of the log.
 | `build_failed` | The error is in the build log. |
 | `release_failed` | The process exits as soon as it starts. Check **Logs**. |
 | `timeout` | The build went past 30 minutes. |
-| `import_failed`, `internal_error` | This one's on us. Deploy again and, if it repeats, write to us. |
+| `import_failed`, `internal_error` | This is a platform error. Deploy again and, if it happens again, contact us. |
 
 ## The build fails
 
@@ -47,6 +47,6 @@ That subdomain has no deploy online: the app hasn't finished its first one or it
 
 It's almost always the `_olimpia` `TXT` that's missing. The console shows what it expects and what it finds. See [Domains](/en/apps/dominios).
 
-## Write to us
+## Contact us
 
 At [hola@olimpia.dev](mailto:hola@olimpia.dev), with the name of the app.

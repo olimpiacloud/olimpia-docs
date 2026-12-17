@@ -7,28 +7,28 @@ seo:
   title: Postgres administrado en Buenos Aires
 ---
 
-En **Bases de datos**, elegí Postgres y tocá **Crear base**. En segundos tenés una base `app` con su usuario `app` y una contraseña generada.
+En **Bases de datos**, elige Postgres y selecciona **Crear base**. En segundos tienes una base `app` con su usuario `app` y una contraseña generada.
 
-Para usarla, agregala en las [variables](/apps/variables) de tu app. Cualquier ORM o driver de Postgres funciona con `DATABASE_URL`.
+Para usarla, agrégala en las [variables](/apps/variables) de tu app. Cualquier ORM o driver de Postgres funciona con `DATABASE_URL`.
 
 :::warning
-Una base nueva no tiene backups hasta que [los programás](/postgres/backups).
+Una base nueva no tiene backups hasta que [los programas](/postgres/backups).
 :::
 
 ## Permisos
 
-`app` es dueño de la base y no es superusuario. Puede crear tablas, funciones, esquemas y publicaciones, y prender las [extensiones](/postgres/extensiones) del catálogo. No puede cambiar la configuración del servidor ni crear superusuarios.
+`app` es dueño de la base y no es superusuario. Puede crear tablas, funciones, esquemas y publicaciones, y activar las [extensiones](/postgres/extensiones) del catálogo. No puede cambiar la configuración del servidor ni crear superusuarios.
 
 ## Ver los datos
 
-La pestaña **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El buscador también corre SQL: escribí la consulta y dale Enter.
+La pestaña **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El buscador también ejecuta SQL: escribe la consulta y presiona Enter.
 
 - Una lectura muestra hasta 200 filas y tiene 8 segundos.
-- Una escritura pide confirmación, corre en una transacción y tiene 30 segundos.
+- Una escritura pide confirmación, se ejecuta en una transacción y tiene 30 segundos.
 
 ## Logs y métricas
 
-**Logs** muestra errores, advertencias y consultas de más de un segundo. Agregá `?application_name=api` a la URL de conexión para saber qué app mandó cada una.
+**Logs** muestra errores, advertencias y consultas de más de un segundo. Agrega `?application_name=api` a la URL de conexión para identificar qué app envió cada una.
 
 **Métricas** guarda 7 días de CPU, memoria, disco, conexiones y transacciones.
 
@@ -41,8 +41,8 @@ La pestaña **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El b
 | CPU | 1 vCPU | 4 vCPU |
 | Conexiones de `app` | 20 | 20 |
 
-Si varias apps comparten la base, repartí las 20 conexiones entre sus pools. El disco no tiene tamaño fijo: se cobra lo que ocupa.
+Si varias apps comparten la base, reparte las 20 conexiones entre sus pools. El disco no tiene tamaño fijo: se cobra lo que ocupa.
 
 ## Borrar
 
-Borra la base y sus datos, sin vuelta atrás. Los backups en tu bucket quedan.
+Borra la base y sus datos, de forma irreversible. Los backups en tu bucket quedan.

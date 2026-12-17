@@ -22,7 +22,7 @@ Your API's responses always come from your app.
 
 After each deploy, Olimpia tries your home page and some of its links. If they're the same for everyone, it turns the page cache on. Every deploy clears it.
 
-You can turn it on or off in **Cache pages**. From then on it stays the way you leave it.
+You can turn it on or off in **Cache pages**. From then on, your choice is kept.
 
 These aren't cached:
 
@@ -31,12 +31,12 @@ These aren't cached:
 - A response whose `Vary` lists anything besides the language or Next's headers.
 
 :::warning
-Don't use `s-maxage` on a page with a user's data. If your app changes by country without saying so in `Vary`, turn the page cache off.
+Don't use `s-maxage` on a page with a user's data. If your app changes by country without declaring it in `Vary`, turn the page cache off.
 :::
 
 ## Clear the cache
 
-**Purge everything** clears what's stored on all of the app's domains. **Purge prefix** clears one path, such as `/blog`. You get up to 10 purges every 10 minutes per account.
+**Purge everything** clears what's stored on all of the app's domains. **Purge prefix** clears one path, such as `/blog`. The limit is 10 purges every 10 minutes per account.
 
 From the [API](/en/cuenta/api):
 

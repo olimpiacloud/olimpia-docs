@@ -20,9 +20,9 @@ Las respuestas de tu API siempre llegan a tu app.
 
 ## Caché de páginas
 
-Después de cada deploy, Olimpia prueba tu portada y algunos enlaces. Si son iguales para todos, prende la caché de páginas. Cada deploy la borra.
+Después de cada deploy, Olimpia prueba tu portada y algunos enlaces. Si son iguales para todos, activa la caché de páginas. Cada deploy la borra.
 
-Podés prenderla o apagarla en **Cachear páginas**. Desde ahí queda como la dejes.
+Puedes activarla o desactivarla en **Cachear páginas**. A partir de ese momento se conserva tu elección.
 
 No se guarda:
 
@@ -31,7 +31,7 @@ No se guarda:
 - Una respuesta con `Vary` distinto del idioma o de las cabeceras de Next.
 
 :::warning
-No uses `s-maxage` en una página con datos de un usuario. Si tu app cambia según el país sin avisarlo en `Vary`, apagá la caché de páginas.
+No uses `s-maxage` en una página con datos de un usuario. Si tu app cambia según el país sin indicarlo en `Vary`, desactiva la caché de páginas.
 :::
 
 ## Borrar la caché

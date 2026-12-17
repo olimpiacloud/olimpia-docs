@@ -7,13 +7,13 @@ seo:
   title: Variables de entorno y secretos
 ---
 
-Cargalas en la pestaña **Variables** de la app. Podés pegar un `.env` entero en el campo del nombre.
+Cárgalas en la pestaña **Variables** de la app. Puedes pegar un `.env` entero en el campo del nombre.
 
-Cambiar una variable no reinicia nada. Se aplican todas juntas cuando tocás **Deployar**.
+Cambiar una variable no reinicia nada. Se aplican todas juntas cuando seleccionas **Desplegar**.
 
 ## Conectar un recurso
 
-En **Variables → Del proyecto**, elegí el recurso y Olimpia carga lo que hace falta.
+En **Variables → Del proyecto**, elige el recurso y Olimpia carga lo que hace falta.
 
 | Recurso | Variables |
 | --- | --- |
@@ -22,12 +22,12 @@ En **Variables → Del proyecto**, elegí el recurso y Olimpia carga lo que hace
 | Bucket | `BUCKET_NAME` y las `AWS_*` de sus [credenciales](/buckets#credenciales) |
 | Email | `EMAIL_API_KEY`, `EMAIL_API_URL`, `EMAIL_DOMAIN` |
 
-Si ya tenés una variable con ese nombre, la nueva suma el del recurso, como `DATABASE_URL_REPORTES`.
+Si ya tienes una variable con ese nombre, la nueva incluye también el del recurso, como `DATABASE_URL_REPORTES`.
 
 ## PORT
 
-Olimpia define `PORT` con el puerto de la app. Si la cargás a mano, el puerto pasa a ser ese.
+Olimpia define `PORT` con el puerto de la app. Si la defines manualmente, el puerto pasa a ser ese.
 
-## Cuidado
+## Precauciones
 
-`NEXT_PUBLIC_*` y `VITE_*` terminan en el navegador. No pongas secretos ahí.
+`NEXT_PUBLIC_*` y `VITE_*` terminan en el navegador. No pongas secretos allí.

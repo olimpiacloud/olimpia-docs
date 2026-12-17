@@ -5,13 +5,13 @@ seo:
   title: Desplegar una app con Postgres, paso a paso
 ---
 
-¿Preferís no tocar la consola? [Conectá tu agente](/agentes) y pedile "desplegá esta carpeta en Olimpia".
+¿Prefieres no usar la consola? [Conecta tu agente](/agentes) y pídele "despliega esta carpeta en Olimpia".
 
-## 1. Creá tu cuenta
+## 1. Crea tu cuenta
 
-Registrate en [olimpia.dev/signup](https://olimpia.dev/signup) con GitHub o con tu email. Ya vas a tener un proyecto, `personal`.
+Regístrate en [olimpia.dev/signup](https://olimpia.dev/signup) con GitHub o con tu email. Ya vas a tener un proyecto, `personal`.
 
-## 2. Prepará la app
+## 2. Prepara la app
 
 Tiene que escuchar en `0.0.0.0` y en el puerto de la variable `PORT`.
 
@@ -19,19 +19,19 @@ Tiene que escuchar en `0.0.0.0` y en el puerto de la variable `PORT`.
 app.listen(process.env.PORT || 3000, "0.0.0.0");
 ```
 
-## 3. Desplegá
+## 3. Despliega
 
-1. En **Apps → Nueva app**, tocá **Conectar GitHub** y elegí a qué repositorios entra Olimpia. Solo pide lectura.
-2. Elegí el repositorio y la rama. En un monorepo, completá **Carpeta raíz**, por ejemplo `apps/web`.
-3. Confirmá. El primer build suele tardar entre uno y cuatro minutos.
+1. En **Apps → Nueva app**, selecciona **Conectar GitHub** y elige a qué repositorios accede Olimpia. Solo pide lectura.
+2. Elige el repositorio y la rama. En un monorepo, completa **Carpeta raíz**, por ejemplo `apps/web`.
+3. Confirma. El primer build suele tardar entre uno y cuatro minutos.
 
 Cuando dice **Online**, tu app responde en `https://<subdominio>.olimpia.cc`. Cada push a esa rama la vuelve a desplegar.
 
-## 4. Sumá una base
+## 4. Agrega una base de datos
 
-1. En **Bases de datos**, elegí Postgres y tocá **Crear base**.
-2. En tu app, abrí **Variables** y agregá la base. Olimpia carga `DATABASE_URL`.
-3. Tocá **Deployar** para aplicar el cambio.
+1. En **Bases de datos**, elige Postgres y selecciona **Crear base**.
+2. En tu app, abre **Variables** y agrega la base. Olimpia carga `DATABASE_URL`.
+3. Selecciona **Desplegar** para aplicar el cambio.
 
 ```js db.js
 import postgres from "postgres";
@@ -42,5 +42,5 @@ export const sql = postgres(process.env.DATABASE_URL);
 ## Qué sigue
 
 - [Usar tu dominio](/apps/dominios)
-- [Programar backups](/postgres/backups). Una base nueva no los trae configurados.
+- [Programar backups](/postgres/backups). Una base nueva no los tiene configurados.
 - [Resolver un deploy que falla](/apps/problemas)

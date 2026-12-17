@@ -31,4 +31,4 @@ El build genera `llms.txt`, `llms-full.txt` y el Markdown de cada página (`/<ru
 
 ## Deploy
 
-Un push no despliega. El sitio es la app `docs` del proyecto `olimpia-internal` en Olimpia, construida con el `Dockerfile`. Para publicar, subí la carpeta a esa app: "desplegá esta carpeta en la app docs de olimpia-internal".
+Un push no despliega. El sitio es la app `docs` del proyecto `olimpia-internal` en Olimpia, construida con el `Dockerfile`. Para publicar, sube la carpeta a esa app: "despliega esta carpeta en la app docs de olimpia-internal".

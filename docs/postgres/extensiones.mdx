@@ -5,7 +5,7 @@ seo:
   title: "Extensiones de Postgres: pgvector, PostGIS y pg_cron"
 ---
 
-Prendelas al crear la base o después, en la pestaña **Extensiones**. Se aplican al instante.
+Actívalas al crear la base o después, en la pestaña **Extensiones**. Se aplican al instante.
 
 | Para | Extensiones |
 | --- | --- |
@@ -19,9 +19,9 @@ Prendelas al crear la base o después, en la pestaña **Extensiones**. Se aplica
 | Índices | `btree_gin`, `btree_gist` |
 | Tipos y utilidades | `pg_uuidv7`, `uuid-ossp`, `pgcrypto`, `citext`, `hstore`, `ltree`, `intarray`, `isn`, `seg`, `tablefunc`, `moddatetime` |
 
-No hay extensiones que corran comandos, lean archivos o hagan pedidos HTTP desde la base.
+No hay extensiones que ejecuten comandos, lean archivos o hagan pedidos HTTP desde la base.
 
-Apagar una extensión borra lo que creó. Si algo tuyo depende de ella, Postgres lo rechaza y no cambia nada. Apagar `pg_cron` borra sus tareas.
+Desactivar una extensión borra lo que creó. Si algún objeto tuyo depende de ella, Postgres lo rechaza y no cambia nada. Desactivar `pg_cron` borra sus tareas.
 
 ## Vectores
 
@@ -31,7 +31,7 @@ CREATE TABLE documentos (id bigserial PRIMARY KEY, texto text, embedding vector(
 
 ## Tareas programadas
 
-Corren como `app`, en UTC, hasta 4 a la vez.
+Se ejecutan como `app`, en UTC, hasta 4 a la vez.
 
 ```sql
 SELECT cron.schedule('limpiar-sesiones', '0 3 * * *', $$DELETE FROM sesiones WHERE vence < now()$$);
@@ -47,7 +47,7 @@ SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY total_exec_
 
 ## Bases anteriores
 
-Las bases creadas antes del 5 de diciembre de 2026 solo tienen las extensiones de contrib, y `vector` si la elegiste. Para tener el catálogo y la [replicación](/postgres/replicacion), copiá los datos a una base nueva:
+Las bases creadas antes del 5 de diciembre de 2026 solo tienen las extensiones de contrib, y `vector` si la elegiste. Para tener el catálogo y la [replicación](/postgres/replicacion), copia los datos a una base nueva:
 
 ```bash
 pg_dump --no-owner --no-acl --no-comments "<URL pública vieja>" | psql "<URL pública nueva>"

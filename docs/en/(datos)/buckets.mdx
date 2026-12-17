@@ -19,7 +19,7 @@ AWS_SECRET_ACCESS_KEY=tsec_...
 BUCKET_NAME=olimpia-...
 ```
 
-The AWS SDKs read them on their own. `BUCKET_NAME` is the real name, different from the one you see in the console.
+The AWS SDKs read them automatically. `BUCKET_NAME` is the real name, different from the one you see in the console.
 
 <Tabs>
   <Tab title="JavaScript">
@@ -51,7 +51,7 @@ To change the key, rotate it in **Credentials**. The old one stops working.
 
 ## Upload from the browser
 
-Sign a URL in your backend and let the browser upload straight to it. That way the key never reaches the frontend.
+Sign a URL in your backend so the browser uploads the file directly. That way the key never reaches the frontend.
 
 ```js
 import { PutObjectCommand } from "@aws-sdk/client-s3";
@@ -72,10 +72,10 @@ A bucket starts private. **Make public** lets anyone read all of its files by UR
 https://<bucket>.t3.storage.dev/<file>
 ```
 
-If only some are public, use two buckets. If the console asks for a verified payment method, write to [hola@olimpia.dev](mailto:hola@olimpia.dev).
+If only some are public, use two buckets. If the console asks for a verified payment method, contact [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
 **Make private** cuts access right away. Signed URLs work until they expire.
 
 ## Limits
 
-On Free you get one 1 GB bucket. Past that it stops accepting files, and you can still read and delete. Hobby and Pro have 10 buckets with no size limit.
+Free includes one 1 GB bucket. Above that size it stops accepting files, and you can still read and delete. Hobby and Pro have 10 buckets with no size limit.

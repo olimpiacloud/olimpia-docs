@@ -1,20 +1,20 @@
 ---
 title: Replicación lógica
-description: Mandá cada cambio de tus tablas a Datastream, Debezium, Fivetran o Airbyte.
+description: Envía cada cambio de tus tablas a Datastream, Debezium, Fivetran o Airbyte.
 sidebar:
   label: Replicación
 seo:
   title: CDC de Postgres a BigQuery, Debezium y Airbyte
 ---
 
-Necesita una base creada desde el 5 de diciembre de 2026. Para una más vieja, ver [Bases anteriores](/postgres/extensiones#bases-anteriores).
+Necesita una base creada desde el 5 de diciembre de 2026. Para una anterior, ver [Bases anteriores](/postgres/extensiones#bases-anteriores).
 
 ## Activarla
 
-1. Si el consumidor corre fuera de Olimpia, tocá **Permitir conexiones externas** en **Conexión**.
-2. En **Replicación**, tocá **Activar usuario de replicación**. Te da el usuario `cdc`, que lee todas tus tablas y tiene 10 conexiones propias.
-3. Tocá **Nueva publicación** y elegí las tablas.
-4. Creá el slot, si tu herramienta no lo crea sola:
+1. Si el consumidor se ejecuta fuera de Olimpia, selecciona **Permitir conexiones externas** en **Conexión**.
+2. En **Replicación**, selecciona **Activar usuario de replicación**. Crea el usuario `cdc`, que lee todas tus tablas y tiene 10 conexiones propias.
+3. Selecciona **Nueva publicación** y elige las tablas.
+4. Crea el slot, si tu herramienta no lo crea automáticamente:
 
 ```bash
 psql "postgresql://cdc:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require" \
@@ -32,22 +32,22 @@ El nombre del slot no puede empezar con `olimpia`.
 
 Puerto `5432`, base `app`, plugin `pgoutput` y TLS obligatorio.
 
-**Debezium.** Usá `plugin.name=pgoutput` y `publication.autocreate.mode=disabled`, y completá `publication.name` y `slot.name`. Crea el slot si falta.
+**Debezium.** Usa `plugin.name=pgoutput` y `publication.autocreate.mode=disabled`, y completa `publication.name` y `slot.name`. Crea el slot si falta.
 
-**Fivetran y Airbyte.** Creá antes la publicación y el slot.
+**Fivetran y Airbyte.** Crea antes la publicación y el slot.
 
 ## Google Datastream
 
-Lo probamos de punta a punta hacia BigQuery.
+Verificamos la integración completa hacia BigQuery.
 
-1. Creá un perfil de PostgreSQL con los datos de la columna **Sin SNI**.
-2. En encriptación, elegí verificar el servidor. Subí [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) como certificado de la CA y poné `db.olimpia.cc` como nombre del servidor.
-3. En conectividad, elegí **Lista de IP permitidas**.
-4. Creá el stream con el nombre del slot y de la publicación.
+1. Crea un perfil de PostgreSQL con los datos de la columna **Sin SNI**.
+2. En encriptación, elige verificar el servidor. Sube [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) como certificado de la CA e indica `db.olimpia.cc` como nombre del servidor.
+3. En conectividad, elige **Lista de IP permitidas**.
+4. Crea el stream con el nombre del slot y de la publicación.
 
-## Cuidá los slots
+## Mantenimiento de los slots
 
-Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borrá los que no uses. La pestaña muestra el atraso de cada uno.
+Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borra los que no uses. La pestaña muestra el atraso de cada uno.
 
 Si la base cambia de servidor, el slot sigue donde estaba y el consumidor puede recibir algunos cambios repetidos.
 
@@ -55,7 +55,7 @@ Si la base cambia de servidor, el slot sigue donde estaba y el consumidor puede 
 
 ## Tablas sin clave primaria
 
-Sus `UPDATE` y `DELETE` fallan mientras estén en una publicación. Agregales una clave, o mandá la fila entera:
+Sus `UPDATE` y `DELETE` fallan mientras estén en una publicación. Agrégales una clave, o envía la fila completa:
 
 ```sql
 ALTER TABLE eventos REPLICA IDENTITY FULL;

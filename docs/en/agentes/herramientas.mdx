@@ -15,7 +15,7 @@ The ones marked ✱ ask for `confirm` with the resource's exact name, which a pe
 | --- | --- |
 | `login` | Connects the account from the Claude Code plugin. With `code`, redeems the code. |
 | `list_projects` | Projects and environments, with the health of their apps. |
-| `get_project` | A project's apps, databases and buckets. A good place to start. |
+| `get_project` | A project's apps, databases and buckets. Recommended as the first step. |
 | `get_app` | URL, settings, domains and latest deploys. |
 | `get_usage` | Plan, limits and current usage. |
 | `estimate_cost` | Approximate monthly cost from `memory_gb`, `vcpu`, `disk_gb`, `bucket_gb` and `emails`. |
@@ -93,7 +93,7 @@ A read is a single query and returns up to 200 rows or 256 KB. A write accepts s
 | `set_replication` | Turns the `cdc` user on or off. ✱ when turning off. |
 | `create_publication` | Of all tables, or the ones you pass in `tables`. |
 | `drop_publication` | Deletes a publication. ✱ |
-| `drop_replication_slot` | Deletes a slot. The consumer starts from scratch. ✱ |
+| `drop_replication_slot` | Deletes a slot. The consumer starts from the beginning. ✱ |
 
 ## Observe
 
@@ -115,4 +115,4 @@ It reads the last 2000 lines of each app. Repeated ones are grouped: `pattern:<h
 
 ## Delete
 
-`delete_app`, `delete_resource` and `delete_environment` delete everything inside for good. ✱
+`delete_app`, `delete_resource` and `delete_environment` permanently delete everything inside. ✱

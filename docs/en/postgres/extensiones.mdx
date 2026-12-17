@@ -21,7 +21,7 @@ Turn them on when you create the database or later, in the **Extensions** tab. T
 
 There are no extensions that run commands, read files or make HTTP requests from the database.
 
-Turning an extension off deletes what it created. If something of yours depends on it, Postgres refuses and nothing changes. Turning off `pg_cron` deletes its jobs.
+Turning an extension off deletes what it created. If any of your objects depends on it, Postgres rejects the change and nothing is modified. Turning off `pg_cron` deletes its jobs.
 
 ## Vectors
 

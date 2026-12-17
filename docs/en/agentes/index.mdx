@@ -1,6 +1,6 @@
 ---
 title: Connect your agent
-description: Your agent deploys, creates databases and reads logs for you.
+description: Your agent deploys, creates databases and reads logs on your behalf.
 seo:
   title: Connect Claude Code, Codex or Cursor over MCP
 ---
@@ -54,14 +54,14 @@ The server gives it tools. The [skill](https://github.com/olimpiacloud/olimpia-s
 bunx skills add olimpiacloud/olimpia-skills
 ```
 
-In Claude Code, the plugin brings the skill and the server together:
+In Claude Code, the plugin includes the skill and the server:
 
 ```txt
 /plugin marketplace add olimpiacloud/olimpia-skills
 /plugin install olimpia@olimpia
 ```
 
-With the plugin, the agent gives you a link and you hand it the 8-character code Olimpia shows you.
+With the plugin, the agent gives you a link and you provide the 8-character code Olimpia shows you.
 
 ## Over SSH or in a container
 
@@ -75,7 +75,7 @@ Open the URL on your computer, approve, and paste the code where it asks for the
 
 ## In CI [#ci-y-tokens]
 
-Where nobody is around to authorize, use a [token](/en/cuenta/api#tokens):
+Where there is no person to authorize, use a [token](/en/cuenta/api#tokens):
 
 ```bash
 claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \

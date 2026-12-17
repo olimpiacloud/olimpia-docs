@@ -35,7 +35,7 @@ const moved = [
 
 export default defineConfig({
   title: "Olimpia Docs",
-  description: "Cómo correr tus apps, tus bases y tus archivos en Olimpia, desde la consola o con tu agente.",
+  description: "Cómo ejecutar tus apps, tus bases de datos y tus archivos en Olimpia, desde la consola o con tu agente.",
   logo: { image: "/logo.svg", text: "Olimpia", href: "/" },
   i18n: {
     defaultLocale: "es",
@@ -92,7 +92,7 @@ export default defineConfig({
   agents: {
     llmsTxt: {
       details:
-        "Olimpia es una plataforma cloud que corre en Buenos Aires: hosting de apps (desde GitHub, una carpeta local, una imagen de Docker o un template), Postgres 18 y Redis 8 administrados, buckets compatibles con S3 y email transaccional, agrupados en proyectos. Las apps se publican en https://<subdominio>.olimpia.cc. Para operarla desde un agente, conectá el servidor MCP https://api.olimpia.dev/mcp (`claude mcp add --transport http olimpia https://api.olimpia.dev/mcp` o `codex mcp add olimpia --url https://api.olimpia.dev/mcp`) e instalá la skill con `bunx skills add olimpiacloud/olimpia-skills`. Sin OAuth, mandá `Authorization: Bearer olimpia_pat_...` al MCP o a la API REST en https://api.olimpia.dev.",
+        "Olimpia es una plataforma cloud alojada en Buenos Aires: hosting de apps (desde GitHub, una carpeta local, una imagen de Docker o un template), Postgres 18 y Redis 8 administrados, buckets compatibles con S3 y email transaccional, agrupados en proyectos. Las apps se publican en https://<subdominio>.olimpia.cc. Para operarla desde un agente, conecta el servidor MCP https://api.olimpia.dev/mcp (`claude mcp add --transport http olimpia https://api.olimpia.dev/mcp` o `codex mcp add olimpia --url https://api.olimpia.dev/mcp`) e instala la skill con `bunx skills add olimpiacloud/olimpia-skills`. Sin OAuth, envía `Authorization: Bearer olimpia_pat_...` al MCP o a la API REST en https://api.olimpia.dev.",
     },
   },
 });

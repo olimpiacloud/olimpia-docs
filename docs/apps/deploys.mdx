@@ -5,15 +5,15 @@ seo:
   title: Deploys sin cortes y rollback
 ---
 
-La versión nueva arranca antes de bajar la que está. Si no levanta, la anterior sigue atendiendo y el deploy queda como **Falló**.
+La versión nueva se inicia antes de detener la actual. Si no se inicia, la anterior sigue respondiendo y el deploy queda como **Falló**.
 
 ## Estados
 
 | Estado | Qué pasa |
 | --- | --- |
 | **En cola** | Espera su turno. |
-| **Construyendo** | Arma la imagen. El log se ve en vivo. |
-| **Deployando** | Levanta el contenedor nuevo. |
+| **Construyendo** | Genera la imagen. El log se ve en vivo. |
+| **Desplegando** | Inicia el contenedor nuevo. |
 | **Online** | El contenedor arrancó y recibe tráfico. |
 | **Falló** | El log dice por qué. |
 | **Cancelado** | Lo cancelaste, o entró uno más nuevo antes de empezar. |
@@ -23,10 +23,10 @@ Hay un solo deploy en curso por app.
 
 ## Volver atrás
 
-En **Deploys**, abrí uno que haya estado online y tocá **Volver a esta versión**. Reusa la imagen ya construida, así que tarda segundos.
+En **Deploys**, abre uno que haya estado online y selecciona **Volver a esta versión**. Reusa la imagen ya construida, así que tarda segundos.
 
 Se guardan la imagen activa y las 5 más recientes.
 
 ## Cancelar
 
-Podés cancelar un deploy **En cola** o **Construyendo**. La versión online no se toca.
+Puedes cancelar un deploy **En cola** o **Construyendo**. La versión en línea no se modifica.

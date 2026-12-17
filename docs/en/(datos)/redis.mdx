@@ -18,7 +18,7 @@ new Worker("emails", async (job) => send(job.data), { connection });
 
 ## Memory
 
-It holds up to 1 GB and never deletes keys to make room. At the limit it rejects writes, and reads keep working. That's what a queue needs; for anything you use as a cache, set an expiry with `EX`.
+It stores up to 1 GB and never deletes keys to free space. At the limit it rejects writes, and reads keep working. This is the right behavior for a queue. If you use it as a cache, set an expiry with `EX`.
 
 Data is saved to disk and survives a restart.
 

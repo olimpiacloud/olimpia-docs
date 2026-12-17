@@ -49,8 +49,8 @@ The build runs on another machine and can't reach your databases. Run migrations
 
 [Acropolis](https://acropolis.olimpia.dev) is our own builder, open source and still experimental. Choose it in **Settings → Builder**.
 
-It ignores the `Dockerfile`. If it can't build the app, the default builder takes over. A push only redeploys when it touches files the image depends on.
+It ignores the `Dockerfile`. If it can't build the app, the default builder is used. A push only redeploys when it touches files the image depends on.
 
 ## Limits
 
-Each build has 30 minutes at most. Builds of different apps run in parallel.
+Each build can take up to 30 minutes. Builds of different apps run in parallel.

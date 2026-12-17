@@ -7,20 +7,20 @@ seo:
 
 ## Programarlos
 
-1. En la base, abrí **Backups → Configurar backups**.
-2. Elegí un bucket de Olimpia, o uno externo compatible con S3.
-3. Elegí la frecuencia y cuántos conservar, de 1 a 90.
+1. En la base, abre **Backups → Configurar backups**.
+2. Elige un bucket de Olimpia, o uno externo compatible con S3.
+3. Elige la frecuencia y cuántos conservar, de 1 a 90.
 
-Para uno externo necesitás una key que pueda listar, leer y escribir en ese bucket. Olimpia prueba el acceso antes de guardar.
+Para uno externo necesitas una key que pueda listar, leer y escribir en ese bucket. Olimpia prueba el acceso antes de guardar.
 
 | Proveedor | Endpoint | Región |
 | --- | --- | --- |
 | AWS S3 | `https://s3.<región>.amazonaws.com` | La del bucket |
 | Cloudflare R2 | `https://<cuenta>.r2.cloudflarestorage.com` | `auto` |
 | Backblaze B2 | `https://s3.<región>.backblazeb2.com` | La del bucket |
-| MinIO | `https://minio.tuempresa.com` | La que configuraste |
+| MinIO | `https://minio.empresa.com` | La que configuraste |
 
-El endpoint va sin ruta y tiene que ser una dirección pública.
+El endpoint va sin ruta y debe ser una dirección pública.
 
 ## Frecuencia
 
@@ -30,11 +30,11 @@ Cada hora, cada 6 horas, todos los días, los domingos o una expresión cron en 
 0 6 * * 1-5     de lunes a viernes, 06:00 UTC (03:00 en Buenos Aires)
 ```
 
-**Hacer backup ahora** corre uno en el momento, hasta uno cada 10 minutos.
+**Hacer backup ahora** hace uno en el momento, hasta uno cada 10 minutos.
 
 ## Restaurar
 
-Cada backup es un dump `.sql.gz`. Bajalo desde **Backups** y cargalo en una base nueva:
+Cada backup es un dump `.sql.gz`. Descárgalo desde **Backups** y cárgalo en una base nueva:
 
 ```bash
 gunzip -c backup.sql.gz | psql "<URL pública de la base nueva>"
@@ -43,5 +43,5 @@ gunzip -c backup.sql.gz | psql "<URL pública de la base nueva>"
 ## Con tu agente
 
 ```txt wrap
-Programá backups diarios de la base main en el bucket backups y hacé uno ahora para probar.
+Programa backups diarios de la base main en el bucket backups y haz uno ahora para probar.
 ```

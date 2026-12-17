@@ -15,13 +15,13 @@ seo:
 
 Olimpia deploys the latest commit, then every push. Private repositories work the same way.
 
-If several pushes arrive in a row, the last one is built. To deploy by hand, turn off **Automatic deploys** in **Settings**.
+If several pushes arrive in a row, the last one is built. To deploy manually, turn off **Automatic deploys** in **Settings**.
 
 ## Monorepos
 
 Create one app per service, all with the same repository and a different **Root directory**: `apps/web`, `apps/api`.
 
-In **Watch paths**, list the folders each app cares about, for example `apps/web, packages/ui`. A push that touches none of them doesn't redeploy it.
+In **Watch paths**, list the folders each app depends on, for example `apps/web, packages/ui`. A push that touches none of them doesn't redeploy it.
 
 If the service uses packages outside its folder, leave the root directory empty and put a `Dockerfile` at the root of the repository.
 

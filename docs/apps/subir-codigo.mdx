@@ -1,15 +1,15 @@
 ---
 title: Subir tu carpeta
-description: Desplegá código sin GitHub, desde tu máquina o desde tu CI.
+description: Despliega código sin GitHub, desde tu máquina o desde tu CI.
 seo:
   title: Desplegar una carpeta o desde tu CI
 ---
 
-Lo más corto es pedírselo a [tu agente](/agentes): "desplegá esta carpeta en Olimpia". Con la API son cuatro pedidos, y necesitás un [token](/cuenta/api#tokens) en `$OLIMPIA_TOKEN`.
+La opción más directa es pedírselo a [tu agente](/agentes): "despliega esta carpeta en Olimpia". Con la API son cuatro pedidos, y necesitas un [token](/cuenta/api#tokens) en `$OLIMPIA_TOKEN`.
 
 ## Con la API
 
-Creá la app una sola vez. El `id` del proyecto sale de `GET /projects`.
+Crea la app una sola vez. El `id` del proyecto sale de `GET /projects`.
 
 ```bash
 curl -fsS -X POST https://api.olimpia.dev/apps \
@@ -18,7 +18,7 @@ curl -fsS -X POST https://api.olimpia.dev/apps \
   -d '{"project_id": "<id>", "name": "mi-api", "source": "upload", "port": 3000}'
 ```
 
-Guardá el `id` de la respuesta en `$APP_ID`. Después, en cada deploy:
+Guarda el `id` de la respuesta en `$APP_ID`. Después, en cada deploy:
 
 ```bash deploy.sh
 api=https://api.olimpia.dev
@@ -37,7 +37,7 @@ curl -fsS -X POST -H "$auth" -H "content-type: application/json" \
 ## El archivo
 
 - Un `.tar.gz` de hasta 300 MB.
-- Todo adentro de una sola carpeta de primer nivel. Por eso el `--prefix=src/`.
+- Todo dentro de una sola carpeta de primer nivel. Por eso el `--prefix=src/`.
 - Sin `node_modules`, builds ni `.env`.
 
 Sin git:
@@ -52,7 +52,7 @@ Olimpia guarda la última subida de cada app. Un deploy sin `source` la reconstr
 
 ## Desde tu CI
 
-Guardá el token como secreto y el `id` de la app como variable. Con `deploy.sh` en tu repositorio:
+Guarda el token como secreto y el `id` de la app como variable. Con `deploy.sh` en tu repositorio:
 
 ```yaml .github/workflows/deploy.yml
 on:
@@ -77,7 +77,7 @@ jobs:
           APP_ID: ${{ vars.OLIMPIA_APP_ID }}
 ```
 
-El pedido de deploy responde enseguida. Para que el pipeline falle cuando falla el deploy, agregá esto al final del script:
+El pedido de deploy responde enseguida. Para que el pipeline falle cuando falla el deploy, agrega esto al final del script:
 
 ```bash
 until status=$(curl -fsS -H "$auth" "$api/apps/$APP_ID/deployments" | jq -r '.[0].status')

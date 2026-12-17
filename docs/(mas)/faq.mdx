@@ -1,33 +1,33 @@
 ---
 title: Preguntas frecuentes
-description: Lo que más nos preguntan.
+description: Las consultas más habituales.
 sidebar:
   label: Preguntas
 ---
 
 ### ¿Tengo que cambiar mi código?
 
-Tu app tiene que escuchar en `0.0.0.0` y en `$PORT`. El resto sigue igual: Postgres, Redis y la API de S3 son los de siempre.
+Tu app debe escuchar en `0.0.0.0` y en `$PORT`. El resto sigue igual: Postgres, Redis y la API de S3 son los estándar.
 
 ### ¿Puedo usar solo la base de datos?
 
-Sí. Creá la base, habilitá las [conexiones externas](/postgres/conexion#desde-afuera) y conectate desde donde esté tu app.
+Sí. Crea la base, habilita las [conexiones externas](/postgres/conexion#desde-afuera) y conéctate desde donde esté tu app.
 
-### ¿Puedo correr workers y tareas programadas?
+### ¿Puedo ejecutar workers y tareas programadas?
 
-Un worker es una [app](/apps) más. Para tareas programadas, usá [`pg_cron`](/postgres/extensiones#tareas-programadas) o un cron adentro de un worker.
+Un worker es una [app](/apps) más. Para tareas programadas, usa [`pg_cron`](/postgres/extensiones#tareas-programadas) o un cron dentro de un worker.
 
 ### ¿Qué pasa con los archivos que escribe mi app?
 
-Se pierden en el próximo deploy. Guardalos en un [bucket](/buckets).
+Se pierden en el próximo deploy. Guárdalos en un [bucket](/buckets).
 
-### ¿Los backups vienen prendidos?
+### ¿Los backups están activos por defecto?
 
-No. [Programalos](/postgres/backups) cuando crees la base, en Olimpia o en tu propio S3.
+No. [Prográmalos](/postgres/backups) cuando crees la base, en Olimpia o en tu propio S3.
 
 ### ¿Cuánto cuesta?
 
-Empezás gratis y sin tarjeta. Los planes pagos arrancan en USD 5 por mes con ese monto de uso incluido. Ver [Precios](/cuenta/facturacion).
+Empiezas gratis y sin tarjeta. Los planes pagos arrancan en USD 5 por mes con ese monto de uso incluido. Ver [Precios](/cuenta/facturacion).
 
 ### ¿Cómo los contacto?
 

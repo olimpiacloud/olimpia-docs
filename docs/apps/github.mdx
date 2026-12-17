@@ -9,28 +9,28 @@ seo:
 
 ## Conectar un repositorio
 
-1. En **Apps → Nueva app**, tocá **Conectar GitHub** y elegí la cuenta y los repositorios. Olimpia solo pide lectura del código.
-2. Elegí el repositorio y la rama.
-3. Si hace falta, ajustá la **Carpeta raíz**, el **Dockerfile** y el **Puerto**.
+1. En **Apps → Nueva app**, selecciona **Conectar GitHub** y elige la cuenta y los repositorios. Olimpia solo pide lectura del código.
+2. Elige el repositorio y la rama.
+3. Si hace falta, ajusta la **Carpeta raíz**, el **Dockerfile** y el **Puerto**.
 
-Olimpia despliega el último commit, y desde ahí cada push. Los repositorios privados funcionan igual.
+Olimpia despliega el último commit, y desde allí cada push. Los repositorios privados funcionan igual.
 
-Si llegan varios pushes seguidos, se construye el último. Para desplegar a mano, apagá **Deploy automático** en **Configuración**.
+Si llegan varios pushes seguidos, se construye el último. Para desplegar manualmente, desactiva **Deploy automático** en **Configuración**.
 
 ## Monorepos
 
-Creá una app por servicio, todas con el mismo repositorio y distinta **Carpeta raíz**: `apps/web`, `apps/api`.
+Crea una app por servicio, todas con el mismo repositorio y distinta **Carpeta raíz**: `apps/web`, `apps/api`.
 
-En **Rutas que redespliegan** indicá qué carpetas le importan a cada app, por ejemplo `apps/web, packages/ui`. Un push que no las toca no la redespliega.
+En **Rutas que redespliegan** indica de qué carpetas depende cada app, por ejemplo `apps/web, packages/ui`. Un push que no las modifica no la redespliega.
 
-Si el servicio usa paquetes de fuera de su carpeta, dejá la carpeta raíz vacía y poné un `Dockerfile` en la raíz del repositorio.
+Si el servicio usa paquetes de fuera de su carpeta, deja la carpeta raíz vacía e indica un `Dockerfile` en la raíz del repositorio.
 
 ## Cambiar el acceso
 
-En GitHub, entrá a **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. De los repositorios habilitados, ves los que tu usuario de GitHub puede leer.
+En GitHub, ingresa a **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. De los repositorios habilitados, ves los que tu usuario de GitHub puede leer.
 
-Si entrás a Olimpia con email, vinculá GitHub una vez para mantener la lista al día.
+Si ingresas a Olimpia con email, vincula GitHub una vez para mantener la lista al día.
 
-## Correr tests antes
+## Ejecutar tests antes
 
-Usá una app de [código subido](/apps/subir-codigo#desde-tu-ci) y desplegala desde tu pipeline cuando los tests pasan.
+Usa una app de [código subido](/apps/subir-codigo#desde-tu-ci) y despliégala desde tu pipeline cuando los tests pasan.

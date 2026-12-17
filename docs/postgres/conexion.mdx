@@ -9,7 +9,7 @@ La pestaña **Conexión** tiene las URLs y la contraseña.
 
 ## Desde tus apps
 
-Usá la URL interna, la que Olimpia carga en `DATABASE_URL`. No necesita TLS y solo funciona dentro de Olimpia.
+Usa la URL interna, la que Olimpia carga en `DATABASE_URL`. No necesita TLS y solo funciona dentro de Olimpia.
 
 ```txt
 postgresql://app:<contraseña>@<host-interno>:5432/app
@@ -17,26 +17,26 @@ postgresql://app:<contraseña>@<host-interno>:5432/app
 
 ## Desde afuera
 
-Tocá **Permitir conexiones externas** y usá la URL pública:
+Selecciona **Permitir conexiones externas** y usa la URL pública:
 
 ```bash
 psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
 ```
 
-TLS es obligatorio. El cliente tiene que mandar SNI, como hacen libpq 14 o más nuevo y los drivers actuales.
+TLS es obligatorio. El cliente debe enviar SNI, como hacen libpq 14 o más nuevo y los drivers actuales.
 
-Cuando termines, tocá **Bloquear conexiones externas**. Tus apps no se enteran.
+Cuando termines, selecciona **Bloquear conexiones externas**. Tus apps no se ven afectadas.
 
 ## Clientes sin SNI
 
-Datastream, AWS DMS y algunos JDBC viejos no mandan el nombre del host. Para esos, usá el host compartido y sumá el id de la base al usuario:
+Datastream, AWS DMS y algunas versiones anteriores de JDBC no envían el nombre del host. En esos casos, usa el host compartido y agrega el id de la base al usuario:
 
 ```txt
 postgresql://app.pg-<id>:<contraseña>@db.olimpia.cc:5432/app?sslmode=require
 ```
 
-Si la herramienta no deja cambiar el usuario, dejá `app` y pasá `options=olimpia=pg-<id>`. También funciona con `sslmode=verify-full`.
+Si la herramienta no deja cambiar el usuario, deja `app` y pasa `options=olimpia=pg-<id>`. También funciona con `sslmode=verify-full`.
 
 ## Cambiar la contraseña
 
-**Rotar contraseña** genera otra, y la anterior deja de valer al instante. Volvé a agregar la base en las variables de tus apps y desplegá.
+**Rotar contraseña** genera otra, y la anterior deja de funcionar al instante. Vuelve a agregar la base en las variables de tus apps y despliega.

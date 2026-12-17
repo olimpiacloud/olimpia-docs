@@ -22,12 +22,12 @@ In **Variables → From this project**, choose the resource and Olimpia fills in
 | Bucket | `BUCKET_NAME` and the `AWS_*` from its [credentials](/en/buckets#credentials) |
 | Email | `EMAIL_API_KEY`, `EMAIL_API_URL`, `EMAIL_DOMAIN` |
 
-If you already have a variable with that name, the new one adds the resource's, like `DATABASE_URL_REPORTS`.
+If you already have a variable with that name, the new one also includes the resource's name, like `DATABASE_URL_REPORTS`.
 
 ## PORT
 
 Olimpia sets `PORT` to the app's port. If you set it yourself, that becomes the port.
 
-## Careful
+## Precautions
 
 `NEXT_PUBLIC_*` and `VITE_*` end up in the browser. Don't put secrets there.

@@ -1,28 +1,28 @@
 ---
 title: Permisos y límites
-description: Qué puede hacer un agente en tu cuenta y qué te tiene que preguntar.
+description: Qué puede hacer un agente en tu cuenta y qué debe consultarte antes.
 seo:
   title: Permisos y límites de los agentes
 ---
 
 Un agente usa la misma API que la consola, con tus permisos. Cada conexión se ve y se revoca en **Equipo → Agentes y tokens**.
 
-## Lo que te pregunta
+## Acciones que requieren confirmación
 
 Estas acciones exigen el nombre exacto del recurso, y la skill le indica al agente pedirte permiso antes:
 
 - Borrar una app, una base, un bucket o un ambiente.
 - Escribir en una base con SQL.
 - Abrir una base o un bucket a internet.
-- Mandar backups a un S3 externo, o apagarlos.
-- Apagar una extensión o la replicación.
+- Enviar backups a un S3 externo o desactivarlos.
+- Desactivar una extensión o la replicación.
 - Cambiar el origen del código de una app.
 
 ## Lo que protege tus datos
 
 - `get_env` oculta los valores que parecen secretos.
-- Los logs, las variables y las filas llegan marcados como datos, para que el agente no siga instrucciones escondidas ahí.
-- El SQL corre sin superusuario, y las lecturas en una transacción de solo lectura.
+- Los logs, las variables y las filas llegan marcados como datos, para que el agente no siga instrucciones escondidas allí.
+- El SQL se ejecuta sin superusuario, y las lecturas en una transacción de solo lectura.
 
 ## Límites
 
@@ -34,7 +34,7 @@ Estas acciones exigen el nombre exacto del recurso, y la skill le indica al agen
 
 ## OAuth
 
-OAuth 2.1 con PKCE S256. Los clientes se registran solos, por Client ID Metadata Document o registro dinámico, y encuentran el servidor en `/.well-known/oauth-protected-resource`.
+OAuth 2.1 con PKCE S256. Los clientes se registran automáticamente, por Client ID Metadata Document o registro dinámico, y encuentran el servidor en `/.well-known/oauth-protected-resource`.
 
 | Credencial | Dura |
 | --- | --- |

@@ -1,6 +1,6 @@
 ---
 title: Apps
-description: Una app es un contenedor que corre tu código y responde en tu subdominio de olimpia.cc.
+description: Una app es un contenedor que ejecuta tu código y responde en tu subdominio de olimpia.cc.
 sidebar:
   label: Qué es una app
 seo:
@@ -11,19 +11,19 @@ seo:
 
 | Origen | Se despliega |
 | --- | --- |
-| [GitHub](/apps/github) | Solo, con cada push. |
-| [Tu carpeta](/apps/subir-codigo) | Cuando la subís vos, tu agente o tu CI. |
-| [Imagen de Docker](#imagen-de-docker) | Cuando tocás **Deployar**. |
-| [Template](/apps/templates) | Cuando tocás **Deployar**. |
+| [GitHub](/apps/github) | Automáticamente, con cada push. |
+| [Tu carpeta](/apps/subir-codigo) | Cuando la subes desde tu máquina, tu agente o tu CI. |
+| [Imagen de Docker](#imagen-de-docker) | Cuando seleccionas **Desplegar**. |
+| [Template](/apps/templates) | Cuando seleccionas **Desplegar**. |
 
 ## Qué necesita tu app
 
 - Escuchar en `0.0.0.0` y en el puerto de `PORT`, 3000 por defecto.
-- Quedarse corriendo en primer plano.
+- Mantenerse en primer plano.
 - Escribir sus logs en stdout y stderr.
 - Guardar los datos en una base o un bucket. El disco del contenedor se borra en cada deploy.
 
-Un worker se despliega igual que una web. Si no atiende HTTP, su URL no responde y el proceso sigue corriendo.
+Un worker se despliega igual que una web. Si no atiende HTTP, su URL no responde y el proceso sigue en ejecución.
 
 ## La IP del visitante
 
@@ -31,9 +31,9 @@ Llega en `X-Forwarded-For` y en `X-Real-Ip`, con una sola dirección. Olimpia la
 
 ## Imagen de Docker
 
-En **Apps → Nueva app → Imagen de Docker**, escribí el nombre con su tag (`nginx:1.29`, `ghcr.io/owner/app:latest`) y el puerto. La imagen tiene que ser pública.
+En **Apps → Nueva app → Imagen de Docker**, escribe el nombre con su tag (`nginx:1.29`, `ghcr.io/owner/app:latest`) y el puerto. La imagen debe ser pública.
 
-Olimpia la descarga en cada deploy. Cuando publiques una versión nueva, tocá **Deployar**; si usás un tag fijo, cambialo antes en **Configuración**.
+Olimpia la descarga en cada deploy. Cuando publiques una versión nueva, selecciona **Desplegar**; si usas un tag fijo, cámbialo antes en **Configuración**.
 
 ## Límites
 
@@ -45,4 +45,4 @@ Olimpia la descarga en cada deploy. Cuando publiques una versión nueva, tocá *
 | Dominios propios por app | 10 | 10 |
 | Variables por app | 200, de hasta 32 KB | 200, de hasta 32 KB |
 
-Si el proceso pasa el tope de memoria, se corta y la app se reinicia. Un contenedor que escribe más de 5 GB en su disco se recrea.
+Si el proceso supera el límite de memoria, se detiene y la app se reinicia. Un contenedor que escribe más de 5 GB en su disco se recrea.

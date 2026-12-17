@@ -7,13 +7,13 @@ seo:
 
 ## Tokens
 
-En **Equipo → Agentes y tokens**, creá uno con un nombre que diga dónde lo vas a usar. Se muestra una sola vez y vence a los 90 días.
+En **Equipo → Agentes y tokens**, crea uno con un nombre que diga dónde lo vas a usar. Se muestra una sola vez y vence a los 90 días.
 
 ```bash
 curl -H "Authorization: Bearer $OLIMPIA_TOKEN" https://api.olimpia.dev/projects
 ```
 
-Un token puede hacer lo mismo que vos en ese equipo, salvo ver sesiones, crear otros tokens y vincular GitHub. No lo pongas en el código. **Revocar** lo invalida al instante.
+Un token tiene tus mismos permisos en ese equipo, salvo ver sesiones, crear otros tokens y vincular GitHub. No lo pongas en el código. **Revocar** lo invalida al instante.
 
 ## Respuestas
 
@@ -49,7 +49,7 @@ La API puede cambiar durante el acceso anticipado. El [servidor MCP](/agentes) m
 | `GET` | `/apps/logs?project={id}&app={id}` | Logs. Sin `app`, los de todo el proyecto |
 | `GET` | `/apps/{id}/metrics` | CPU, memoria y disco |
 | `GET` | `/apps/{id}/analytics?period=week` | Visitas. `day`, `week` o `month` |
-| `GET` `POST` | `/apps/{id}/domains` | Lista o agrega: `{"hostname": "app.tuempresa.com"}` |
+| `GET` `POST` | `/apps/{id}/domains` | Lista o agrega: `{"hostname": "app.empresa.com"}` |
 | `POST` | `/apps/{id}/domains/{domain}/check` | Verifica ahora |
 | `DELETE` | `/apps/{id}/domains/{domain}` | Quita |
 
@@ -89,7 +89,7 @@ Las tres comparten estas rutas, con `/postgres`, `/redis` o `/buckets`:
 | `PATCH` | `/postgres/{id}` | Acceso externo: `{"public": true}` |
 | `DELETE` | `/postgres/{id}` | Borra con sus datos |
 
-Y cada una suma las suyas:
+Además, cada una tiene rutas propias:
 
 | | Ruta | |
 | --- | --- | --- |

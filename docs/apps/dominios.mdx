@@ -7,9 +7,9 @@ seo:
 
 ## Agregar tu dominio
 
-1. En **Configuración → Dominios**, tocá **Agregar dominio** y escribilo, por ejemplo `app.tuempresa.com`.
-2. Creá en tu proveedor de DNS los dos registros que te muestra la consola.
-3. Esperá. Olimpia revisa cada 30 segundos, aunque cierres la página, y emite el certificado.
+1. En **Configuración → Dominios**, selecciona **Agregar dominio** y escríbelo, por ejemplo `app.empresa.com`.
+2. Crea en tu proveedor de DNS los dos registros que te muestra la consola.
+3. Espera. Olimpia revisa cada 30 segundos, aunque cierres la página, y emite el certificado.
 
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
@@ -20,18 +20,18 @@ El `TXT` prueba que el dominio es tuyo. Sin él no se emite el certificado ni ll
 
 ## Migrar sin cortes
 
-Si el dominio ya tiene tráfico, cargá primero el `TXT`. Cuando se verifica, la consola puede darte otro `TXT` para emitir el certificado antes de mover el `CNAME`.
+Si el dominio ya tiene tráfico, carga primero el `TXT`. Cuando se verifica, la consola puede darte otro `TXT` para emitir el certificado antes de mover el `CNAME`.
 
 ## Dominio raíz
 
-Para usar `tuempresa.com`, tu proveedor tiene que aceptar un `CNAME` en la raíz (lo llaman *CNAME flattening* o `ALIAS`). Si no, usá `www` y redirigí la raíz.
+Para usar `empresa.com`, tu proveedor debe aceptar un `CNAME` en la raíz (lo llaman *CNAME flattening* o `ALIAS`). Si no, usa `www` y redirige la raíz.
 
 ## Tu subdominio
 
-Se cambia en **Configuración**, y la dirección anterior deja de responder en el momento. Si solo usás dominios propios, podés desactivarlo; queda reservado para vos.
+Se cambia en **Configuración**, y la dirección anterior deja de responder en el momento. Si solo usas dominios propios, puedes desactivarlo; queda reservado para tu cuenta.
 
 ## Reglas
 
 - Un dominio no puede estar en dos apps.
-- Si no se verifica en 7 días, se quita solo.
+- Si no se verifica en 7 días, se quita automáticamente.
 - Si la app no tiene un deploy online, el dominio espera al primero.
