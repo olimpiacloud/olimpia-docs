@@ -25,6 +25,10 @@ seo:
 
 Un worker se despliega igual que una web. Si no atiende HTTP, su URL no responde y el proceso sigue corriendo.
 
+## La IP del visitante
+
+Llega en `X-Forwarded-For` y en `X-Real-Ip`, con una sola dirección. Olimpia las escribe en cada pedido, así que un visitante no puede falsificarlas. Si tu framework pregunta en cuántos proxies confiar, es uno: en Express, `app.set('trust proxy', 1)`.
+
 ## Imagen de Docker
 
 En **Apps → Nueva app → Imagen de Docker**, escribí el nombre con su tag (`nginx:1.29`, `ghcr.io/owner/app:latest`) y el puerto. La imagen tiene que ser pública.
