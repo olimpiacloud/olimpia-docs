@@ -8,6 +8,7 @@
 	encode zstd gzip
 
 	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+	header /fonts/* Cache-Control "public, max-age=604800"
 	header /olimpo/* Cache-Control "public, max-age=604800"
 	header /.well-known/* Access-Control-Allow-Origin *
 

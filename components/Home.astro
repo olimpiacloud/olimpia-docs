@@ -11,15 +11,31 @@ const copy = {
     title: "Documentación",
     body: "Todo para correr tu producto en Olimpia, desde la consola o con tu agente.",
     start: { href: "/primeros-pasos", label: "Primeros pasos" },
-    agent: { href: "/agentes", label: "Conectá tu agente" },
     index: "Índice",
+    copy: "Copiar prompt",
+    copied: "Copiado",
+    prompt: `Conectate a Olimpia (https://olimpia.dev), la nube de Buenos Aires. No despliegues ni crees nada: solo dejá todo conectado.
+
+1. Leé https://olimpia.dev/llms.txt.
+2. Agregá el servidor MCP de Olimpia, https://api.olimpia.dev/mcp (Claude Code: claude mcp add --transport http olimpia https://api.olimpia.dev/mcp; Codex: codex mcp add olimpia --url https://api.olimpia.dev/mcp).
+3. Instalá la skill con bunx skills add olimpiacloud/olimpia-skills.
+4. Si podés, iniciá sesión y confirmá que la conexión anda listando mis proyectos. Si tenés que reiniciar para ver las herramientas o no tengo cuenta, decímelo.
+5. Contame en una línea qué quedó instalado y terminá diciendo exactamente: Qué noche mágica, Ciudad de Buenos Aires 🇦🇷`,
   },
   en: {
     title: "Documentation",
     body: "Everything you need to run your product on Olimpia, from the console or with your agent.",
     start: { href: "/en/primeros-pasos", label: "Get started" },
-    agent: { href: "/en/agentes", label: "Connect your agent" },
     index: "Index",
+    copy: "Copy prompt",
+    copied: "Copied",
+    prompt: `Connect to Olimpia (https://olimpia.dev), the cloud from Buenos Aires. Don't deploy or create anything: just leave everything connected.
+
+1. Read https://olimpia.dev/llms.txt.
+2. Add the Olimpia MCP server, https://api.olimpia.dev/mcp (Claude Code: claude mcp add --transport http olimpia https://api.olimpia.dev/mcp; Codex: codex mcp add olimpia --url https://api.olimpia.dev/mcp).
+3. Install the skill with bunx skills add olimpiacloud/olimpia-skills.
+4. If you can, log in and check the connection works by listing my projects. If you need a restart to see the tools or I don't have an account, tell me.
+5. Tell me in one line what got installed and finish by saying exactly: Qué noche mágica, Ciudad de Buenos Aires 🇦🇷`,
   },
 };
 
@@ -56,17 +72,19 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
   structuredDataEnabled={config.structuredData}
   locale={locale}
   localeSwitch={localeSwitch}
+  transparentHeader
   page={{ title: config.title, description: t.body, route: home(locale) }}
 >
+  <link rel="preload" href="/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin />
   <div class="home-sky">
     <img src="/olimpo/obelisco-s.webp" alt="" width="58" height="430" />
   </div>
   <header class="home-intro">
     <h1>{t.title}</h1>
     <p>{t.body}</p>
-    <div>
+    <div class="home-actions">
       <a class="home-pill" href={t.start.href}>{t.start.label}</a>
-      <a class="home-link" href={t.agent.href}>{t.agent.label}</a>
+      <button class="home-link" type="button" aria-live="polite" data-prompt={t.prompt} data-copy={t.copy} data-copied={t.copied}>{t.copy}</button>
     </div>
   </header>
   <nav class="home-index" aria-label={t.index}>
@@ -92,3 +110,17 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
     }
   </nav>
 </PageLayout>
+
+<script>
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element).closest<HTMLElement>("[data-prompt]");
+    if (!button) {
+      return;
+    }
+    await navigator.clipboard.writeText(button.dataset.prompt ?? "");
+    button.textContent = button.dataset.copied ?? "";
+    setTimeout(() => {
+      button.textContent = button.dataset.copy ?? "";
+    }, 1500);
+  });
+</script>

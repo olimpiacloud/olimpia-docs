@@ -6,4 +6,5 @@ const { logo, locale, ...rest } = Astro.props;
 const prefix = locale && locale !== data.config.i18n?.defaultLocale ? `/${locale}` : "/";
 ---
 
+<link rel="preload" href="/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin />
 <BlumeLogo {...rest} logo={logo && { ...logo, href: prefix }} />

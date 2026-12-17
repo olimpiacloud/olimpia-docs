@@ -75,6 +75,39 @@ h2 {
   fill: #6aa8ff;
 }
 
+[data-blume-header] {
+  background: var(--blume-background);
+  backdrop-filter: none;
+}
+
+header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
+  --blume-background: var(--blume-header-background);
+  background: transparent;
+}
+
+:root:not([data-theme="dark"]) header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
+  --blume-foreground: var(--blume-header-foreground);
+  --blume-muted: rgb(255 255 255 / 0.8);
+  --blume-muted-foreground: var(--blume-header-foreground);
+}
+
+:root:not([data-theme="dark"])
+  header[data-blume-header-transparent]:not([data-blume-header-scrolled])
+  :is(a:has(> span.truncate), summary, button:not(dialog *)) {
+  filter: drop-shadow(var(--halo, 2px) 0 #fff) drop-shadow(calc(-1 * var(--halo, 2px)) 0 #fff)
+    drop-shadow(0 var(--halo, 2px) #fff) drop-shadow(0 calc(-1 * var(--halo, 2px)) #fff);
+}
+
+[data-blume-header] a:has(> span.truncate) {
+  --halo: 4px;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none !important;
+}
+
 [data-blume-scroll-top] {
   display: none;
 }
@@ -137,7 +170,7 @@ aside * {
   text-wrap: pretty;
 }
 
-.home-intro div {
+.home-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -163,6 +196,7 @@ aside * {
 }
 
 .home-link {
+  cursor: pointer;
   padding-block: 0.75rem;
   text-decoration: underline;
   text-decoration-color: var(--blume-border);

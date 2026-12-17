@@ -54,7 +54,7 @@ export default defineConfig({
       display: {
         name: "Geist Pixel",
         fallback: "mono",
-        variants: [{ src: "public/fonts/geist-pixel-square.woff2", weight: "100..900", style: "normal" }],
+        variants: [{ src: "public/fonts/geist-pixel-square.woff2", weight: 400, style: "normal" }],
       },
       body: "geist",
       mono: "geist-mono",
