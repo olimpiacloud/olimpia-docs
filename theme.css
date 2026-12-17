@@ -76,33 +76,36 @@ h2 {
 }
 
 [data-blume-header] {
-  background: var(--blume-background);
-  backdrop-filter: none;
+  background: color-mix(in srgb, var(--blume-background) 65%, transparent);
+  backdrop-filter: blur(20px);
 }
 
-:root header[data-blume-header-transparent] {
+[data-blume-header-transparent] {
+  --blume-muted-foreground: var(--blume-header-foreground);
+}
+
+[data-blume-header-transparent],
+[data-blume-header-transparent] :is(a, summary, button, .olimpia-cielo) {
+  transition: 250ms ease-out;
+  transition-property: color, background-color, fill, backdrop-filter;
+}
+
+:root header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
   --blume-background: var(--blume-header-background);
   --blume-foreground: #fff;
   --blume-muted: rgb(255 255 255 / 0.15);
   --blume-muted-foreground: #fff;
   --blume-action: #fff;
   --blume-action-foreground: #0e1726;
-  background: #2f7fe8;
-}
-
-:root[data-theme="dark"] header[data-blume-header-transparent] {
-  background: #0a1230;
-}
-
-:root header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
   background: transparent;
+  backdrop-filter: blur(0);
 }
 
-:root:not([data-theme="dark"]) header[data-blume-header-transparent] .olimpia-cielo {
+:root:not([data-theme="dark"]) header[data-blume-header-transparent]:not([data-blume-header-scrolled]) .olimpia-cielo {
   fill: #fff;
 }
 
-header[data-blume-header-transparent] :is([data-blume-dropdown] > :not(summary), dialog) {
+header[data-blume-header-transparent]:not([data-blume-header-scrolled]) :is([data-blume-dropdown] > :not(summary), dialog) {
   --blume-background: var(--blume-header-background);
   --blume-foreground: var(--blume-header-foreground);
   --blume-muted: var(--blume-header-muted);
