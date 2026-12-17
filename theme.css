@@ -80,26 +80,35 @@ h2 {
   backdrop-filter: none;
 }
 
-header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
+:root header[data-blume-header-transparent] {
   --blume-background: var(--blume-header-background);
+  --blume-foreground: #fff;
+  --blume-muted: rgb(255 255 255 / 0.15);
+  --blume-muted-foreground: #fff;
+  --blume-action: #fff;
+  --blume-action-foreground: #0e1726;
+  background: #2f7fe8;
+}
+
+:root[data-theme="dark"] header[data-blume-header-transparent] {
+  background: #0a1230;
+}
+
+:root header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
   background: transparent;
 }
 
-:root:not([data-theme="dark"]) header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
+:root:not([data-theme="dark"]) header[data-blume-header-transparent] .olimpia-cielo {
+  fill: #fff;
+}
+
+header[data-blume-header-transparent] :is([data-blume-dropdown] > :not(summary), dialog) {
+  --blume-background: var(--blume-header-background);
   --blume-foreground: var(--blume-header-foreground);
-  --blume-muted: rgb(255 255 255 / 0.8);
-  --blume-muted-foreground: var(--blume-header-foreground);
-}
-
-:root:not([data-theme="dark"])
-  header[data-blume-header-transparent]:not([data-blume-header-scrolled])
-  :is(a:has(> span.truncate), summary, button:not(dialog *)) {
-  filter: drop-shadow(var(--halo, 2px) 0 #fff) drop-shadow(calc(-1 * var(--halo, 2px)) 0 #fff)
-    drop-shadow(0 var(--halo, 2px) #fff) drop-shadow(0 calc(-1 * var(--halo, 2px)) #fff);
-}
-
-[data-blume-header] a:has(> span.truncate) {
-  --halo: 4px;
+  --blume-muted: var(--blume-header-muted);
+  --blume-muted-foreground: var(--blume-header-muted-foreground);
+  --blume-border: var(--blume-header-border);
+  color: var(--blume-header-foreground);
 }
 
 ::view-transition-group(*),
@@ -119,21 +128,37 @@ aside * {
 
 .home-sky {
   position: relative;
-  height: 20rem;
+  height: 22rem;
   margin-top: -4rem;
   overflow: hidden;
-  background: url(/olimpo/cielo.webp) center -8rem / max(100%, 2048px) auto no-repeat #2f7fe8;
+  background: #2f7fe8;
   image-rendering: pixelated;
   mask:
     url(/olimpo/rasgado.webp) center bottom / 2880px 72px no-repeat,
     linear-gradient(#000, #000) top / 100% calc(100% - 71px) no-repeat;
 }
 
+.home-sky::before {
+  content: "";
+  position: absolute;
+  inset: 4rem 0 0;
+  background: url(/olimpo/cielo.webp) center -10rem / max(100%, 2048px) auto no-repeat;
+  mask:
+    url(/olimpo/rasgado-arriba.webp) center top / 2880px 72px no-repeat,
+    linear-gradient(#000, #000) bottom / 100% calc(100% - 71px) no-repeat;
+}
+
 :root[data-theme="dark"] .home-sky {
+  background: #0a1230;
+}
+
+:root[data-theme="dark"] .home-sky::before {
+  inset: 0;
   background:
     url(/olimpo/estrellas.webp) 0 0 / 512px,
     linear-gradient(rgb(5 9 24 / 0.9), rgb(12 22 58 / 0.8)),
-    url(/olimpo/cielo.webp) center -8rem / max(100%, 2048px) auto no-repeat #0a1230;
+    url(/olimpo/cielo.webp) center -8rem / max(100%, 2048px) auto no-repeat;
+  mask: none;
 }
 
 .home-sky img {
