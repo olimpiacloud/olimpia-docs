@@ -1,6 +1,8 @@
 ---
 title: Extensiones
 description: pgvector, pg_cron, PostGIS y 34 más, sin ser superusuario.
+seo:
+  title: "Extensiones de Postgres: pgvector, PostGIS y pg_cron"
 ---
 
 Prendelas al crear la base o después, en la pestaña **Extensiones**. Se aplican al instante.
@@ -48,5 +50,5 @@ SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY total_exec_
 Las bases creadas antes del 5 de diciembre de 2026 solo tienen las extensiones de contrib, y `vector` si la elegiste. Para tener el catálogo y la [replicación](/postgres/replicacion), copiá los datos a una base nueva:
 
 ```bash
-pg_dump --no-owner --no-acl "<URL pública vieja>" | psql "<URL pública nueva>"
+pg_dump --no-owner --no-acl --no-comments "<URL pública vieja>" | psql "<URL pública nueva>"
 ```

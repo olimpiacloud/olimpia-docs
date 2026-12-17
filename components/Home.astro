@@ -9,6 +9,7 @@ interface Props {
 const copy = {
   es: {
     title: "Documentación",
+    meta: "Documentación de Olimpia: apps, Postgres, Redis y buckets",
     body: "Todo para correr tu producto en Olimpia, desde la consola o con tu agente.",
     start: { href: "/primeros-pasos", label: "Primeros pasos" },
     index: "Índice",
@@ -24,6 +25,7 @@ const copy = {
   },
   en: {
     title: "Documentation",
+    meta: "Olimpia documentation: apps, Postgres, Redis and buckets",
     body: "Everything you need to run your product on Olimpia, from the console or with your agent.",
     start: { href: "/en/primeros-pasos", label: "Get started" },
     index: "Index",
@@ -73,7 +75,7 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
   locale={locale}
   localeSwitch={localeSwitch}
   transparentHeader
-  page={{ title: config.title, description: t.body, route: home(locale) }}
+  page={{ title: t.meta, description: t.body, route: home(locale) }}
 >
   <link rel="preload" href="/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin />
   <div class="home-sky">

@@ -75,6 +75,13 @@ export default defineConfig({
     ],
   },
   seo: {
+    organization: {
+      name: "Olimpia Cloud",
+      email: "hola@olimpia.dev",
+      logo: "/logo.svg",
+      sameAs: ["https://olimpia.dev", "https://github.com/olimpiacloud"],
+    },
+    jsonLd: { organizationId: "https://olimpia.dev/#organization" },
     og: { logo: "/logo.svg", palette: { background: "#ffffff", foreground: "#0e1726", accent: "#1d63d8" } },
   },
   deployment: { site: "https://docs.olimpia.dev" },
