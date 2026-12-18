@@ -75,6 +75,11 @@ h2 {
   fill: #6aa8ff;
 }
 
+:is(.rounded-full, .rounded-lg, .rounded-md, .rounded-sm, .blume-nav-link, .blume-nav-heading-link),
+:not(pre) > code {
+  border-radius: 0;
+}
+
 [data-blume-header] {
   background: color-mix(in srgb, var(--blume-background) 65%, transparent);
   backdrop-filter: blur(20px);
