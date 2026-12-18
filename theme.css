@@ -77,7 +77,7 @@ h2 {
 
 :is(.rounded-full, .rounded-lg, .rounded-md, .rounded-sm, .blume-nav-link, .blume-nav-heading-link),
 :not(pre) > code {
-  border-radius: 0;
+  border-radius: 0 !important;
 }
 
 [data-blume-header] {
