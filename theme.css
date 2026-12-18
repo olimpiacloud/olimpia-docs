@@ -15,7 +15,7 @@
   --blume-action: #0e1726;
   --blume-action-foreground: #ffffff;
   --blume-code-background: #f1f4f8;
-  --blume-radius: 0.25rem;
+  --blume-radius: 0rem;
 }
 
 :root[data-theme="dark"] {
@@ -212,7 +212,6 @@ aside * {
   display: inline-flex;
   height: 2.75rem;
   align-items: center;
-  border-radius: 999px;
   background: var(--blume-action);
   padding-inline: 1.25rem;
   color: var(--blume-action-foreground);

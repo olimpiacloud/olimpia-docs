@@ -48,7 +48,7 @@ export default defineConfig({
   theme: {
     accent: { light: "#1d63d8", dark: "#6aa8ff" },
     background: { light: "#ffffff", dark: "#0c0f16" },
-    radius: "sm",
+    radius: "none",
     mode: "system",
     fonts: {
       display: {
