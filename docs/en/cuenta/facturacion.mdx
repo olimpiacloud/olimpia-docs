@@ -7,15 +7,15 @@ seo:
 
 ## Plans
 
-| | Free | Hobby | Pro |
+| | Trial | Hobby | Pro |
 | --- | --- | --- | --- |
-| **Price per month** | USD 0, no card | USD 5 | USD 20 |
-| **Included usage** | What fits within its limits | USD 5 | USD 20 |
+| **Price** | No charge and no card, once | USD 5 a month | USD 20 a month |
+| **Included usage** | USD 5 to use in 30 days | USD 5 a month | USD 20 a month |
 | **Projects** | 1 | 20 | 20 |
-| **Apps** | 1 with 512 MB | 20 with 4 GB | 20 with 4 GB |
+| **Apps** | 3 with 512 MB | 20 with 4 GB | 20 with 4 GB |
 | **Postgres** | 1 with 512 MB | 10 with 8 GB | 10 with 8 GB |
 | **Buckets** | 1 with 1 GB | 10, no size limit | 10, no size limit |
-| **Redis** | | 10 with 2 GB | 10 with 2 GB |
+| **Redis** | 1 | 10 with 2 GB | 10 with 2 GB |
 | **Email domains** | | 10 | 10 |
 | **Inviting people** | | | Yes, with no price per person |
 | **Support** | | Email | Priority, within a business day |
@@ -35,16 +35,19 @@ Prices are in US dollars, plus tax.
 | Postgres disk | USD 0.25 per GB per month |
 | Buckets | USD 0.03 per GB per month |
 | Email | USD 0.50 per 1,000 recipients |
+| Outbound traffic | USD 0.05 per GB, from February 1, 2027 |
 
 We measure each service's actual consumption. Memory doesn't count the file cache.
 
-Builds, certificates, domains, logs, metrics and the MCP server are free. Outbound traffic has a price (USD 0.05 per GB) and isn't charged yet.
+Outbound traffic is what your apps respond. What the [CDN](/en/apps/cdn) serves from its cache is free. Until February 1 you can see how much you use, at no charge.
+
+Builds, certificates, domains, logs, metrics and the MCP server are free.
 
 **An example.** An app and a Postgres that together average 0.5 GB of memory and 0.1 vCPU, with 2 GB of disk, use USD 7.50 a month. On Hobby you pay 7.50, and on Pro, 20.
 
 ## Credit
 
-With credit you have everything in Pro, with no card. If you received a code, open its link or enter it in **Account → Plan and billing → Use a code**.
+With credit from a code you have everything in Pro, with no card. If you received one, open its link or enter it in **Account → Plan and billing → Use a code**.
 
 Each month we use what your plan includes first, then the credit that expires soonest and, finally, additional usage is billed. We email you before the credit runs out.
 
@@ -52,13 +55,21 @@ Each month we use what your plan includes first, then the credit that expires so
 
 It is the person who created the team. To transfer the payment, go to **Team → General**, click **Transfer payment** and choose another owner. Before accepting, that person sees the team's usage and the additional amount on their invoice. Usage up to that moment remains on your account.
 
-## Free plan
+## Trial
 
-It doesn't expire. The limits are counted across every team you are responsible for.
+Every new account gets USD 5 of credit to use in 30 days, once. The limits are counted across every team you are responsible for.
 
-When you reach a limit, what you already created keeps running and you can't create more. When you choose a plan or add credit, your app and database grow within a minute, without restarting.
+When you reach a limit, what you already created keeps running and you can't create more. When you choose a plan, your apps and database grow within a minute, without restarting.
 
-If a plan ends, nothing is deleted or turned off. The app goes to the Free size on its next deploy.
+## No credit and no plan
+
+When your credit or your plan ends and you have no other:
+
+1. We email you. Your apps keep running for 7 more days and you can't create resources.
+2. Your apps are paused, and your Postgres databases and buckets become read-only.
+3. 30 days after the pause we delete your data. We write to you 7 days before and 1 day before.
+
+If you choose a plan before the deletion, everything works again within minutes.
 
 ## Invoices
 

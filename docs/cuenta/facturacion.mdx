@@ -7,15 +7,15 @@ seo:
 
 ## Planes
 
-| | Free | Hobby | Pro |
+| | Prueba | Hobby | Pro |
 | --- | --- | --- | --- |
-| **Precio por mes** | USD 0, sin tarjeta | USD 5 | USD 20 |
-| **Uso incluido** | Lo que entra en sus topes | USD 5 | USD 20 |
+| **Precio** | Sin costo ni tarjeta, una vez | USD 5 por mes | USD 20 por mes |
+| **Uso incluido** | USD 5 para usar en 30 días | USD 5 por mes | USD 20 por mes |
 | **Proyectos** | 1 | 20 | 20 |
-| **Apps** | 1 de 512 MB | 20 de 4 GB | 20 de 4 GB |
+| **Apps** | 3 de 512 MB | 20 de 4 GB | 20 de 4 GB |
 | **Postgres** | 1 de 512 MB | 10 de 8 GB | 10 de 8 GB |
 | **Buckets** | 1 de 1 GB | 10 sin tope | 10 sin tope |
-| **Redis** | | 10 de 2 GB | 10 de 2 GB |
+| **Redis** | 1 | 10 de 2 GB | 10 de 2 GB |
 | **Dominios de email** | | 10 | 10 |
 | **Invitar personas** | | | Sí, sin costo por persona |
 | **Soporte** | | Email | Prioritario, en un día hábil |
@@ -35,16 +35,19 @@ Los precios están en dólares, más impuestos.
 | Disco de Postgres | USD 0,25 por GB por mes |
 | Buckets | USD 0,03 por GB por mes |
 | Email | USD 0,50 cada 1.000 destinatarios |
+| Tráfico de salida | USD 0,05 por GB, desde el 1 de febrero de 2027 |
 
 Se mide el consumo real de cada servicio. La memoria no cuenta la caché de archivos.
 
-Los builds, los certificados, los dominios, los logs, las métricas y el servidor MCP no se cobran. El tráfico de salida tiene precio (USD 0,05 por GB) y todavía no se cobra.
+El tráfico de salida es lo que responden tus apps. Lo que entrega la [CDN](/apps/cdn) desde su caché no se cobra. Hasta el 1 de febrero puedes ver cuánto usas, sin cargo.
+
+Los builds, los certificados, los dominios, los logs, las métricas y el servidor MCP no se cobran.
 
 **Un ejemplo.** Una app y un Postgres que juntos promedian 0,5 GB de memoria y 0,1 vCPU, con 2 GB de disco, usan USD 7,50 por mes. En Hobby pagas 7,50 y en Pro, 20.
 
 ## Crédito
 
-Con crédito tienes todo lo de Pro, sin tarjeta. Si recibiste un código, abre su enlace o cárgalo en **Cuenta → Plan y facturación → Usar un código**.
+Con el crédito de un código tienes todo lo de Pro, sin tarjeta. Si recibiste uno, abre su enlace o cárgalo en **Cuenta → Plan y facturación → Usar un código**.
 
 En cada mes se usa primero lo incluido en tu plan, después el crédito que vence antes y, por último, se factura el consumo adicional. Te avisamos por email antes de que el crédito se agote.
 
@@ -52,13 +55,21 @@ En cada mes se usa primero lo incluido en tu plan, después el crédito que venc
 
 Es la persona que lo creó. Para transferir el pago, en **Equipo → General** selecciona **Transferir el pago** y elige otro owner. Antes de aceptar, esa persona ve el consumo del equipo y el importe adicional en su factura. El consumo hasta ese momento queda en tu cuenta.
 
-## Plan Free
+## Prueba
 
-No vence. Los topes se cuentan entre todos los equipos que pagas.
+Cada cuenta nueva recibe USD 5 de crédito para usar en 30 días, una sola vez. Los topes se cuentan entre todos los equipos que pagas.
 
-Al llegar a un tope, lo que ya creaste sigue funcionando y no puedes crear más. Al pasar a un plan o agregar crédito, tu app y tu base crecen en un minuto, sin reiniciarse.
+Al llegar a un tope, lo que ya creaste sigue funcionando y no puedes crear más. Al pasar a un plan, tus apps y tu base crecen en un minuto, sin reiniciarse.
 
-Si un plan termina, no se borra ni se detiene nada. La app toma el tamaño de Free en su próximo deploy.
+## Sin crédito ni plan
+
+Cuando tu crédito o tu plan terminan y no tienes otro:
+
+1. Te avisamos por email. Tus apps siguen activas 7 días más y no puedes crear recursos.
+2. Tus apps se pausan, y tus bases Postgres y tus buckets quedan en solo lectura.
+3. A los 30 días de la pausa borramos tus datos. Te escribimos 7 días antes y 1 día antes.
+
+Si eliges un plan antes del borrado, todo vuelve a funcionar en unos minutos.
 
 ## Facturas
 
