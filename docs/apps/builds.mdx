@@ -17,9 +17,11 @@ Si hay un `Dockerfile` en la ruta configurada, se usa ese. Si no, [Railpack](htt
 | Rust | `Cargo.toml` | El binario |
 | PHP | `composer.json`, `index.php` | Servidor PHP |
 | Ruby | `Gemfile` | `Procfile` o Rails |
-| Java | `pom.xml`, `build.gradle` | El jar |
+| Java | `pom.xml`, `gradlew` | El jar |
 | Elixir | `mix.exs` | La release |
 | Estático | `index.html` o el `dist` de un build | Servidor de archivos |
+
+En Java, la versión sale de `.java-version`, de `java.version` en el `pom.xml` o del toolchain de Gradle, y si no, es la 21. `RAILPACK_JDK_VERSION` la cambia.
 
 ## Cambiar el comando de inicio
 

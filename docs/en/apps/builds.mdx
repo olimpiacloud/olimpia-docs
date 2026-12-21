@@ -17,9 +17,11 @@ If there's a `Dockerfile` at the configured path, that's what gets built. Otherw
 | Rust | `Cargo.toml` | The binary |
 | PHP | `composer.json`, `index.php` | PHP server |
 | Ruby | `Gemfile` | `Procfile` or Rails |
-| Java | `pom.xml`, `build.gradle` | The jar |
+| Java | `pom.xml`, `gradlew` | The jar |
 | Elixir | `mix.exs` | The release |
 | Static | `index.html` or the `dist` of a build | File server |
+
+For Java, the version comes from `.java-version`, from `java.version` in the `pom.xml` or from the Gradle toolchain; otherwise it is 21. `RAILPACK_JDK_VERSION` changes it.
 
 ## Change the start command
 
