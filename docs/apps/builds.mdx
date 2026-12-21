@@ -27,11 +27,14 @@ Puedes usar cualquiera de estas opciones:
 
 - Un script `start` en `package.json`.
 - Un `Procfile`, por ejemplo `web: uvicorn main:app --host 0.0.0.0 --port $PORT`.
+- La variable `RAILPACK_START_CMD` de la app, por ejemplo `node dist/worker.js`.
 - Un `railpack.json`:
 
 ```json railpack.json
 { "deploy": { "startCommand": "node dist/server.js" } }
 ```
+
+Para ejecutar un worker desde el mismo repositorio, crea otra app con ese repositorio y define su comando en `RAILPACK_START_CMD`.
 
 ## Migraciones
 

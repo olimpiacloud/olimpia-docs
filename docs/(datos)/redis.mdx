@@ -5,7 +5,7 @@ seo:
   title: Redis administrado en Buenos Aires
 ---
 
-En **Bases de datos**, elige Redis y selecciona **Crear instancia**. Agrégala en las [variables](/apps/variables) de tu app y Olimpia carga `REDIS_URL`. Está incluido en Hobby y Pro.
+En **Bases de datos**, elige Redis y selecciona **Crear instancia**. Agrégala en las [variables](/apps/variables) de tu app y Olimpia carga `REDIS_URL`. La prueba incluye uno.
 
 ```js
 import { Queue, Worker } from "bullmq";
@@ -36,4 +36,4 @@ redis-cli -u "rediss://default:<contraseña>@rd-<id>.db.olimpia.cc:6379" ping
 
 ## Límites
 
-Hasta 10 instancias, cada una con 2 GB de memoria y 2 vCPU. Los comandos de administración, como `CONFIG` y `ACL`, están deshabilitados.
+Una instancia en la prueba y hasta 10 en Hobby y Pro, cada una con 2 GB de memoria y 2 vCPU. Los comandos de administración, como `CONFIG` y `ACL`, están deshabilitados.
