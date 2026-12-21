@@ -17,6 +17,7 @@ seo:
 | **Buckets** | 1 with 1 GB | 10, no size limit | 10, no size limit |
 | **Redis** | 1 | 10 with 2 GB | 10 with 2 GB |
 | **Email domains** | | 10 | 10 |
+| **Builds per day** | 60 minutes | 60 minutes | 240 minutes |
 | **Inviting people** | | | Yes, with no price per person |
 | **Support** | | Email | Priority, within a business day |
 
@@ -30,20 +31,20 @@ Prices are in US dollars, plus tax.
 
 | | |
 | --- | --- |
-| Memory | USD 10 per GB per month |
+| Memory | USD 15 per GB per month, from February 1, 2027 |
 | CPU | USD 20 per vCPU per month |
 | Postgres disk | USD 0.25 per GB per month |
 | Buckets | USD 0.03 per GB per month |
 | Email | USD 0.50 per 1,000 recipients |
 | Outbound traffic | USD 0.05 per GB, from February 1, 2027 |
 
-We measure each service's actual consumption. Memory doesn't count the file cache.
+We measure each service's actual consumption. Memory doesn't count the file cache and costs USD 10 per GB until January 31, 2027. The price includes the copy of your project on another server.
 
 Outbound traffic is what your apps respond. What the [CDN](/en/apps/cdn) serves from its cache is free. Until February 1 you can see how much you use, at no charge.
 
 Builds, certificates, domains, logs, metrics and the MCP server are free.
 
-**An example.** An app and a Postgres that together average 0.5 GB of memory and 0.1 vCPU, with 2 GB of disk, use USD 7.50 a month. On Hobby you pay 7.50, and on Pro, 20.
+**An example.** An app and a Postgres that together average 0.5 GB of memory and 0.1 vCPU, with 2 GB of disk, use USD 10 a month at the February price. On Hobby you pay 10, and on Pro, 20.
 
 ## Credit
 
@@ -70,6 +71,10 @@ When your credit or your plan ends and you have no other:
 3. 30 days after the pause we delete your data. We write to you 7 days before and 1 day before.
 
 If you choose a plan before the deletion, everything works again within minutes.
+
+## If a payment fails
+
+We email you and retry it. After 7 days we pause your apps; your databases and buckets keep running. Once you update the card and it is charged, the apps come back within minutes.
 
 ## Invoices
 
