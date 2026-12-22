@@ -5,7 +5,7 @@ seo:
   title: Redis administrado en Buenos Aires
 ---
 
-En **Bases de datos**, elige Redis y selecciona **Crear instancia**. Agrégala en las [variables](/apps/variables) de tu app y Olimpia carga `REDIS_URL`. La prueba incluye uno.
+En **Datos**, selecciona **Agregar**, elige **Redis** y crea la instancia. Agrégala en las [variables](/apps/variables) de tu app y Olimpia carga `REDIS_URL`. La prueba incluye uno.
 
 ```js
 import { Queue, Worker } from "bullmq";
@@ -24,7 +24,7 @@ Los datos se guardan en disco y sobreviven a un reinicio.
 
 ## Desde afuera
 
-En **Conexión**, selecciona **Permitir conexiones externas**. La URL empieza con `rediss://`, con doble s, porque TLS es obligatorio.
+En la instancia, dentro de **Acceso**, selecciona **Permitir conexiones externas**. La URL empieza con `rediss://`, con doble s, porque TLS es obligatorio.
 
 ```bash
 redis-cli -u "rediss://default:<contraseña>@rd-<id>.db.olimpia.cc:6379" ping

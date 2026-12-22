@@ -22,10 +22,10 @@ bunx blume validate
 | --- | --- |
 | `docs/` | Contenido en español. Cada carpeta es un grupo del menú, ordenado por su `meta.ts`. |
 | `docs/en/` | Lo mismo en inglés, con los mismos nombres de archivo. |
-| `components/Home.astro` | Portada: una franja de cielo y el índice, que sale del menú. |
+| `components/Home.astro` | Portada: la seda de olimpia.dev y el índice, que sale del menú. |
 | `blume.config.ts` | Configuración y redirecciones de las rutas viejas. |
 | `theme.css` | Paleta y tipografías de olimpia.dev. |
-| `public/olimpo/` | Arte copiado de `olimpia-cloud/apps/web/public/art/olimpo`. |
+| `public/seda.webp`, `public/og.jpg`, `public/logo.svg` | Copias de `olimpia-cloud/apps/web/public`; el logo sale de `components/logo.tsx`. |
 
 El build genera `llms.txt`, `llms-full.txt` y el Markdown de cada página (`/<ruta>.md`).
 

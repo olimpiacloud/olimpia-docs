@@ -1,44 +1,38 @@
-@font-face {
-  font-family: "Departure Mono";
-  src: url(/fonts/departure-mono.woff2) format("woff2");
-  font-display: swap;
-}
-
 :root {
   --blume-background: #ffffff;
-  --blume-foreground: #0e1726;
-  --blume-muted: #f1f4f8;
-  --blume-muted-foreground: #56627a;
-  --blume-border: #e1e4e9;
-  --blume-accent: #1d63d8;
+  --blume-foreground: #071638;
+  --blume-muted: #f1f5fc;
+  --blume-muted-foreground: #50638a;
+  --blume-border: #dfe5f0;
+  --blume-accent: #1457e0;
   --blume-accent-foreground: #ffffff;
-  --blume-action: #0e1726;
+  --blume-action: #1457e0;
   --blume-action-foreground: #ffffff;
-  --blume-code-background: #f1f4f8;
-  --blume-radius: 0rem;
+  --blume-code-background: #f1f5fc;
+  --blume-radius: 0.5rem;
 }
 
 :root[data-theme="dark"] {
-  --blume-background: #0c0f16;
-  --blume-foreground: #eaf0fb;
-  --blume-muted: #1c2230;
-  --blume-muted-foreground: #9ba7bf;
-  --blume-border: #242a36;
-  --blume-accent: #6aa8ff;
-  --blume-accent-foreground: #0c0f16;
-  --blume-action: #eaf0fb;
-  --blume-action-foreground: #0c0f16;
-  --blume-code-background: #151a25;
+  --blume-background: #0a1226;
+  --blume-foreground: #e9f0fd;
+  --blume-muted: #16223e;
+  --blume-muted-foreground: #9badd0;
+  --blume-border: #22304f;
+  --blume-accent: #6ea8ff;
+  --blume-accent-foreground: #0a1226;
+  --blume-action: #2c69ee;
+  --blume-action-foreground: #ffffff;
+  --blume-code-background: #0f1930;
 }
 
 ::selection {
-  background: color-mix(in oklab, #2f7fe8 25%, transparent);
+  background: color-mix(in oklab, #1457e0 25%, transparent);
 }
 
 h1,
 h2 {
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .prose h3 {
@@ -48,21 +42,17 @@ h2 {
   letter-spacing: 0;
 }
 
-[data-blume-header] a:has(> span.truncate) > span.truncate {
-  font-family: "Departure Mono", ui-monospace, monospace;
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+[data-blume-header] a > span[aria-hidden]:first-child:last-child {
+  height: 1.875rem;
 }
 
-[data-blume-header] a:has(> span.truncate) > span:first-child > svg {
-  height: 2rem;
-  width: 2rem;
+[data-blume-header] a > span[aria-hidden]:first-child:last-child > svg {
+  height: 1.875rem;
+  width: auto;
 }
 
 [data-blume-header] a.bg-accent {
+  border-radius: 0.5rem !important;
   background: var(--blume-action);
   color: var(--blume-action-foreground);
 }
@@ -71,52 +61,21 @@ h2 {
   display: none;
 }
 
-:root[data-theme="dark"] .olimpia-cielo {
-  fill: #6aa8ff;
-}
-
-:is(.rounded-full, .rounded-lg, .rounded-md, .rounded-sm, .blume-nav-link, .blume-nav-heading-link),
-:not(pre) > code {
-  border-radius: 0 !important;
-}
-
 [data-blume-header] {
   background: color-mix(in srgb, var(--blume-background) 65%, transparent);
   backdrop-filter: blur(20px);
 }
 
 [data-blume-header-transparent] {
-  --blume-muted-foreground: var(--blume-header-foreground);
-}
-
-[data-blume-header-transparent],
-[data-blume-header-transparent] :is(a, summary, button, .olimpia-cielo) {
-  transition: 250ms ease-out;
-  transition-property: color, background-color, fill, backdrop-filter;
+  transition: background-color 250ms ease-out;
 }
 
 :root header[data-blume-header-transparent]:not([data-blume-header-scrolled]) {
-  --blume-background: var(--blume-header-background);
-  --blume-foreground: #fff;
-  --blume-muted: rgb(255 255 255 / 0.15);
-  --blume-muted-foreground: #fff;
-  --blume-action: #fff;
-  --blume-action-foreground: #0e1726;
-  background: transparent;
-  backdrop-filter: blur(0);
-}
-
-:root:not([data-theme="dark"]) header[data-blume-header-transparent]:not([data-blume-header-scrolled]) .olimpia-cielo {
-  fill: #fff;
-}
-
-header[data-blume-header-transparent]:not([data-blume-header-scrolled]) :is([data-blume-dropdown] > :not(summary), dialog) {
-  --blume-background: var(--blume-header-background);
   --blume-foreground: var(--blume-header-foreground);
-  --blume-muted: var(--blume-header-muted);
-  --blume-muted-foreground: var(--blume-header-muted-foreground);
-  --blume-border: var(--blume-header-border);
+  --blume-muted-foreground: var(--blume-header-foreground);
+  background: transparent;
   color: var(--blume-header-foreground);
+  backdrop-filter: blur(0);
 }
 
 ::view-transition-group(*),
@@ -134,46 +93,14 @@ aside * {
   scrollbar-width: none;
 }
 
-.home-sky {
-  position: relative;
-  height: 22rem;
-  margin-top: -4rem;
+.home-silk {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 34rem;
   overflow: hidden;
-  background: #2f7fe8;
-  image-rendering: pixelated;
-  mask:
-    url(/olimpo/rasgado.webp) center bottom / 2880px 72px no-repeat,
-    linear-gradient(#000, #000) top / 100% calc(100% - 71px) no-repeat;
-}
-
-.home-sky::before {
-  content: "";
-  position: absolute;
-  inset: 4rem 0 0;
-  background: url(/olimpo/cielo.webp) center -10rem / max(100%, 2048px) auto no-repeat;
-  mask:
-    url(/olimpo/rasgado-arriba.webp) center top / 2880px 72px no-repeat,
-    linear-gradient(#000, #000) bottom / 100% calc(100% - 71px) no-repeat;
-}
-
-:root[data-theme="dark"] .home-sky {
-  background: #0a1230;
-}
-
-:root[data-theme="dark"] .home-sky::before {
-  inset: 0;
-  background:
-    url(/olimpo/estrellas.webp) 0 0 / 512px,
-    linear-gradient(rgb(5 9 24 / 0.9), rgb(12 22 58 / 0.8)),
-    url(/olimpo/cielo.webp) center -8rem / max(100%, 2048px) auto no-repeat;
-  mask: none;
-}
-
-.home-sky img {
-  position: absolute;
-  top: 6rem;
-  right: max(2rem, calc(50% - 26rem));
-  max-width: none;
+  background: url(/seda.webp) right top / auto 100% no-repeat;
+  mask: linear-gradient(#000 60%, transparent);
 }
 
 .home-intro,
@@ -185,17 +112,19 @@ aside * {
 }
 
 .home-intro {
-  padding-top: 2rem;
+  padding-top: 5.5rem;
 }
 
 .home-intro h1 {
   font-family: var(--blume-font-display);
-  font-size: clamp(2.2rem, 8vw, 3.3rem);
-  line-height: 1;
+  font-size: clamp(2.4rem, 5vw, 3.375rem);
+  font-weight: 380;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .home-intro p {
-  max-width: 30rem;
+  max-width: 27rem;
   margin-top: 1.25rem;
   color: var(--blume-muted-foreground);
   font-size: 1.125rem;
@@ -217,6 +146,7 @@ aside * {
   display: inline-flex;
   height: 2.75rem;
   align-items: center;
+  border-radius: 0.5rem;
   background: var(--blume-action);
   padding-inline: 1.25rem;
   color: var(--blume-action-foreground);
@@ -242,7 +172,7 @@ aside * {
 .home-index {
   columns: 4 12rem;
   column-gap: 2rem;
-  padding-block: 4rem 5rem;
+  padding-block: 11rem 5rem;
 }
 
 .home-index section {
@@ -271,8 +201,16 @@ aside * {
 }
 
 @media (max-width: 40rem) {
-  .home-sky {
-    height: 15rem;
+  .home-silk {
+    height: 18rem;
+  }
+
+  .home-intro {
+    padding-top: 12rem;
+  }
+
+  .home-index {
+    padding-top: 4rem;
   }
 
   [data-blume-header] a.bg-accent {
@@ -306,4 +244,9 @@ aside * {
 
 .prose > pre[data-language]:not([data-title]) > code {
   padding-right: 3.25rem;
+}
+
+:root header[data-blume-header-transparent]:not([data-blume-header-scrolled]) :is(summary, button) {
+  border-radius: 0.5rem;
+  background: var(--blume-header-background);
 }

@@ -7,7 +7,7 @@ seo:
   title: Postgres administrado en Buenos Aires
 ---
 
-En **Bases de datos**, elige Postgres y selecciona **Crear base**. En segundos tienes una base `app` con su usuario `app` y una contraseña generada.
+En **Datos**, selecciona **Agregar**, elige **Postgres** y crea la base. En segundos tienes una base `app` con su usuario `app` y una contraseña generada.
 
 Para usarla, agrégala en las [variables](/apps/variables) de tu app. Cualquier ORM o driver de Postgres funciona con `DATABASE_URL`.
 
@@ -21,7 +21,7 @@ Una base nueva no tiene backups hasta que [los programas](/postgres/backups).
 
 ## Ver los datos
 
-La pestaña **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El buscador también ejecuta SQL: escribe la consulta y presiona Enter.
+Dentro de la base, **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El buscador también ejecuta SQL: escribe la consulta y presiona Enter.
 
 - Una lectura muestra hasta 200 filas y tiene 8 segundos.
 - Una escritura pide confirmación, se ejecuta en una transacción y tiene 30 segundos.
@@ -30,7 +30,7 @@ La pestaña **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El b
 
 **Logs** muestra errores, advertencias y consultas de más de un segundo. Agrega `?application_name=api` a la URL de conexión para identificar qué app envió cada una.
 
-**Métricas** guarda 7 días de CPU, memoria, disco, conexiones y transacciones.
+**Métricas**, en el resumen de la base, guarda 7 días de CPU, memoria, disco, conexiones y transacciones.
 
 ## Límites
 

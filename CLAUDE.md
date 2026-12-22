@@ -3,6 +3,7 @@
 - Sitio de documentación con Blume. Estructura y deploy: `README.md`. Usar las skills `blume`, `astro-developer` y `copywriting`.
 - Package manager: bun. Nunca npm, pnpm ni yarn; para comandos puntuales, `bunx`.
 - Cada página existe en español (`docs/`) y en inglés (`docs/en/`), con el mismo nombre de archivo. Un cambio va en las dos. El español va con trato de tú ("elige", "tu cuenta"), serio, sin voseo ni coloquialismos. El inglés, con el mismo tono.
+- La identidad está en `DESIGN.md` de `olimpia-cloud`: seda solo en la portada, Hanken Grotesk, azul `#1457e0`.
 - Minimalismo: una página responde qué es, cómo se usa y cuáles son los límites. Sin tarjetas, íconos ni imágenes en las páginas. Antes de crear una página, ver si entra en una que ya existe.
 - Los nombres de botones y pestañas son los de la consola (`apps/web/messages` de `olimpia-cloud`), en negrita.
 - La fuente de verdad del producto es el repo `olimpia-cloud` y la skill `olimpiacloud/olimpia-skills`. No documentar nada que no exista ahí; lo que todavía no está habilitado va en `docs/(mas)/proximamente.mdx`.

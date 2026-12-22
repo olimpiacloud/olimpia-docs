@@ -7,7 +7,7 @@ seo:
   title: Managed Postgres in Buenos Aires
 ---
 
-In **Databases**, choose Postgres and click **Create database**. In seconds you have an `app` database with its `app` user and a generated password.
+In **Data**, click **Add**, choose **Postgres** and create the database. In seconds you have an `app` database with its `app` user and a generated password.
 
 To use it, add it in your app's [variables](/en/apps/variables). Any Postgres ORM or driver works with `DATABASE_URL`.
 
@@ -21,7 +21,7 @@ A new database has no backups until you [schedule them](/en/postgres/backups).
 
 ## Browse the data
 
-The **Data** tab lists tables and views, and lets you search and filter rows. The search box also runs SQL: type the query and press Enter.
+Inside the database, **Data** lists tables and views, and lets you search and filter rows. The search box also runs SQL: type the query and press Enter.
 
 - A read shows up to 200 rows and has 8 seconds.
 - A write asks for confirmation, runs in a transaction and has 30 seconds.
@@ -30,7 +30,7 @@ The **Data** tab lists tables and views, and lets you search and filter rows. Th
 
 **Logs** shows errors, warnings and queries that take more than a second. Add `?application_name=api` to the connection URL to know which app sent each one.
 
-**Metrics** keeps 7 days of CPU, memory, disk, connections and transactions.
+**Metrics**, in the database overview, keeps 7 days of CPU, memory, disk, connections and transactions.
 
 ## Limits
 

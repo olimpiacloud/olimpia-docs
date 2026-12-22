@@ -11,8 +11,8 @@ Necesita una base creada desde el 5 de diciembre de 2026. Para una anterior, ver
 
 ## Activarla
 
-1. Si el consumidor se ejecuta fuera de Olimpia, selecciona **Permitir conexiones externas** en **Conexión**.
-2. En **Replicación**, selecciona **Activar usuario de replicación**. Crea el usuario `cdc`, que lee todas tus tablas y tiene 10 conexiones propias.
+1. Si el consumidor se ejecuta fuera de Olimpia, selecciona **Permitir conexiones externas** en **Acceso**.
+2. En **Configuración → Usuario de replicación**, selecciona **Activar usuario de replicación**. Crea el usuario `cdc`, que lee todas tus tablas y tiene 10 conexiones propias.
 3. Selecciona **Nueva publicación** y elige las tablas.
 4. Crea el slot, si tu herramienta no lo crea automáticamente:
 
@@ -40,14 +40,14 @@ Puerto `5432`, base `app`, plugin `pgoutput` y TLS obligatorio.
 
 Verificamos la integración completa hacia BigQuery.
 
-1. Crea un perfil de PostgreSQL con los datos de la columna **Sin SNI**.
+1. Crea un perfil de PostgreSQL con la URL de **Conexión → Sin SNI**.
 2. En encriptación, elige verificar el servidor. Sube [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) como certificado de la CA e indica `db.olimpia.cc` como nombre del servidor.
 3. En conectividad, elige **Lista de IP permitidas**.
 4. Crea el stream con el nombre del slot y de la publicación.
 
 ## Mantenimiento de los slots
 
-Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borra los que no uses. La pestaña muestra el atraso de cada uno.
+Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borra los que no uses. Ahí mismo ves el atraso de cada uno.
 
 Si la base cambia de servidor, el slot sigue donde estaba y el consumidor puede recibir algunos cambios repetidos.
 

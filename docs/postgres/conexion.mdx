@@ -5,7 +5,7 @@ seo:
   title: "Conectarse a Postgres: URL interna, TLS y SNI"
 ---
 
-La pestaña **Conexión** tiene las URLs y la contraseña.
+Al abrir la base, **Conexión** tiene las URLs y la contraseña.
 
 ## Desde tus apps
 
@@ -17,7 +17,7 @@ postgresql://app:<contraseña>@<host-interno>:5432/app
 
 ## Desde afuera
 
-Selecciona **Permitir conexiones externas** y usa la URL pública:
+En **Acceso**, selecciona **Permitir conexiones externas** y usa la URL pública:
 
 ```bash
 psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"

@@ -36,7 +36,7 @@ const moved = [
 export default defineConfig({
   title: "Olimpia Docs",
   description: "Cómo ejecutar tus apps, tus bases de datos y tus archivos en Olimpia, desde la consola o con tu agente.",
-  logo: { image: "/logo.svg", text: "Olimpia", href: "/" },
+  logo: { image: "/logo.svg", text: "", href: "/" },
   i18n: {
     defaultLocale: "es",
     locales: [
@@ -46,17 +46,13 @@ export default defineConfig({
     routeByBrowserLanguage: true,
   },
   theme: {
-    accent: { light: "#1d63d8", dark: "#6aa8ff" },
-    background: { light: "#ffffff", dark: "#0c0f16" },
-    radius: "none",
+    accent: { light: "#1457e0", dark: "#6ea8ff" },
+    background: { light: "#ffffff", dark: "#0a1226" },
+    radius: "md",
     mode: "system",
     fonts: {
-      display: {
-        name: "Geist Pixel",
-        fallback: "mono",
-        variants: [{ src: "public/fonts/geist-pixel-square.woff2", weight: 400, style: "normal" }],
-      },
-      body: "geist",
+      display: { name: "Hanken Grotesk", weights: ["100..900"] },
+      body: { name: "Hanken Grotesk", weights: ["100..900"] },
       mono: "geist-mono",
     },
   },
@@ -82,7 +78,7 @@ export default defineConfig({
       sameAs: ["https://olimpia.dev", "https://github.com/olimpiacloud"],
     },
     jsonLd: { organizationId: "https://olimpia.dev/#organization" },
-    og: { logo: "/logo.svg", palette: { background: "#ffffff", foreground: "#0e1726", accent: "#1d63d8" } },
+    og: { logo: "/logo.svg", palette: { background: "#ffffff", foreground: "#071638", accent: "#1457e0" } },
   },
   deployment: { site: "https://docs.olimpia.dev" },
   redirects: moved.flatMap(([from, es, en = es]) => [

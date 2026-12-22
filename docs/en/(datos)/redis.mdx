@@ -5,7 +5,7 @@ seo:
   title: Managed Redis in Buenos Aires
 ---
 
-In **Databases**, choose Redis and click **Create instance**. Add it in your app's [variables](/en/apps/variables) and Olimpia sets `REDIS_URL`. The trial includes one.
+In **Data**, click **Add**, choose **Redis** and create the instance. Add it in your app's [variables](/en/apps/variables) and Olimpia sets `REDIS_URL`. The trial includes one.
 
 ```js
 import { Queue, Worker } from "bullmq";
@@ -24,7 +24,7 @@ Data is saved to disk and survives a restart.
 
 ## From outside
 
-In **Connection**, click **Allow external connections**. The URL starts with `rediss://`, with a double s, because TLS is required.
+In the instance, under **Access**, click **Allow external connections**. The URL starts with `rediss://`, with a double s, because TLS is required.
 
 ```bash
 redis-cli -u "rediss://default:<password>@rd-<id>.db.olimpia.cc:6379" ping
