@@ -73,6 +73,7 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
   ogImageSize={{ width: 1200, height: 630 }}
   structuredDataEnabled={config.structuredData}
   locale={locale}
+  ui={data.uiByLocale[locale] ?? data.ui}
   localeSwitch={localeSwitch}
   transparentHeader
   page={{ title: t.meta, description: t.body, route: home(locale) }}
