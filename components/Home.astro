@@ -68,7 +68,7 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
   searchEnabled={config.search.enabled}
   siteUrl={config.site}
   ogEnabled={config.og.enabled}
-  ogImage="/og.jpg"
+  ogImage={locale === "en" ? "/og-en.jpg" : "/og.jpg"}
   ogImageAlt={`Olimpia. ${t.title}`}
   ogImageSize={{ width: 1200, height: 630 }}
   structuredDataEnabled={config.structuredData}
