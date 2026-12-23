@@ -17,7 +17,8 @@ seo:
 | **Buckets** | 1 de 1 GB | 10 sin tope | 10 sin tope |
 | **Redis** | 1 | 10 de 2 GB | 10 de 2 GB |
 | **Dominios de email** | | 10 | 10 |
-| **Builds por día** | 60 minutos | 60 minutos | 240 minutos |
+| **Builds incluidos por mes** | 300 minutos | 300 minutos | 1.500 minutos |
+| **Tope de builds por día** | 60 minutos | 60 minutos | 240 minutos |
 | **Invitar personas** | | | Sí, sin costo por persona |
 | **Soporte** | | Email | Prioritario, en un día hábil |
 
@@ -37,12 +38,15 @@ Los precios están en dólares, más impuestos.
 | Buckets | USD 0,03 por GB por mes |
 | Email | USD 0,50 cada 1.000 destinatarios |
 | Tráfico de salida | USD 0,05 por GB, desde el 1 de febrero de 2027 |
+| Builds adicionales | USD 0,01 por minuto, desde el 1 de febrero de 2027 |
 
 Se mide el consumo real de cada servicio. La memoria no cuenta la caché de archivos. El precio incluye la copia de tu proyecto en otro servidor.
 
 El tráfico de salida es lo que responden tus apps. Lo que entrega la [CDN](/apps/cdn) desde su caché no se cobra. Hasta el 1 de febrero puedes ver cuánto usas, sin cargo.
 
-Los builds, los certificados, los dominios, los logs, las métricas y el servidor MCP no se cobran.
+Los minutos de build cuentan el tiempo de construcción de la imagen, sumado entre todos los equipos a tu cargo, y vuelven a cero cada mes. Los rollbacks no cuentan.
+
+Los certificados, los dominios, los logs, las métricas y el servidor MCP no se cobran.
 
 **Un ejemplo.** Una app y un Postgres que juntos promedian 0,5 GB de memoria y 0,1 vCPU, con 2 GB de disco, usan USD 10 por mes. En Hobby pagas 10 y en Pro, 20.
 
