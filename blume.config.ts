@@ -1,5 +1,7 @@
 import { defineConfig } from "blume";
 
+import { night } from "./code-theme.ts";
+
 const moved = [
   ["/conceptos", "/introduccion"],
   ["/plataforma/buenos-aires", "/plataforma"],
@@ -56,20 +58,10 @@ export default defineConfig({
       mono: "geist-mono",
     },
   },
-  navigation: {
-    cta: { href: "https://olimpia.dev/dashboard", label: { en: "Console", es: "Consola" } },
-    repo: false,
-  },
+  navigation: { repo: false },
   ai: { openInChat: false },
   feedback: false,
-  markdown: { code: { theme: { light: "github-light", dark: "vesper" } } },
-  footer: {
-    links: [
-      { label: "olimpia.dev", href: "https://olimpia.dev" },
-      { label: "GitHub", href: "https://github.com/olimpiacloud" },
-      { label: "hola@olimpia.dev", href: "mailto:hola@olimpia.dev" },
-    ],
-  },
+  markdown: { code: { theme: { light: night, dark: night } } },
   seo: {
     organization: {
       name: "Olimpia Cloud",

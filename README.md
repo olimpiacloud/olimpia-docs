@@ -23,6 +23,9 @@ bunx blume validate
 | `docs/` | Contenido en español. Cada carpeta es un grupo del menú, ordenado por su `meta.ts`. |
 | `docs/en/` | Lo mismo en inglés, con los mismos nombres de archivo. |
 | `components/Home.astro` | Portada: la seda de olimpia.dev y el índice, que sale del menú. |
+| `components/Header.astro`, `components/Footer.astro` | El encabezado y el pie de olimpia.dev: mismo menú, botones y columna de 1264 px. |
+| `components/site.ts` | Textos y enlaces del menú y del pie, en español e inglés. Son los de `apps/web/messages` y `landing/links.ts` de `olimpia-cloud`. |
+| `code-theme.ts` | Colores del código, sobre Noche. |
 | `blume.config.ts` | Configuración y redirecciones de las rutas viejas. |
 | `theme.css` | Paleta y tipografías de olimpia.dev. |
 | `public/seda.webp`, `public/og.jpg`, `public/logo.svg` | Copias de `olimpia-cloud/apps/web/public`; el logo sale de `components/logo.tsx`. |
