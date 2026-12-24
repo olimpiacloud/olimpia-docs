@@ -1,15 +1,15 @@
 ---
 title: Buckets
-description: Files of any size, with the S3 API.
+description: S3-compatible storage for files of any size.
 seo:
   title: "S3 buckets: upload and serve files"
 ---
 
-In **Data**, click **Add** and choose **Bucket**. The AWS SDK, `boto3`, `rclone` and the AWS CLI all work. From the console you can also upload, search, preview and share files.
+In **Data**, click **Add** and choose **Bucket**. It is compatible with the AWS SDK, `boto3`, `rclone` and the AWS CLI. The console also allows you to upload, search, preview and share files.
 
 ## Credentials
 
-Each bucket has its own key, which doesn't work on any other.
+Each bucket has its own key, valid only for that bucket.
 
 ```bash .env
 AWS_ENDPOINT_URL_S3=https://t3.storage.dev
@@ -19,7 +19,7 @@ AWS_SECRET_ACCESS_KEY=tsec_...
 BUCKET_NAME=olimpia-...
 ```
 
-The AWS SDKs read them automatically. `BUCKET_NAME` is the real name, different from the one you see in the console.
+The AWS SDKs read them automatically. `BUCKET_NAME` is the real name, different from the one shown in the console.
 
 <Tabs>
   <Tab title="JavaScript">
@@ -47,11 +47,11 @@ The AWS SDKs read them automatically. `BUCKET_NAME` is the real name, different 
   </Tab>
 </Tabs>
 
-To change the key, rotate it in **Credentials**. The old one stops working.
+To change the key, rotate it in **Credentials**. The previous one stops working.
 
 ## Upload from the browser
 
-Sign a URL in your backend so the browser uploads the file directly. That way the key never reaches the frontend.
+Sign a URL in your backend so the browser uploads the file directly. This way, the key is not exposed in the frontend.
 
 ```js
 import { PutObjectCommand } from "@aws-sdk/client-s3";
@@ -66,16 +66,16 @@ const url = await getSignedUrl(
 
 ## Public access
 
-A bucket starts private. **Make public** lets anyone read all of its files by URL:
+A bucket is created as private. **Make public** allows all of its files to be read by URL:
 
 ```txt
 https://<bucket>.t3.storage.dev/<file>
 ```
 
-If only some are public, use two buckets. If the console asks for a verified payment method, contact [hola@olimpia.dev](mailto:hola@olimpia.dev).
+If only some files must be public, use two buckets. If the console requests a verified payment method, contact [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
-**Make private** cuts access right away. Signed URLs work until they expire.
+**Make private** revokes access immediately. Signed URLs are valid until they expire.
 
 ## Limits
 
-The trial includes one 1 GB bucket. Above that size it stops accepting files, and you can still read and delete. Hobby and Pro have 10 buckets with no size limit.
+The trial includes one 1 GB bucket. Above that size, it stops accepting files, and reading and deleting remain available. Hobby and Pro include 10 buckets with no size limit.

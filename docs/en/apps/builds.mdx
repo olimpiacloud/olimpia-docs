@@ -5,7 +5,7 @@ seo:
   title: Builds with a Dockerfile or automatic detection
 ---
 
-If there's a `Dockerfile` at the configured path, that's what gets built. Otherwise [Railpack](https://railpack.com) detects the language and builds the image.
+If there is a `Dockerfile` at the configured path, it is used. Otherwise, [Railpack](https://railpack.com) detects the language and builds the image.
 
 | Language | Detected by | Starts with |
 | --- | --- | --- |
@@ -21,11 +21,11 @@ If there's a `Dockerfile` at the configured path, that's what gets built. Otherw
 | Elixir | `mix.exs` | The release |
 | Static | `index.html` or the `dist` of a build | File server |
 
-For Java, the version comes from `.java-version`, from `java.version` in the `pom.xml` or from the Gradle toolchain; otherwise it is 21. `RAILPACK_JDK_VERSION` changes it.
+For Java, the version is taken from `.java-version`, from `java.version` in the `pom.xml` or from the Gradle toolchain; otherwise it is 21. `RAILPACK_JDK_VERSION` changes it.
 
 ## Change the start command
 
-Any of these works:
+You can use any of these options:
 
 - A `start` script in `package.json`.
 - A `Procfile`, for example `web: uvicorn main:app --host 0.0.0.0 --port $PORT`.
@@ -40,7 +40,7 @@ To run a worker from the same repository, create another app with that repositor
 
 ## Migrations
 
-The build runs on another machine and can't reach your databases. Run migrations on startup:
+The build runs on another machine and has no access to your databases. Run migrations when the app starts:
 
 ```json package.json
 { "scripts": { "start": "prisma migrate deploy && node server.js" } }
@@ -52,9 +52,9 @@ The build runs on another machine and can't reach your databases. Run migrations
 
 ## Layerpack
 
-[Layerpack](https://layerpack.olimpia.dev) is our own builder, open source and still experimental. It was called Acropolis until December 2026. Choose it in **Settings → Builder**.
+[Layerpack](https://layerpack.olimpia.dev) is Olimpia's own builder, open source and still experimental. It was called Acropolis until December 2026. Choose it in **Settings → Builder**.
 
-It ignores the `Dockerfile`. If it can't build the app, the default builder is used. A push only redeploys when it touches files the image depends on.
+It ignores the `Dockerfile`. If it cannot build the app, the default builder is used. A push only redeploys when it modifies files the image depends on.
 
 ## Limits
 

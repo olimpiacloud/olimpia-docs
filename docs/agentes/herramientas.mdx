@@ -1,15 +1,15 @@
 ---
 title: Herramientas
-description: Lo que puede hacer un agente con el servidor MCP de Olimpia.
+description: Operaciones disponibles para un agente en el servidor MCP de Olimpia.
 seo:
   title: Herramientas del servidor MCP
 ---
 
 Las herramientas aceptan nombres o ids. `project` es opcional si hay un solo proyecto, y `tienda.staging` apunta a un [ambiente](/cuenta/proyectos#ambientes).
 
-Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que debe aprobar una persona.
+Las marcadas con ✱ requieren `confirm` con el nombre exacto del recurso, que debe aprobar una persona.
 
-## Ver
+## Consultar [#ver]
 
 | | |
 | --- | --- |
@@ -25,13 +25,13 @@ Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que debe 
 | | |
 | --- | --- |
 | `create_app` | Crea una app. |
-| `get_upload_url` | URL para subir la carpeta. Vale 15 minutos. |
+| `get_upload_url` | URL para subir la carpeta. Válida por 15 minutos. |
 | `deploy` | Construye y publica. Con `source_key`, la subida nueva. |
 | `get_deployment` | Estado y final del log. |
-| `rollback` | Vuelve a un `deployment` anterior. |
+| `rollback` | Restaura un `deployment` anterior. |
 | `cancel_deployment` | Cancela uno en cola o construyendo. |
 | `list_templates` | Busca en el catálogo con `search`. |
-| `deploy_template` | Crea la app, sus bases y sus claves. |
+| `deploy_template` | Crea la app, sus bases y sus credenciales. |
 
 `deploy` y `get_deployment` esperan hasta `wait_seconds`, 50 como máximo.
 
@@ -52,11 +52,11 @@ Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que debe 
 
 | | |
 | --- | --- |
-| `update_app` | Cambia el origen, el build o el puerto, con los parámetros de `create_app`. Suma `subdomain`, `olimpia_domain`, `watch_paths` y `auto_deploy`. ✱ al cambiar `source`, `repo` o `image`. |
-| `get_env` | Variables. Los secretos vienen ocultos salvo con `reveal: true`. |
-| `set_env` | Suma con `set` y borra con `remove`. Se aplica en el próximo deploy, o ya con `redeploy: true`. |
+| `update_app` | Cambia el origen, el build o el puerto, con los parámetros de `create_app`. Agrega `subdomain`, `olimpia_domain`, `watch_paths` y `auto_deploy`. ✱ al cambiar `source`, `repo` o `image`. |
+| `get_env` | Variables. Los secretos se devuelven ocultos, salvo con `reveal: true`. |
+| `set_env` | Agrega con `set` y borra con `remove`. Se aplica en el próximo deploy, o de inmediato con `redeploy: true`. |
 | `create_project` | Crea un proyecto. |
-| `create_environment` | Copia los servicios de un ambiente. Con `copy: false`, nace vacío. |
+| `create_environment` | Copia los servicios de un ambiente. Con `copy: false`, se crea vacío. |
 | `add_domain` | Agrega un dominio y devuelve los registros DNS. |
 | `check_domain` | Estado del DNS y del certificado. |
 | `remove_domain` | Quita un dominio. |
@@ -68,7 +68,7 @@ Las marcadas con ✱ piden `confirm` con el nombre exacto del recurso, que debe 
 | `create_resource` | Crea un `postgres`, `redis`, `bucket` o `email`. Con `connect_to_app`, carga las variables en esa app. En Postgres acepta `extensions`. |
 | `connect_resource` | Carga las variables de un recurso en una app y la redespliega. |
 | `get_connection` | URLs y credenciales. En email, los registros DNS y su estado. |
-| `set_public_access` | Abre o cierra una base o un bucket a internet. ✱ al abrir. |
+| `set_public_access` | Permite o bloquea el acceso a una base o un bucket desde internet. ✱ al permitirlo. |
 | `list_tables` | Tablas y vistas, con filas y tamaño. |
 | `query_postgres` | Ejecuta SQL. ✱ con `write: true`. |
 
@@ -80,8 +80,8 @@ Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escrit
 | --- | --- |
 | `get_backups` | Configuración y archivos recientes. |
 | `set_backups` | Programa en un `bucket` del proyecto, con `schedule` (cron en UTC) y `keep`. Para un S3 externo usa `endpoint`, `s3_bucket`, `access_key_id`, `secret_access_key` y `region`. ✱ si es externo. |
-| `run_backup` | Hace uno ahora. |
-| `disable_backups` | Deja de hacerlos. ✱ |
+| `run_backup` | Ejecuta uno de inmediato. |
+| `disable_backups` | Desactiva los backups. ✱ |
 
 ## Extensiones y replicación
 
@@ -91,7 +91,7 @@ Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escrit
 | `set_extension` | Activa o desactiva una. ✱ al desactivar. |
 | `get_replication` | Usuario, publicaciones, slots y atraso. |
 | `set_replication` | Activa o desactiva el usuario `cdc`. ✱ al desactivar. |
-| `create_publication` | De todas las tablas, o de las que pases en `tables`. |
+| `create_publication` | De todas las tablas, o de las indicadas en `tables`. |
 | `drop_publication` | Borra una publicación. ✱ |
 | `drop_replication_slot` | Borra un slot. El consumidor comienza desde el principio. ✱ |
 
@@ -108,11 +108,11 @@ Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escrit
 | --- | --- |
 | `query` | `level:error`, `service:api`, `http.status_code:>=500`, `duration_ms:>1000`, `-healthcheck`. Se combinan. |
 | `since` | `15m`, `1h` (por defecto), `24h` o `7d`. |
-| `around` | Una fecha RFC 3339, para ver qué pasó alrededor. |
+| `around` | Una fecha RFC 3339, para consultar los registros cercanos a ese momento. |
 | `limit` | 100 por defecto, hasta 500. |
 
 Lee las últimas 2000 líneas de cada app. Las repetidas se agrupan: `pattern:<hash>` las lista.
 
 ## Borrar
 
-`delete_app`, `delete_resource` y `delete_environment` borran todo lo que hay adentro, de forma irreversible. ✱
+`delete_app`, `delete_resource` y `delete_environment` borran todo su contenido de forma irreversible. ✱

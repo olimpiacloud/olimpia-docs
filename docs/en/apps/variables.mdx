@@ -1,19 +1,19 @@
 ---
 title: Environment variables
-description: They're stored encrypted and reach the build and the app on the next deploy.
+description: They are stored encrypted and apply to the build and the app on the next deploy.
 sidebar:
   label: Variables
 seo:
   title: Environment variables and secrets
 ---
 
-Add them in the app, under **Settings → Environment variables**. You can paste a whole `.env` into the name field.
+Add them in the app, under **Settings → Environment variables**. You can paste a complete `.env` into the name field.
 
-Changing a variable restarts nothing. They all apply together when you click **Deploy**.
+Changing a variable does not restart the app. Changes apply together when you click **Deploy**.
 
 ## Connect a resource
 
-In the same place, under **From this project**, choose the resource and Olimpia fills in what it needs.
+In the same section, under **From this project**, choose the resource and Olimpia sets the required variables.
 
 | Resource | Variables |
 | --- | --- |
@@ -22,12 +22,12 @@ In the same place, under **From this project**, choose the resource and Olimpia 
 | Bucket | `BUCKET_NAME` and the `AWS_*` from its [credentials](/en/buckets#credentials) |
 | Email | `EMAIL_API_KEY`, `EMAIL_API_URL`, `EMAIL_DOMAIN` |
 
-If you already have a variable with that name, the new one also includes the resource's name, like `DATABASE_URL_REPORTS`.
+If you already have a variable with that name, the new one also includes the resource's name, such as `DATABASE_URL_REPORTS`.
 
 ## PORT
 
-Olimpia sets `PORT` to the app's port. If you set it yourself, that becomes the port.
+Olimpia sets `PORT` to the app's port. If you set it manually, the app uses that port.
 
 ## Precautions
 
-`NEXT_PUBLIC_*` and `VITE_*` end up in the browser. Don't put secrets there.
+`NEXT_PUBLIC_*` and `VITE_*` are exposed in the browser. Do not include secrets in them.

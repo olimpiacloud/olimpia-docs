@@ -1,6 +1,6 @@
 ---
 title: Usage examples
-description: Prompts to copy, and the steps the agent follows for each one.
+description: Prompts for an agent and the steps it runs for each one.
 seo:
   title: Prompts to deploy with Claude Code, Codex and Cursor
 ---
@@ -19,7 +19,7 @@ get_deployment(app: "web", wait_seconds: 50)
 get_logs(app: "web", since: "5m")
 ```
 
-For the next version: `get_upload_url`, upload, then `deploy`. `active` says the container started; confirm it with `curl`.
+For the next version, use `get_upload_url`, upload the file and run `deploy`. `active` indicates that the container started; confirming it with `curl` is recommended.
 
 ## Deploy from GitHub
 
@@ -27,7 +27,7 @@ For the next version: `get_upload_url`, upload, then `deploy`. `active` says the
 create_app(name: "api", source: "github", repo: "acme/api", branch: "main")
 ```
 
-`invalid_repo` means Olimpia still needs access to that repository, from **Apps → New app**.
+`invalid_repo` indicates that Olimpia has no access to that repository. Allow it from **Apps → New app**.
 
 ## Add a database
 
@@ -41,7 +41,7 @@ deploy(app: "api")
 list_tables(database: "main")
 ```
 
-## Fix a deploy
+## Correct a deploy [#fix-a-deploy]
 
 ```txt wrap
 My app's last deploy failed. Read the log, find the cause in the code, fix it and deploy again. Don't retry without changes.
@@ -52,16 +52,16 @@ get_deployment(app: "web")
 get_upload_url(app: "web") → upload → deploy(app: "web", source_key: "...")
 ```
 
-What to do with each error is in [When something fails](/en/apps/problemas).
+The actions for each error are in [Troubleshooting](/en/apps/problemas).
 
-## Go back
+## Rollback [#go-back]
 
 ```txt
 get_app(app: "web")
 rollback(app: "web", deployment: "<id>")
 ```
 
-## Point a domain
+## Connect a domain [#point-a-domain]
 
 ```txt wrap
 Point app.mycompany.com to my app. Tell me which DNS records to create and keep checking until it's active.
@@ -98,7 +98,7 @@ get_connection(kind: "email", name: "mail.yourcompany.com")
 connect_resource(app: "api", kind: "email", name: "mail.yourcompany.com")
 ```
 
-`get_connection` checks the DNS again on each call, until `SUCCESS`.
+`get_connection` verifies the DNS on each call, until `SUCCESS`.
 
 ## Migrate from another cloud
 

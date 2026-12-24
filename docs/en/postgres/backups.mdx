@@ -1,17 +1,17 @@
 ---
 title: Backups
-description: Automatic copies in an Olimpia bucket or in your own S3.
+description: Automatic backups in an Olimpia bucket or in your own S3.
 seo:
   title: Automatic Postgres backups and restore
 ---
 
-## Schedule them
+## Schedule backups [#schedule-them]
 
 1. In the database, open **Backups → Set up backups**.
 2. Choose an Olimpia bucket, or an external one compatible with S3.
-3. Choose how often and how many to keep, from 1 to 90.
+3. Choose the frequency and how many to keep, from 1 to 90.
 
-For an external one you need a key that can list, read and write in that bucket. Olimpia tests the access before saving.
+An external bucket requires a key with permission to list, read and write. Olimpia verifies the access before saving.
 
 | Provider | Endpoint | Region |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ For an external one you need a key that can list, read and write in that bucket.
 | Backblaze B2 | `https://s3.<region>.backblazeb2.com` | The bucket's |
 | MinIO | `https://minio.yourcompany.com` | The one you set |
 
-The endpoint has no path and has to be a public address.
+The endpoint does not include a path and must be a public address.
 
 ## Frequency
 
@@ -30,7 +30,7 @@ Every hour, every 6 hours, every day, on Sundays, or a cron expression in UTC wi
 0 6 * * 1-5     Monday to Friday, 06:00 UTC (03:00 in Buenos Aires)
 ```
 
-**Back up now** runs one immediately, up to one every 10 minutes.
+**Back up now** runs one immediately, with a maximum of one every 10 minutes.
 
 ## Restore
 

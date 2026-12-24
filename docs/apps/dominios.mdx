@@ -8,30 +8,30 @@ seo:
 ## Agregar tu dominio
 
 1. En **Configuración → Dominios**, selecciona **Agregar dominio** y escríbelo, por ejemplo `app.empresa.com`.
-2. Crea en tu proveedor de DNS los dos registros que te muestra la consola.
-3. Espera. Olimpia revisa cada 30 segundos, aunque cierres la página, y emite el certificado.
+2. Crea en tu proveedor de DNS los dos registros que muestra la consola.
+3. Espera la verificación. Olimpia revisa los registros cada 30 segundos, aunque cierres la página, y emite el certificado.
 
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
 | `CNAME` | `app` | `domains.olimpia.cc` |
 | `TXT` | `_olimpia.app` | El que indica la consola |
 
-El `TXT` prueba que el dominio es tuyo. Sin él no se emite el certificado ni llega tráfico.
+El `TXT` acredita la propiedad del dominio. Sin él, no se emite el certificado ni se recibe tráfico.
 
 ## Migrar sin cortes
 
-Si el dominio ya tiene tráfico, carga primero el `TXT`. Cuando se verifica, la consola puede darte otro `TXT` para emitir el certificado antes de mover el `CNAME`.
+Si el dominio ya recibe tráfico, agrega primero el `TXT`. Una vez verificado, la consola puede indicar otro `TXT` para emitir el certificado antes de mover el `CNAME`.
 
 ## Dominio raíz
 
-Para usar `empresa.com`, tu proveedor debe aceptar un `CNAME` en la raíz (lo llaman *CNAME flattening* o `ALIAS`). Si no, usa `www` y redirige la raíz.
+Para usar `empresa.com`, tu proveedor debe aceptar un `CNAME` en la raíz (denominado *CNAME flattening* o `ALIAS`). De lo contrario, usa `www` y redirige la raíz.
 
 ## Tu subdominio
 
-Se cambia en **Configuración**, y la dirección anterior deja de responder en el momento. Si solo usas dominios propios, puedes desactivarlo; queda reservado para tu cuenta.
+Se cambia en **Configuración**, y la dirección anterior deja de responder de inmediato. Si solo usas dominios propios, puedes desactivarlo; queda reservado para tu cuenta.
 
 ## Reglas
 
 - Un dominio no puede estar en dos apps.
 - Si no se verifica en 7 días, se quita automáticamente.
-- Si la app no tiene un deploy online, el dominio espera al primero.
+- Si la app no tiene un deploy online, el dominio se activa con el primero.

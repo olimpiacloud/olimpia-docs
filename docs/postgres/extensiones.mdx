@@ -1,11 +1,11 @@
 ---
 title: Extensiones
-description: pgvector, pg_cron, PostGIS y 34 más, sin ser superusuario.
+description: pgvector, pg_cron, PostGIS y 34 más, sin permisos de superusuario.
 seo:
   title: "Extensiones de Postgres: pgvector, PostGIS y pg_cron"
 ---
 
-Actívalas al crear la base o después, en **Configuración → Extensiones**. Se aplican al instante.
+Se activan al crear la base o después, en **Configuración → Extensiones**, y se aplican de inmediato.
 
 | Para | Extensiones |
 | --- | --- |
@@ -19,9 +19,9 @@ Actívalas al crear la base o después, en **Configuración → Extensiones**. S
 | Índices | `btree_gin`, `btree_gist` |
 | Tipos y utilidades | `pg_uuidv7`, `uuid-ossp`, `pgcrypto`, `citext`, `hstore`, `ltree`, `intarray`, `isn`, `seg`, `tablefunc`, `moddatetime` |
 
-No hay extensiones que ejecuten comandos, lean archivos o hagan pedidos HTTP desde la base.
+El catálogo no incluye extensiones que ejecuten comandos, lean archivos o hagan pedidos HTTP desde la base.
 
-Desactivar una extensión borra lo que creó. Si algún objeto tuyo depende de ella, Postgres lo rechaza y no cambia nada. Desactivar `pg_cron` borra sus tareas.
+Desactivar una extensión borra lo que creó. Si un objeto depende de ella, Postgres rechaza el cambio y no se modifica nada. Desactivar `pg_cron` borra sus tareas.
 
 ## Vectores
 
@@ -47,7 +47,7 @@ SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY total_exec_
 
 ## Bases anteriores
 
-Las bases creadas antes del 5 de diciembre de 2026 solo tienen las extensiones de contrib, y `vector` si la elegiste. Para tener el catálogo y la [replicación](/postgres/replicacion), copia los datos a una base nueva:
+Las bases creadas antes del 5 de diciembre de 2026 solo tienen las extensiones de contrib, y `vector` si la elegiste. Para usar el catálogo completo y la [replicación](/postgres/replicacion), copia los datos a una base nueva:
 
 ```bash
 pg_dump --no-owner --no-acl --no-comments "<URL pública vieja>" | psql "<URL pública nueva>"

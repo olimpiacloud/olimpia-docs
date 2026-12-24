@@ -1,11 +1,11 @@
 ---
 title: Projects and environments
-description: One project per product or client, with production and staging kept apart.
+description: One project per product or client, with separate production and staging.
 ---
 
 ## Projects
 
-Create one with **New project**, in the project switcher at the top of the menu. Renaming it only changes the console's URL.
+Create one with **New project**, in the project switcher at the top of the menu. Renaming it only changes the console URL.
 
 You can move an app, a database or a bucket to another project from its actions. It keeps its data, URLs and credentials.
 
@@ -13,9 +13,9 @@ Only an empty project can be deleted, and never your last one.
 
 ## Environments
 
-Each project starts with production and can add four more. What happens in one does not affect the others.
+Each project includes production and allows up to four more environments. What happens in one does not affect the others.
 
-**New environment**, in the top bar, copies the services of the one you're looking at:
+**New environment**, in the top bar, copies the services of the current environment:
 
 | | The copy |
 | --- | --- |
@@ -23,12 +23,12 @@ Each project starts with production and can add four more. What happens in one d
 | Databases and buckets | New and empty, with other credentials. |
 | Variables | The same. The ones that pointed to a database or bucket point to its copy. |
 
-Data, custom domains and backups aren't copied.
+Data, custom domains and backups are not copied.
 
 GitHub apps follow the same branch. To have staging follow another, change it in **Settings**.
 
-Deleting an environment deletes everything in it.
+Deleting an environment deletes all its content.
 
 ## Server
 
-A project's apps and databases run together on one server in [Buenos Aires](/en/plataforma), chosen by Olimpia. To choose it yourself, open **Advanced settings** when you create the project. You can change it while the project has no apps or databases.
+A project's apps and databases run together on one server in [Buenos Aires](/en/plataforma), chosen by Olimpia. To choose it, open **Advanced settings** when you create the project. You can change it while the project has no apps or databases.

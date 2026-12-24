@@ -1,19 +1,19 @@
 ---
 title: Quickstart
-description: From a GitHub repository to an app online with its own Postgres.
+description: Deployment of an app from GitHub with a Postgres database.
 seo:
   title: Deploy an app with Postgres, step by step
 ---
 
-Prefer not to use the console? [Connect your agent](/en/agentes) and ask it to "deploy this folder to Olimpia".
+You can also deploy with an agent: [connect it](/en/agentes) and instruct it to "deploy this folder to Olimpia".
 
 ## 1. Create your account
 
-Sign up at [olimpia.dev/signup](https://olimpia.dev/signup) with GitHub or your email. You start with one project, `personal`.
+Sign up at [olimpia.dev/signup](https://olimpia.dev/signup) with GitHub or your email. The account includes one project, `personal`.
 
 ## 2. Prepare the app
 
-It has to listen on `0.0.0.0` and on the port in the `PORT` variable.
+The app must listen on `0.0.0.0` and on the port in the `PORT` variable.
 
 ```js server.js
 app.listen(process.env.PORT || 3000, "0.0.0.0");
@@ -21,16 +21,16 @@ app.listen(process.env.PORT || 3000, "0.0.0.0");
 
 ## 3. Deploy
 
-1. In **Apps → New app**, click **Connect GitHub** and choose which repositories Olimpia can access. It only asks to read them.
+1. In **Apps → New app**, click **Connect GitHub** and choose which repositories Olimpia can access. It only requires read permission.
 2. Choose the repository and branch. In a monorepo, fill in **Root directory**, for example `apps/web`.
 3. Confirm. The first build usually takes one to four minutes.
 
-Once it says **Online**, your app answers at `https://<subdomain>.olimpia.cc`. Every push to that branch deploys it again.
+In the **Online** status, the app responds at `https://<subdomain>.olimpia.cc`. Every push to that branch deploys it again.
 
 ## 4. Add a database
 
 1. In **Data**, click **Add**, choose **Postgres** and create the database.
-2. In your app, open **Settings → Environment variables** and add the database. Olimpia fills in `DATABASE_URL`.
+2. In your app, open **Settings → Environment variables** and add the database. Olimpia sets `DATABASE_URL`.
 3. Click **Deploy** to apply the change.
 
 ```js db.js
@@ -39,8 +39,8 @@ import postgres from "postgres";
 export const sql = postgres(process.env.DATABASE_URL);
 ```
 
-## What's next
+## Next steps [#whats-next]
 
 - [Use your own domain](/en/apps/dominios)
 - [Schedule backups](/en/postgres/backups). A new database does not have them configured.
-- [Fix a failed deploy](/en/apps/problemas)
+- [Resolve a failed deploy](/en/apps/problemas)

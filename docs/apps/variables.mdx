@@ -1,19 +1,19 @@
 ---
 title: Variables de entorno
-description: Se guardan cifradas y llegan al build y a la app en el próximo deploy.
+description: Se guardan cifradas y se aplican al build y a la app en el próximo deploy.
 sidebar:
   label: Variables
 seo:
   title: Variables de entorno y secretos
 ---
 
-Cárgalas en la app, en **Configuración → Variables de entorno**. Puedes pegar un `.env` entero en el campo del nombre.
+Cárgalas en la app, en **Configuración → Variables de entorno**. Puedes pegar un `.env` completo en el campo del nombre.
 
-Cambiar una variable no reinicia nada. Se aplican todas juntas cuando seleccionas **Desplegar**.
+Cambiar una variable no reinicia la app. Los cambios se aplican juntos al seleccionar **Desplegar**.
 
 ## Conectar un recurso
 
-Ahí mismo, en **Del proyecto**, elige el recurso y Olimpia carga lo que hace falta.
+En la misma sección, en **Del proyecto**, elige el recurso y Olimpia carga las variables necesarias.
 
 | Recurso | Variables |
 | --- | --- |
@@ -26,8 +26,8 @@ Si ya tienes una variable con ese nombre, la nueva incluye también el del recur
 
 ## PORT
 
-Olimpia define `PORT` con el puerto de la app. Si la defines manualmente, el puerto pasa a ser ese.
+Olimpia define `PORT` con el puerto de la app. Si la defines manualmente, la app usa ese puerto.
 
 ## Precauciones
 
-`NEXT_PUBLIC_*` y `VITE_*` terminan en el navegador. No pongas secretos allí.
+`NEXT_PUBLIC_*` y `VITE_*` quedan expuestas en el navegador. No incluyas secretos en ellas.

@@ -1,6 +1,6 @@
 ---
 title: Pricing
-description: You pay for what your services use, measured every minute.
+description: Usage-based billing, measured every minute.
 seo:
   title: Pricing, plans and how usage is measured
 ---
@@ -22,9 +22,9 @@ seo:
 | **Inviting people** | | | Yes, with no price per person |
 | **Support** | | Email | Priority, within a business day |
 
-On Hobby and Pro you are charged for the plan and, if usage exceeds what is included, the difference. On Hobby, usage of USD 3 is billed as USD 5, and usage of USD 8 as USD 8. Unused usage does not carry over to the next month.
+On Hobby and Pro you are charged for the plan and, if usage exceeds what is included, the difference. On Hobby, usage of USD 3 is billed as USD 5, and usage of USD 8 as USD 8. Included usage that is not consumed does not carry over to the next month.
 
-The plan belongs to your account and covers every team you are responsible for: usage and limits add up across them, and you get a single invoice.
+The plan belongs to your account and covers every team you are responsible for: usage and limits add up across them, and you receive a single invoice.
 
 Prices are in US dollars, plus tax.
 
@@ -40,21 +40,21 @@ Prices are in US dollars, plus tax.
 | Outbound traffic | USD 0.05 per GB |
 | Additional builds | USD 0.01 per minute |
 
-We measure each service's actual consumption. Memory doesn't count the file cache. The price includes the copy of your project on another server.
+The actual consumption of each service is measured. Memory does not count the file cache. The price includes the copy of your project on another server.
 
-Outbound traffic is what your apps respond. What the [CDN](/en/apps/cdn) serves from its cache is free.
+Outbound traffic corresponds to the responses of your apps. The content the [CDN](/en/apps/cdn) serves from its cache is not charged.
 
-Build minutes count the time it takes to build the image, added up across the teams you are responsible for, and start again every month. Rollbacks do not count.
+Build minutes count the time it takes to build the image, added up across the teams you are responsible for, and reset every month. Rollbacks do not count.
 
-Certificates, domains, logs, metrics and the MCP server are free.
+Certificates, domains, logs, metrics and the MCP server are not charged.
 
-**An example.** An app and a Postgres that together average 0.5 GB of memory and 0.1 vCPU, with 2 GB of disk, use USD 10 a month. On Hobby you pay 10, and on Pro, 20.
+**Example.** An app and a Postgres that together average 0.5 GB of memory and 0.1 vCPU, with 2 GB of disk, use USD 10 a month. The total is USD 10 on Hobby and USD 20 on Pro.
 
 ## Credit
 
-With credit from a code you have everything in Pro, with no card. If you received one, open its link or enter it in **Account → Plan and billing → Use a code**.
+Credit from a code includes everything in Pro, with no card. To use it, open its link or enter the code in **Account → Plan and billing → Use a code**.
 
-Each month we use what your plan includes first, then the credit that expires soonest and, finally, additional usage is billed. We email you before the credit runs out.
+Each month, what your plan includes is used first, then the credit that expires soonest and, finally, additional usage is billed. An email notice is sent before the credit runs out.
 
 ## Payment responsibility for a team [#who-pays-for-a-team]
 
@@ -62,35 +62,35 @@ It is the person who created the team. To transfer the payment, go to **Team →
 
 ## Trial
 
-Every new account gets USD 5 of credit, once and with no expiry. The limits are counted across every team you are responsible for.
+Every new account receives USD 5 of credit, once and with no expiry. The limits are counted across every team you are responsible for.
 
-When you reach a limit, what you already created keeps running and you can't create more. When you choose a plan, your apps and database grow within a minute, without restarting.
+When a limit is reached, existing resources continue to run and no more can be created. When you subscribe to a plan, the resources of your apps and database increase within a minute, without restarts.
 
 ## No credit and no plan
 
 When your credit or your plan ends and you have no other:
 
-1. We email you. Your apps keep running for 7 more days and you can't create resources.
+1. An email notice is sent. Your apps remain active for 7 more days and no resources can be created.
 2. Your apps are paused, and your Postgres databases and buckets become read-only.
-3. 30 days after the pause we delete your data. We write to you 7 days before and 1 day before.
+3. 30 days after the pause, your data is deleted, with an email notice 7 days before and another 1 day before.
 
-If you choose a plan before the deletion, everything works again within minutes.
+If you choose a plan before the deletion, the service is restored within minutes.
 
-## If a payment fails
+## Rejected payments [#if-a-payment-fails]
 
-We email you and retry it. After 7 days we pause your apps; your databases and buckets keep running. Once you update the card and it is charged, the apps come back within minutes.
+An email notice is sent and the charge is retried. After 7 days, your apps are paused; your databases and buckets remain active. Once the card is updated and the charge is completed, the apps are reactivated within minutes.
 
 ## Invoices
 
-In **Account → Plan and billing** you see the period's usage, the usage per team and project and the estimate to pay. From there you change the card or the plan and download invoices. If you cancel, the plan stays active until the end of the period.
+**Account → Plan and billing** shows the period's usage, the usage per team and project and the estimate to pay. It also allows you to change the card or the plan and download invoices. If you cancel, the plan stays active until the end of the period.
 
 ## Spend limit
 
-In **Account → Plan and billing → Set a limit** you choose how much additional usage you accept each month, on top of the plan's price, and what happens when you reach it:
+In **Account → Plan and billing → Set a limit** you define the maximum additional usage per month, in addition to the plan's price, and the action when it is reached:
 
-- **Notify me**: we email you and the service continues.
-- **Pause my apps**: the apps of the teams you are responsible for stop responding. They resume automatically, with their last version, when you raise or remove the limit or when the next period starts.
+- **Notify me**: an email is sent and the service continues.
+- **Pause apps**: the apps of the teams you are responsible for stop responding. They resume automatically, with their last version, when you raise or remove the limit or when the next period starts.
 
 Databases and buckets are never paused, and continue to generate usage.
 
-We email you when you exceed what the plan includes, at 80% of the limit and when you reach it. Usage is updated once an hour, so the pause can take up to an hour and the total can slightly exceed the limit.
+An email is sent when usage exceeds what the plan includes, at 80% of the limit and when it is reached. Usage is updated once an hour, so the pause can take up to an hour and the total can slightly exceed the limit.

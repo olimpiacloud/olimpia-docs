@@ -1,15 +1,15 @@
 ---
 title: Buckets
-description: Archivos de cualquier tamaño, con la API de S3.
+description: Almacenamiento compatible con S3 para archivos de cualquier tamaño.
 seo:
   title: "Buckets S3: subir y servir archivos"
 ---
 
-En **Datos**, selecciona **Agregar** y elige **Bucket**. Funcionan el AWS SDK, `boto3`, `rclone` y la AWS CLI. Desde la consola también puedes subir, buscar, ver y compartir archivos.
+En **Datos**, selecciona **Agregar** y elige **Bucket**. Es compatible con el AWS SDK, `boto3`, `rclone` y la AWS CLI. La consola también permite subir, buscar, ver y compartir archivos.
 
 ## Credenciales
 
-Cada bucket tiene su propia key, que no sirve para ningún otro.
+Cada bucket tiene su propia key, válida solo para ese bucket.
 
 ```bash .env
 AWS_ENDPOINT_URL_S3=https://t3.storage.dev
@@ -19,7 +19,7 @@ AWS_SECRET_ACCESS_KEY=tsec_...
 BUCKET_NAME=olimpia-...
 ```
 
-Los SDK de AWS las leen solos. `BUCKET_NAME` es el nombre real, distinto del que ves en la consola.
+Los SDK de AWS las leen automáticamente. `BUCKET_NAME` es el nombre real, distinto del que muestra la consola.
 
 <Tabs>
   <Tab title="JavaScript">
@@ -51,7 +51,7 @@ Para cambiar la key, rótala en **Credenciales**. La anterior deja de funcionar.
 
 ## Subir desde el navegador
 
-Firma una URL en tu backend para que el navegador suba el archivo directamente. Así la key nunca llega al frontend.
+Firma una URL en tu backend para que el navegador suba el archivo directamente. De este modo, la key no se expone en el frontend.
 
 ```js
 import { PutObjectCommand } from "@aws-sdk/client-s3";
@@ -66,16 +66,16 @@ const url = await getSignedUrl(
 
 ## Acceso público
 
-Un bucket se crea como privado. **Hacer público** deja leer todos sus archivos por URL:
+Un bucket se crea como privado. **Hacer público** permite leer todos sus archivos por URL:
 
 ```txt
 https://<bucket>.t3.storage.dev/<archivo>
 ```
 
-Si solo algunos son públicos, usa dos buckets. Si la consola pide un medio de pago verificado, escríbenos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
+Si solo algunos archivos deben ser públicos, usa dos buckets. Si la consola solicita un medio de pago verificado, escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
-**Hacer privado** corta el acceso al instante. Las URLs firmadas valen hasta que vencen.
+**Hacer privado** revoca el acceso de inmediato. Las URLs firmadas son válidas hasta su vencimiento.
 
 ## Límites
 
-En la prueba tienes un bucket de 1 GB. Al pasarlo, deja de aceptar archivos y puedes seguir leyendo y borrando. En Hobby y Pro son 10 buckets, sin tope de espacio.
+La prueba incluye un bucket de 1 GB. Al superar ese tamaño, deja de aceptar archivos y se mantienen la lectura y el borrado. Hobby y Pro incluyen 10 buckets, sin límite de espacio.

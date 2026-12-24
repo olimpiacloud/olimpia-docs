@@ -1,11 +1,11 @@
 ---
-title: Conectar tu agente
-description: Tu agente despliega, crea bases de datos y lee logs en tu nombre.
+title: Conectar un agente
+description: Un agente puede desplegar, crear bases de datos y leer logs en tu nombre.
 seo:
   title: Conectar Claude Code, Codex o Cursor por MCP
 ---
 
-El servidor MCP de Olimpia está en `https://api.olimpia.dev/mcp`. La primera vez se abre olimpia.dev para que autorices con tu sesión.
+El servidor MCP de Olimpia está en `https://api.olimpia.dev/mcp`. En la primera conexión se abre olimpia.dev para autorizar el acceso con tu sesión.
 
 <Tabs>
   <Tab title="Claude Code">
@@ -27,7 +27,7 @@ El servidor MCP de Olimpia está en `https://api.olimpia.dev/mcp`. La primera ve
     { "mcpServers": { "olimpia": { "url": "https://api.olimpia.dev/mcp" } } }
     ```
 
-    Autoriza en **Settings → MCP**, donde dice **Needs login**.
+    Autoriza en **Settings → MCP**, en **Needs login**.
   </Tab>
   <Tab title="VS Code">
     ```json .vscode/mcp.json
@@ -44,11 +44,11 @@ El servidor MCP de Olimpia está en `https://api.olimpia.dev/mcp`. La primera ve
   </Tab>
 </Tabs>
 
-Para probar, pregúntale: "¿qué proyectos tengo en Olimpia?".
+Para verificar la conexión, consulta: "¿qué proyectos tengo en Olimpia?".
 
 ## Skill
 
-El servidor le da herramientas. La [skill](https://github.com/olimpiacloud/olimpia-skills) le enseña a usarlas: cómo preparar cada stack, en qué orden desplegar y qué hacer cuando un build falla.
+El servidor provee las herramientas. La [skill](https://github.com/olimpiacloud/olimpia-skills) documenta su uso: cómo preparar cada stack, en qué orden desplegar y qué hacer cuando un build falla.
 
 ```bash
 bunx skills add olimpiacloud/olimpia-skills
@@ -61,7 +61,7 @@ En Claude Code, el plugin incluye la skill y el servidor:
 /plugin install olimpia@olimpia
 ```
 
-Con el plugin, el agente te da un enlace y le indicas el código de 8 caracteres que te muestra Olimpia.
+Con el plugin, el agente genera un enlace y solicita el código de 8 caracteres que muestra Olimpia.
 
 ## Por SSH o en un contenedor
 
@@ -75,7 +75,7 @@ Abre la URL en tu computadora, aprueba y pega el código donde se solicita la UR
 
 ## En CI [#ci-y-tokens]
 
-Donde no hay una persona que autorice, usa un [token](/cuenta/api#tokens):
+En entornos sin una persona que autorice, usa un [token](/cuenta/api#tokens):
 
 ```bash
 claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \
@@ -83,10 +83,10 @@ claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \
 claude -p "Revisa el último deploy de la app web en Olimpia y, si falló, explica por qué."
 ```
 
-## Esta documentación, para tu agente [#docs-para-agentes]
+## Documentación para agentes [#docs-para-agentes]
 
 | | |
 | --- | --- |
 | [`/llms.txt`](https://docs.olimpia.dev/llms.txt) | El índice |
-| [`/llms-full.txt`](https://docs.olimpia.dev/llms-full.txt) | Todo en un archivo |
+| [`/llms-full.txt`](https://docs.olimpia.dev/llms-full.txt) | Todo el contenido en un archivo |
 | `/<página>.md` | Una página, como [`/apps/github.md`](https://docs.olimpia.dev/apps/github.md) |

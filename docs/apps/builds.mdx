@@ -5,9 +5,9 @@ seo:
   title: Builds con Dockerfile o detección automática
 ---
 
-Si hay un `Dockerfile` en la ruta configurada, se usa ese. Si no, [Railpack](https://railpack.com) detecta el lenguaje y genera la imagen.
+Si existe un `Dockerfile` en la ruta configurada, se utiliza. De lo contrario, [Railpack](https://railpack.com) detecta el lenguaje y genera la imagen.
 
-| Lenguaje | Lo detecta por | Arranca con |
+| Lenguaje | Lo detecta por | Inicia con |
 | --- | --- | --- |
 | Node | `package.json` y el lockfile | Script `start` |
 | Bun | `bun.lock` | Script `start` |
@@ -21,7 +21,7 @@ Si hay un `Dockerfile` en la ruta configurada, se usa ese. Si no, [Railpack](htt
 | Elixir | `mix.exs` | La release |
 | Estático | `index.html` o el `dist` de un build | Servidor de archivos |
 
-En Java, la versión sale de `.java-version`, de `java.version` en el `pom.xml` o del toolchain de Gradle, y si no, es la 21. `RAILPACK_JDK_VERSION` la cambia.
+En Java, la versión se toma de `.java-version`, de `java.version` en el `pom.xml` o del toolchain de Gradle; de lo contrario, es la 21. `RAILPACK_JDK_VERSION` la cambia.
 
 ## Cambiar el comando de inicio
 
@@ -40,7 +40,7 @@ Para ejecutar un worker desde el mismo repositorio, crea otra app con ese reposi
 
 ## Migraciones
 
-El build se ejecuta en otra máquina y no llega a tus bases. Ejecuta las migraciones al arrancar:
+El build se ejecuta en otra máquina y no tiene acceso a tus bases. Ejecuta las migraciones al iniciar la app:
 
 ```json package.json
 { "scripts": { "start": "prisma migrate deploy && node server.js" } }
@@ -52,9 +52,9 @@ El build se ejecuta en otra máquina y no llega a tus bases. Ejecuta las migraci
 
 ## Layerpack
 
-[Layerpack](https://layerpack.olimpia.dev) es nuestro propio builder, open source y todavía experimental. Hasta diciembre de 2026 se llamó Acropolis. Se elige en **Configuración → Builder**.
+[Layerpack](https://layerpack.olimpia.dev) es el builder propio de Olimpia, open source y todavía experimental. Hasta diciembre de 2026 se llamó Acropolis. Se elige en **Configuración → Builder**.
 
-Ignora el `Dockerfile`. Si no puede construir la app, usa el builder predeterminado. Un push solo redespliega si toca archivos de los que depende la imagen.
+Ignora el `Dockerfile`. Si no puede construir la app, usa el builder predeterminado. Un push solo redespliega si modifica archivos de los que depende la imagen.
 
 ## Límites
 

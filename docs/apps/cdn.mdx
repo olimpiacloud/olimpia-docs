@@ -5,24 +5,24 @@ seo:
   title: CDN y caché para tus apps
 ---
 
-Cada app usa Olimpia CDN en su subdominio y en sus dominios propios. En la app, **Métricas → Entrega** muestra los pedidos, el tráfico y las diez rutas que más llegan a tu app sin pasar por la caché.
+Cada app usa Olimpia CDN en su subdominio y en sus dominios propios. En la app, **Métricas → Entrega** muestra los pedidos, el tráfico y las diez rutas con más pedidos que llegan a tu app sin pasar por la caché.
 
-## Qué se guarda
+## Contenido en caché [#qué-se-guarda]
 
 - **Archivos estáticos**: imágenes, JS, CSS y fuentes, con el `Cache-Control` de tu app.
-- **Páginas iguales para todos**: las estáticas de Next, los archivos HTML y las que marques con `s-maxage`.
+- **Páginas iguales para todos los visitantes**: las estáticas de Next, los archivos HTML y las que marques con `s-maxage`.
 
 ```txt
 Cache-Control: public, s-maxage=60
 ```
 
-Las respuestas de tu API siempre llegan a tu app.
+Los pedidos a tu API siempre llegan a tu app.
 
 ## Caché de páginas
 
-Después de cada deploy, Olimpia prueba tu portada y algunos enlaces. Si son iguales para todos, activa la caché de páginas. Cada deploy la borra.
+Después de cada deploy, Olimpia analiza la portada y algunos enlaces. Si son iguales para todos los visitantes, activa la caché de páginas. Cada deploy la borra.
 
-Puedes activarla o desactivarla en **Cachear páginas**. A partir de ese momento se conserva tu elección.
+Puedes activarla o desactivarla en **Caché de páginas**. A partir de ese momento se conserva tu elección.
 
 No se guarda:
 
@@ -36,7 +36,7 @@ No uses `s-maxage` en una página con datos de un usuario. Si tu app cambia seg�
 
 ## Borrar la caché
 
-**Purgar todo** borra lo guardado en todos los dominios de la app. **Purgar prefijo** borra una ruta, como `/blog`. Son hasta 10 purgas cada 10 minutos por cuenta.
+**Purgar todo** borra el contenido guardado en todos los dominios de la app. **Purgar prefijo** borra una ruta, como `/blog`. El límite es de 10 purgas cada 10 minutos por cuenta.
 
 Desde la [API](/cuenta/api):
 

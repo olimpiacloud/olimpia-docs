@@ -1,8 +1,8 @@
 ---
-title: When something fails
-description: What each error means and how to fix it.
+title: Troubleshooting
+description: The meaning of each error and how to resolve it.
 seo:
-  title: Deploy errors and how to fix them
+  title: Deploy errors and how to resolve them
 ---
 
 Open the deploy in **Deploys** and read the end of the log.
@@ -11,42 +11,42 @@ Open the deploy in **Deploys** and read the end of the log.
 
 | Error | What to do |
 | --- | --- |
-| `source_failed` | The code couldn't be fetched. On GitHub, check the branch and the access to the repository. If you uploaded it, upload it again. |
+| `source_failed` | The code could not be downloaded. On GitHub, check the branch and the access to the repository. For uploaded code, repeat the upload. |
 | `build_failed` | The error is in the build log. |
-| `release_failed` | The process exits as soon as it starts. Check **Logs**. |
-| `timeout` | The build went past 30 minutes. |
-| `import_failed`, `internal_error` | This is a platform error. Deploy again and, if it happens again, contact us. |
+| `release_failed` | The process exits immediately after starting. Check **Logs**. |
+| `timeout` | The build exceeded 30 minutes. |
+| `import_failed`, `internal_error` | Platform error. Deploy again and, if it recurs, contact us. |
 
 ## The build fails
 
-**It doesn't know how to start.** Add a `start` script or a `Procfile`. In a monorepo, check the **Root directory**.
+**The start command is missing.** Add a `start` script or a `Procfile`. In a monorepo, check the **Root directory**.
 
-**The lockfile doesn't match.** Regenerate it on your machine, commit it and deploy.
+**The lockfile does not match.** Regenerate it on your machine, commit it and deploy.
 
-**A variable is missing.** The ones read during the build, like `NEXT_PUBLIC_*`, have to be set beforehand.
+**A variable is missing.** The ones read during the build, such as `NEXT_PUBLIC_*`, must be set beforehand.
 
-**It runs out of memory.** Lower the parallelism or use a multi-stage `Dockerfile`.
+**Insufficient memory.** Reduce the parallelism or use a multi-stage `Dockerfile`.
 
 **A native module fails**, such as `sharp` or `canvas`. Use a `Dockerfile` with a full Debian image.
 
-## It's Online and doesn't answer
+## The app is Online and does not respond [#its-online-and-doesnt-answer]
 
-**Bad gateway.** The app is listening on `localhost` or on another port. It has to be `0.0.0.0` and `$PORT`.
+**Bad gateway.** The app is listening on `localhost` or on another port. It must be `0.0.0.0` and `$PORT`.
 
-**It keeps restarting.** A variable or the database is missing.
+**Continuous restarts.** A variable or the database is missing.
 
-**It can't connect to the database.** Use `DATABASE_URL` the way Olimpia sets it, which is the internal URL.
+**Database connection error.** Use `DATABASE_URL` with the value Olimpia sets, which is the internal URL.
 
-**404 when you reload an SPA.** Your server has to return `index.html` for paths that aren't files.
+**404 when you reload an SPA.** Your server must return `index.html` for paths that are not files.
 
-## You see an Olimpia page
+## An Olimpia page is displayed [#you-see-an-olimpia-page]
 
-That subdomain has no deploy online: the app hasn't finished its first one or it changed address.
+That subdomain has no deploy online: the app has not finished its first one or its address changed.
 
-## The domain doesn't activate
+## The domain is not activated [#the-domain-doesnt-activate]
 
-It's almost always the `_olimpia` `TXT` that's missing. The console shows what it expects and what it finds. See [Domains](/en/apps/dominios).
+The most frequent cause is that the `_olimpia` `TXT` is missing. The console shows the expected value and the one found. See [Domains](/en/apps/dominios).
 
-## Contact us
+## Contact [#contact-us]
 
-At [hola@olimpia.dev](mailto:hola@olimpia.dev), with the name of the app.
+Write to [hola@olimpia.dev](mailto:hola@olimpia.dev) and include the name of the app.

@@ -1,6 +1,6 @@
 ---
 title: Ejemplos de uso
-description: Pedidos para copiar, y los pasos que sigue el agente en cada uno.
+description: Instrucciones para un agente y los pasos que ejecuta en cada una.
 seo:
   title: Prompts para desplegar con Claude Code, Codex y Cursor
 ---
@@ -19,7 +19,7 @@ get_deployment(app: "web", wait_seconds: 50)
 get_logs(app: "web", since: "5m")
 ```
 
-Para la próxima versión, `get_upload_url`, subir y `deploy`. `active` dice que el contenedor arrancó; conviene confirmar con `curl`.
+Para la próxima versión, usa `get_upload_url`, sube el archivo y ejecuta `deploy`. `active` indica que el contenedor se inició; se recomienda confirmarlo con `curl`.
 
 ## Desplegar desde GitHub
 
@@ -27,7 +27,7 @@ Para la próxima versión, `get_upload_url`, subir y `deploy`. `active` dice que
 create_app(name: "api", source: "github", repo: "acme/api", branch: "main")
 ```
 
-`invalid_repo` significa que falta darle acceso a Olimpia en ese repositorio, desde **Apps → Nueva app**.
+`invalid_repo` indica que Olimpia no tiene acceso a ese repositorio. Habilítalo desde **Apps → Nueva app**.
 
 ## Agregar una base de datos
 
@@ -52,16 +52,16 @@ get_deployment(app: "web")
 get_upload_url(app: "web") → subir → deploy(app: "web", source_key: "...")
 ```
 
-Qué hacer con cada error está en [Si algo falla](/apps/problemas).
+Las acciones para cada error están en [Resolución de problemas](/apps/problemas).
 
-## Volver atrás
+## Rollback [#volver-atrás]
 
 ```txt
 get_app(app: "web")
 rollback(app: "web", deployment: "<id>")
 ```
 
-## Apuntar un dominio
+## Conectar un dominio [#apuntar-un-dominio]
 
 ```txt wrap
 Apunta app.miempresa.com a mi app. Dime qué registros DNS crear y verifica hasta que esté activo.
@@ -98,7 +98,7 @@ get_connection(kind: "email", name: "mail.empresa.com")
 connect_resource(app: "api", kind: "email", name: "mail.empresa.com")
 ```
 
-`get_connection` vuelve a revisar el DNS en cada llamada, hasta `SUCCESS`.
+`get_connection` verifica el DNS en cada llamada, hasta `SUCCESS`.
 
 ## Migrar desde otra nube
 

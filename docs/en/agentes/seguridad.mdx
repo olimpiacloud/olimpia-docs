@@ -1,27 +1,27 @@
 ---
 title: Permissions and limits
-description: What an agent can do in your account and what it must ask you first.
+description: The scope of an agent in your account and the actions that require confirmation.
 seo:
   title: Agent permissions and limits
 ---
 
-An agent uses the same API as the console, with your permissions. You can see and revoke each connection in **Team → Agents & tokens**.
+An agent uses the same API as the console, with your permissions. Connections are viewed and revoked in **Team → Agents & tokens**.
 
 ## Actions that require confirmation
 
-These actions require the resource's exact name, and the skill tells the agent to ask for your permission first:
+These actions require the resource's exact name, and the skill instructs the agent to request your authorization first:
 
 - Deleting an app, a database, a bucket or an environment.
 - Writing to a database with SQL.
 - Opening a database or a bucket to the internet.
-- Sending backups to an external S3, or turning them off.
-- Turning off an extension or replication.
-- Changing where an app's code comes from.
+- Sending backups to an external S3, or disabling them.
+- Disabling an extension or replication.
+- Changing the source of an app's code.
 
-## What protects your data
+## Data protection [#what-protects-your-data]
 
 - `get_env` hides values that look like secrets.
-- Logs, variables and rows arrive marked as data, so the agent doesn't follow instructions hidden in them.
+- Logs, variables and rows are delivered marked as data, so that the agent does not follow instructions hidden in them.
 - SQL runs without a superuser, and reads run in a read-only transaction.
 
 ## Limits
@@ -36,7 +36,7 @@ These actions require the resource's exact name, and the skill tells the agent t
 
 OAuth 2.1 with PKCE S256. Clients register automatically, with Client ID Metadata Document or dynamic registration, and find the server at `/.well-known/oauth-protected-resource`.
 
-| Credential | Lasts |
+| Credential | Validity |
 | --- | --- |
 | Authorization code | 10 minutes, one use |
 | Access token | 1 hour |

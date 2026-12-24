@@ -35,7 +35,7 @@ const moved = [
 
 export default defineConfig({
   title: "Olimpia Docs",
-  description: "Cómo ejecutar tus apps, tus bases de datos y tus archivos en Olimpia, desde la consola o con tu agente.",
+  description: "Guía para gestionar apps, bases de datos y archivos en Olimpia, desde la consola o con un agente.",
   logo: { image: "/logo.svg", text: "", href: "/" },
   i18n: {
     defaultLocale: "es",

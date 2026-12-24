@@ -1,11 +1,11 @@
 ---
-title: Connect your agent
-description: Your agent deploys, creates databases and reads logs on your behalf.
+title: Connect an agent
+description: An agent can deploy, create databases and read logs on your behalf.
 seo:
   title: Connect Claude Code, Codex or Cursor over MCP
 ---
 
-Olimpia's MCP server is at `https://api.olimpia.dev/mcp`. The first time, olimpia.dev opens so you can authorize it with your session.
+Olimpia's MCP server is at `https://api.olimpia.dev/mcp`. On the first connection, olimpia.dev opens to authorize the access with your session.
 
 <Tabs>
   <Tab title="Claude Code">
@@ -20,14 +20,14 @@ Olimpia's MCP server is at `https://api.olimpia.dev/mcp`. The first time, olimpi
     codex mcp add olimpia --url https://api.olimpia.dev/mcp
     ```
 
-    If the browser doesn't open, run `codex mcp login olimpia`.
+    If the browser does not open, run `codex mcp login olimpia`.
   </Tab>
   <Tab title="Cursor">
     ```json ~/.cursor/mcp.json
     { "mcpServers": { "olimpia": { "url": "https://api.olimpia.dev/mcp" } } }
     ```
 
-    Authorize in **Settings → MCP**, where it says **Needs login**.
+    Authorize in **Settings → MCP**, under **Needs login**.
   </Tab>
   <Tab title="VS Code">
     ```json .vscode/mcp.json
@@ -44,11 +44,11 @@ Olimpia's MCP server is at `https://api.olimpia.dev/mcp`. The first time, olimpi
   </Tab>
 </Tabs>
 
-To try it, ask: "what projects do I have on Olimpia?".
+To verify the connection, ask: "what projects do I have on Olimpia?".
 
 ## Skill
 
-The server gives it tools. The [skill](https://github.com/olimpiacloud/olimpia-skills) teaches it to use them: how to prepare each stack, in what order to deploy and what to do when a build fails.
+The server provides the tools. The [skill](https://github.com/olimpiacloud/olimpia-skills) documents their use: how to prepare each stack, in what order to deploy and what to do when a build fails.
 
 ```bash
 bunx skills add olimpiacloud/olimpia-skills
@@ -61,7 +61,7 @@ In Claude Code, the plugin includes the skill and the server:
 /plugin install olimpia@olimpia
 ```
 
-With the plugin, the agent gives you a link and you provide the 8-character code Olimpia shows you.
+With the plugin, the agent generates a link and requests the 8-character code Olimpia shows.
 
 ## Over SSH or in a container
 
@@ -71,11 +71,11 @@ The plugin works without a browser on that machine. Without the plugin:
 claude mcp login olimpia --no-browser
 ```
 
-Open the URL on your computer, approve, and paste the code where it asks for the callback URL.
+Open the URL on your computer, approve, and paste the code where the callback URL is requested.
 
 ## In CI [#ci-y-tokens]
 
-Where there is no person to authorize, use a [token](/en/cuenta/api#tokens):
+In environments without a person to authorize, use a [token](/en/cuenta/api#tokens):
 
 ```bash
 claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \
@@ -83,10 +83,10 @@ claude mcp add --transport http olimpia https://api.olimpia.dev/mcp \
 claude -p "Check the latest deploy of the web app on Olimpia and, if it failed, explain why."
 ```
 
-## These docs, for your agent [#docs-para-agentes]
+## Documentation for agents [#docs-para-agentes]
 
 | | |
 | --- | --- |
 | [`/llms.txt`](https://docs.olimpia.dev/llms.txt) | The index |
-| [`/llms-full.txt`](https://docs.olimpia.dev/llms-full.txt) | Everything in one file |
-| `/<page>.md` | One page, like [`/en/apps/github.md`](https://docs.olimpia.dev/en/apps/github.md) |
+| [`/llms-full.txt`](https://docs.olimpia.dev/llms-full.txt) | All the content in one file |
+| `/<page>.md` | One page, such as [`/en/apps/github.md`](https://docs.olimpia.dev/en/apps/github.md) |

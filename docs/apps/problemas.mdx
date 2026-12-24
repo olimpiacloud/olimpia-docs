@@ -1,8 +1,8 @@
 ---
-title: Si algo falla
-description: Qué significa cada error y cómo arreglarlo.
+title: Resolución de problemas
+description: Significado de cada error y cómo resolverlo.
 seo:
-  title: Errores de deploy y cómo arreglarlos
+  title: Errores de deploy y cómo resolverlos
 ---
 
 Abre el deploy en **Deploys** y lee el final del log.
@@ -11,42 +11,42 @@ Abre el deploy en **Deploys** y lee el final del log.
 
 | Error | Qué hacer |
 | --- | --- |
-| `source_failed` | No se pudo descargar el código. En GitHub, revisa la rama y el acceso al repositorio. Si lo subiste, súbelo otra vez. |
+| `source_failed` | No se pudo descargar el código. En GitHub, revisa la rama y el acceso al repositorio. Con código subido, repite la subida. |
 | `build_failed` | El error está en el log del build. |
-| `release_failed` | El proceso termina apenas arranca. Revisa **Logs**. |
-| `timeout` | El build pasó los 30 minutos. |
-| `import_failed`, `internal_error` | Es un error de la plataforma. Despliega de nuevo y, si se repite, escríbenos. |
+| `release_failed` | El proceso finaliza inmediatamente después de iniciarse. Revisa **Logs**. |
+| `timeout` | El build superó los 30 minutos. |
+| `import_failed`, `internal_error` | Error de la plataforma. Despliega de nuevo y, si se repite, contáctanos. |
 
 ## El build falla
 
-**No sabe cómo arrancar.** Agrega un script `start` o un `Procfile`. En un monorepo, revisa la **Carpeta raíz**.
+**Falta el comando de inicio.** Agrega un script `start` o un `Procfile`. En un monorepo, revisa la **Carpeta raíz**.
 
 **El lockfile no coincide.** Regenéralo en tu máquina, inclúyelo en un commit y despliega.
 
 **Falta una variable.** Las que se leen durante el build, como `NEXT_PUBLIC_*`, deben estar cargadas antes.
 
-**Se queda sin memoria.** Baja el paralelismo o usa un `Dockerfile` multi-stage.
+**Memoria insuficiente.** Reduce el paralelismo o usa un `Dockerfile` multi-stage.
 
 **Falla un módulo nativo**, como `sharp` o `canvas`. Usa un `Dockerfile` con una imagen Debian completa.
 
-## Está Online y no responde
+## La app está Online y no responde [#está-online-y-no-responde]
 
-**Bad gateway.** La app escucha en `localhost` o en otro puerto. Tiene que ser `0.0.0.0` y `$PORT`.
+**Bad gateway.** La app escucha en `localhost` o en otro puerto. Debe ser `0.0.0.0` y `$PORT`.
 
-**Se reinicia todo el tiempo.** Falta una variable o la base.
+**Reinicios continuos.** Falta una variable o la base.
 
-**No conecta con la base.** Usa `DATABASE_URL` como la carga Olimpia, que es la URL interna.
+**Error de conexión con la base.** Usa `DATABASE_URL` con el valor que carga Olimpia, que es la URL interna.
 
 **404 al recargar una SPA.** Tu servidor debe devolver `index.html` en las rutas que no son archivos.
 
-## Aparece una página de Olimpia
+## Se muestra una página de Olimpia [#aparece-una-página-de-olimpia]
 
 Ese subdominio no tiene un deploy online: la app no terminó el primero o cambió de dirección.
 
 ## El dominio no se activa
 
-Casi siempre falta el `TXT` de `_olimpia`. La consola muestra qué espera y qué encuentra. Ver [Dominios](/apps/dominios).
+La causa más frecuente es que falta el `TXT` de `_olimpia`. La consola muestra el valor esperado y el encontrado. Ver [Dominios](/apps/dominios).
 
-## Escríbenos
+## Contacto [#escríbenos]
 
-A [hola@olimpia.dev](mailto:hola@olimpia.dev), con el nombre de la app.
+Escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev) e indica el nombre de la app.

@@ -7,24 +7,24 @@ seo:
   title: Postgres administrado en Buenos Aires
 ---
 
-En **Datos**, selecciona **Agregar**, elige **Postgres** y crea la base. En segundos tienes una base `app` con su usuario `app` y una contraseña generada.
+En **Datos**, selecciona **Agregar**, elige **Postgres** y crea la base. En segundos se crea una base `app` con su usuario `app` y una contraseña generada.
 
 Para usarla, agrégala en las [variables](/apps/variables) de tu app. Cualquier ORM o driver de Postgres funciona con `DATABASE_URL`.
 
 :::warning
-Una base nueva no tiene backups que puedas restaurar tú hasta que [los programas](/postgres/backups).
+Una base nueva no tiene backups que puedas restaurar hasta que [los programas](/postgres/backups).
 :::
 
 ## Permisos
 
-`app` es dueño de la base y no es superusuario. Puede crear tablas, funciones, esquemas y publicaciones, y activar las [extensiones](/postgres/extensiones) del catálogo. No puede cambiar la configuración del servidor ni crear superusuarios.
+`app` es propietario de la base y no es superusuario. Puede crear tablas, funciones, esquemas y publicaciones, y activar las [extensiones](/postgres/extensiones) del catálogo. No puede cambiar la configuración del servidor ni crear superusuarios.
 
 ## Ver los datos
 
-Dentro de la base, **Datos** lista tablas y vistas, y deja buscar y filtrar filas. El buscador también ejecuta SQL: escribe la consulta y presiona Enter.
+Dentro de la base, **Datos** lista tablas y vistas, y permite buscar y filtrar filas. El buscador también ejecuta SQL: escribe la consulta y presiona Enter.
 
-- Una lectura muestra hasta 200 filas y tiene 8 segundos.
-- Una escritura pide confirmación, se ejecuta en una transacción y tiene 30 segundos.
+- Una lectura muestra hasta 200 filas y tiene un límite de 8 segundos.
+- Una escritura requiere confirmación, se ejecuta en una transacción y tiene un límite de 30 segundos.
 
 ## Logs y métricas
 
@@ -41,8 +41,8 @@ Dentro de la base, **Datos** lista tablas y vistas, y deja buscar y filtrar fila
 | CPU | 1 vCPU | 4 vCPU |
 | Conexiones de `app` | 20 | 20 |
 
-Si varias apps comparten la base, reparte las 20 conexiones entre sus pools. El disco no tiene tamaño fijo: se cobra lo que ocupa.
+Si varias apps comparten la base, reparte las 20 conexiones entre sus pools. El disco no tiene tamaño fijo: se cobra el espacio utilizado.
 
 ## Borrar
 
-Borra la base y sus datos, de forma irreversible. Los backups en tu bucket quedan.
+La base y sus datos se borran de forma irreversible. Los backups de tu bucket se conservan.

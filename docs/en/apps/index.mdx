@@ -1,37 +1,37 @@
 ---
 title: Apps
-description: An app is a container that runs your code and answers on your olimpia.cc subdomain.
+description: An app is a container that runs your code and responds on your olimpia.cc subdomain.
 sidebar:
-  label: What an app is
+  label: Overview
 seo:
   title: App hosting for Docker, Node, Python and more
 ---
 
-## Where the code comes from
+## Code source [#where-the-code-comes-from]
 
 | Source | Deploys |
 | --- | --- |
 | [GitHub](/en/apps/github) | Automatically, on every push. |
-| [Your folder](/en/apps/subir-codigo) | When you, your agent or your CI upload it. |
+| [Local folder](/en/apps/subir-codigo) | When you, your agent or your CI upload it. |
 | [Docker image](#docker-image) | When you click **Deploy**. |
 | [Template](/en/apps/templates) | When you click **Deploy**. |
 
-## What your app needs
+## Requirements [#what-your-app-needs]
 
 - Listen on `0.0.0.0` and on the port in `PORT`, 3000 by default.
-- Stay running in the foreground.
+- Run in the foreground.
 - Write its logs to stdout and stderr.
-- Keep its data in a database or a bucket. The container's disk is wiped on every deploy.
+- Keep its data in a database or a bucket. The container's disk is erased on every deploy.
 
-A worker deploys the same way as a website. If it doesn't serve HTTP, its URL won't answer and the process keeps running.
+A worker deploys the same way as a website. If it does not serve HTTP, its URL does not respond and the process continues to run.
 
-## The visitor's IP
+## Visitor IP [#the-visitors-ip]
 
-It arrives in `X-Forwarded-For` and `X-Real-Ip`, as a single address. Olimpia writes both on every request, so a visitor can't forge them. If your framework asks how many proxies to trust, it's one: in Express, `app.set('trust proxy', 1)`.
+It is received in `X-Forwarded-For` and `X-Real-Ip`, as a single address. Olimpia sets both on every request, so a visitor cannot forge them. If your framework requires the number of trusted proxies, it is one: in Express, `app.set('trust proxy', 1)`.
 
 ## Docker image
 
-In **Apps → New app → Docker image**, enter the name with its tag (`nginx:1.29`, `ghcr.io/owner/app:latest`) and the port. The image has to be public.
+In **Apps → New app → Docker image**, enter the name with its tag (`nginx:1.29`, `ghcr.io/owner/app:latest`) and the port. The image must be public.
 
 Olimpia pulls it on every deploy. When you publish a new version, click **Deploy**; if you use a fixed tag, change it in **Settings** first.
 
@@ -45,4 +45,4 @@ Olimpia pulls it on every deploy. When you publish a new version, click **Deploy
 | Custom domains per app | 10 | 10 |
 | Variables per app | 200, up to 32 KB each | 200, up to 32 KB each |
 
-A process that goes over the memory limit is killed and the app restarts. A container that writes more than 5 GB to its disk is recreated.
+A process that exceeds the memory limit is stopped and the app restarts. A container that writes more than 5 GB to its disk is recreated.

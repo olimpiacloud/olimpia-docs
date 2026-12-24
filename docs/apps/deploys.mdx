@@ -9,21 +9,21 @@ La versión nueva se inicia antes de detener la actual. Si no se inicia, la ante
 
 ## Estados
 
-| Estado | Qué pasa |
+| Estado | Significado |
 | --- | --- |
-| **En cola** | Espera su turno. |
-| **Construyendo** | Genera la imagen. El log se ve en vivo. |
+| **En cola** | En espera de ejecución. |
+| **Construyendo** | Genera la imagen. El log se muestra en tiempo real. |
 | **Desplegando** | Inicia el contenedor nuevo. |
-| **Online** | El contenedor arrancó y recibe tráfico. |
-| **Falló** | El log dice por qué. |
-| **Cancelado** | Lo cancelaste, o entró uno más nuevo antes de empezar. |
-| **Reemplazado** | Estuvo online hasta que entró otro. |
+| **Online** | El contenedor se inició y recibe tráfico. |
+| **Falló** | El log indica la causa. |
+| **Cancelado** | Se canceló manualmente, o llegó uno más reciente antes de iniciarse. |
+| **Reemplazado** | Estuvo online hasta que otro lo reemplazó. |
 
 Hay un solo deploy en curso por app.
 
-## Volver atrás
+## Rollback [#volver-atrás]
 
-En **Deploys**, abre uno que haya estado online y selecciona **Volver a esta versión**. Reusa la imagen ya construida, así que tarda segundos.
+En **Deploys**, abre uno que haya estado online y selecciona **Volver a esta versión**. Reutiliza la imagen ya construida, por lo que demora segundos.
 
 Se guardan la imagen activa y las 5 más recientes.
 

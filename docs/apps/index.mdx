@@ -2,32 +2,32 @@
 title: Apps
 description: Una app es un contenedor que ejecuta tu código y responde en tu subdominio de olimpia.cc.
 sidebar:
-  label: Qué es una app
+  label: Descripción general
 seo:
   title: Hosting de apps con Docker, Node, Python y más
 ---
 
-## De dónde sale el código
+## Origen del código [#de-dónde-sale-el-código]
 
 | Origen | Se despliega |
 | --- | --- |
 | [GitHub](/apps/github) | Automáticamente, con cada push. |
-| [Tu carpeta](/apps/subir-codigo) | Cuando la subes desde tu máquina, tu agente o tu CI. |
+| [Carpeta local](/apps/subir-codigo) | Cuando la subes desde tu máquina, tu agente o tu CI. |
 | [Imagen de Docker](#imagen-de-docker) | Cuando seleccionas **Desplegar**. |
 | [Template](/apps/templates) | Cuando seleccionas **Desplegar**. |
 
-## Qué necesita tu app
+## Requisitos [#qué-necesita-tu-app]
 
 - Escuchar en `0.0.0.0` y en el puerto de `PORT`, 3000 por defecto.
 - Mantenerse en primer plano.
 - Escribir sus logs en stdout y stderr.
 - Guardar los datos en una base o un bucket. El disco del contenedor se borra en cada deploy.
 
-Un worker se despliega igual que una web. Si no atiende HTTP, su URL no responde y el proceso sigue en ejecución.
+Un worker se despliega igual que un sitio web. Si no atiende HTTP, su URL no responde y el proceso sigue en ejecución.
 
-## La IP del visitante
+## IP del visitante [#la-ip-del-visitante]
 
-Llega en `X-Forwarded-For` y en `X-Real-Ip`, con una sola dirección. Olimpia las escribe en cada pedido, así que un visitante no puede falsificarlas. Si tu framework pregunta en cuántos proxies confiar, es uno: en Express, `app.set('trust proxy', 1)`.
+Se recibe en `X-Forwarded-For` y en `X-Real-Ip`, con una sola dirección. Olimpia define ambas en cada pedido, por lo que un visitante no puede falsificarlas. Si tu framework requiere la cantidad de proxies de confianza, es uno: en Express, `app.set('trust proxy', 1)`.
 
 ## Imagen de Docker
 

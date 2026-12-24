@@ -7,17 +7,17 @@ seo:
 
 ## Tokens
 
-In **Team → Agents & tokens**, create one with a name that says where you'll use it. It's shown once and expires after 90 days.
+In **Team → Agents & tokens**, create a token with a name that identifies its use. It is shown once and expires after 90 days.
 
 ```bash
 curl -H "Authorization: Bearer $OLIMPIA_TOKEN" https://api.olimpia.dev/projects
 ```
 
-A token can do what you can in that team, except see sessions, create other tokens and link GitHub. Don't put it in your code. **Revoke** disables it right away.
+A token has your same permissions in that team, except to view sessions, create other tokens and link GitHub. Do not include it in the code. **Revoke** invalidates it immediately.
 
 ## Responses
 
-Bodies are JSON. An error answers with its HTTP status and `{"error": "invalid_name"}`.
+Bodies use the JSON format. An error returns its HTTP status and `{"error": "invalid_name"}`.
 
 The API may change. The [MCP server](/en/agentes) keeps its tools compatible.
 
@@ -27,7 +27,7 @@ The API may change. The [MCP server](/en/agentes) keeps its tools compatible.
 | --- | --- | --- |
 | `GET` | `/projects` | List |
 | `POST` | `/projects` | Create: `{"name": "store"}` |
-| `POST` | `/projects/{id}/move` | Bring in a resource: `{"kind": "apps", "id": "..."}` |
+| `POST` | `/projects/{id}/move` | Move a resource to the project: `{"kind": "apps", "id": "..."}` |
 
 `kind` is `apps`, `postgres`, `redis` or `buckets`.
 
@@ -65,21 +65,21 @@ To create an app:
 }
 ```
 
-`source` is `upload`, `image` (with `"image": "nginx:1.29"`) or `github`. GitHub apps are easier to create in the console.
+`source` is `upload`, `image` (with `"image": "nginx:1.29"`) or `github`. Creating GitHub apps in the console is recommended.
 
 To deploy:
 
 | Body | Deploys |
 | --- | --- |
 | `{"source": "<key>"}` | A new upload |
-| `{}` | The latest: upload, commit or image |
+| `{}` | The latest version: upload, commit or image |
 | `{"from": "<deploy>"}` | A previous version, without a build |
 
-The cache has its own paths in [CDN](/en/apps/cdn#clear-the-cache).
+The cache paths are in [CDN](/en/apps/cdn#clear-the-cache).
 
 ## Databases and buckets
 
-All three share these paths, with `/postgres`, `/redis` or `/buckets`:
+The three resources share these paths, with `/postgres`, `/redis` or `/buckets`:
 
 | | Path | |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ All three share these paths, with `/postgres`, `/redis` or `/buckets`:
 | `PATCH` | `/postgres/{id}` | External access: `{"public": true}` |
 | `DELETE` | `/postgres/{id}` | Delete with its data |
 
-And each one adds its own:
+In addition, each one has its own paths:
 
 | | Path | |
 | --- | --- | --- |

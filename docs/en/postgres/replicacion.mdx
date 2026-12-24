@@ -7,21 +7,21 @@ seo:
   title: Postgres CDC to BigQuery, Debezium and Airbyte
 ---
 
-It needs a database created on or after December 5, 2026. For an older one, see [Older databases](/en/postgres/extensiones#older-databases).
+It requires a database created on or after December 5, 2026. For an older one, see [Older databases](/en/postgres/extensiones#older-databases).
 
-## Turn it on
+## Activation [#turn-it-on]
 
 1. If the consumer runs outside Olimpia, click **Allow external connections** under **Access**.
-2. In **Settings → Replication user**, click **Turn on replication user**. It creates the `cdc` user, which reads all your tables and has 10 connections of its own.
+2. In **Settings → Replication user**, click **Enable replication user**. It creates the `cdc` user, which reads all your tables and has 10 connections of its own.
 3. Click **New publication** and choose the tables.
-4. Create the slot, if your tool doesn't create it:
+4. Create the slot, if your tool does not create it automatically:
 
 ```bash
 psql "postgresql://cdc:<password>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require" \
   -c "SELECT pg_create_logical_replication_slot('datastream', 'pgoutput');"
 ```
 
-The slot's name can't start with `olimpia`.
+The slot's name cannot start with `olimpia`.
 
 ## Set up the tool
 
@@ -32,13 +32,13 @@ The slot's name can't start with `olimpia`.
 
 Port `5432`, database `app`, plugin `pgoutput`, and TLS required.
 
-**Debezium.** Use `plugin.name=pgoutput` and `publication.autocreate.mode=disabled`, and fill in `publication.name` and `slot.name`. It creates the slot if it's missing.
+**Debezium.** Use `plugin.name=pgoutput` and `publication.autocreate.mode=disabled`, and fill in `publication.name` and `slot.name`. It creates the slot if it does not exist.
 
 **Fivetran and Airbyte.** Create the publication and the slot first.
 
 ## Google Datastream
 
-We verified the complete integration into BigQuery.
+The complete integration into BigQuery is verified.
 
 1. Create a PostgreSQL profile with the URL under **Connection → Without SNI**.
 2. For encryption, choose to verify the server. Upload [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) as the CA certificate and set `db.olimpia.cc` as the server name.
@@ -47,15 +47,15 @@ We verified the complete integration into BigQuery.
 
 ## Slot maintenance
 
-While a slot doesn't advance, the database keeps all the WAL since its position, and you pay for that space. Delete the ones you don't use. The same page shows how far behind each one is.
+While a slot does not advance, the database keeps all the WAL since its position, and that space is billed. Delete the ones you do not use. The same page shows the lag of each one.
 
-If the database moves to another server, the slot stays where it was and the consumer may get some changes twice.
+If the database moves to another server, the slot keeps its position and the consumer may receive some changes twice.
 
-**Turn off replication user** disconnects the consumers and leaves the slots, which keep holding WAL.
+**Disable replication user** disconnects the consumers and keeps the slots, which continue to retain WAL.
 
 ## Tables without a primary key
 
-Their `UPDATE` and `DELETE` fail while they're in a publication. Add a key, or send the whole row:
+Their `UPDATE` and `DELETE` fail while they are in a publication. Add a primary key or send the complete row:
 
 ```sql
 ALTER TABLE events REPLICA IDENTITY FULL;

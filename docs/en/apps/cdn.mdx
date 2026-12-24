@@ -5,38 +5,38 @@ seo:
   title: CDN and caching for your apps
 ---
 
-Every app uses Olimpia CDN on its subdomain and its own domains. In the app, **Metrics → Delivery** shows requests, traffic and the ten paths that most often reach your app without going through the cache.
+Every app uses Olimpia CDN on its subdomain and its custom domains. In the app, **Metrics → Delivery** shows requests, traffic and the ten paths with the most requests that reach your app without going through the cache.
 
-## What gets cached
+## Cached content [#what-gets-cached]
 
 - **Static files**: images, JS, CSS and fonts, with your app's `Cache-Control`.
-- **Pages that are the same for everyone**: static Next pages, HTML files and the ones you mark with `s-maxage`.
+- **Pages that are the same for every visitor**: static Next pages, HTML files and the ones you mark with `s-maxage`.
 
 ```txt
 Cache-Control: public, s-maxage=60
 ```
 
-Your API's responses always come from your app.
+Requests to your API always reach your app.
 
 ## Page cache
 
-After each deploy, Olimpia tries your home page and some of its links. If they're the same for everyone, it turns the page cache on. Every deploy clears it.
+After each deploy, Olimpia analyzes the home page and some of its links. If they are the same for every visitor, it enables the page cache. Every deploy clears it.
 
-You can turn it on or off in **Cache pages**. From then on, your choice is kept.
+You can enable or disable it in **Page cache**. From then on, your choice is kept.
 
-These aren't cached:
+The following is not cached:
 
 - A request with `Authorization` or with cookies, other than those from Google Analytics, Google Ads, Meta and PostHog.
 - A response with `Set-Cookie`, `no-store`, `no-cache` or `private`.
-- A response whose `Vary` lists anything besides the language or Next's headers.
+- A response whose `Vary` differs from the language or Next's headers.
 
 :::warning
-Don't use `s-maxage` on a page with a user's data. If your app changes by country without declaring it in `Vary`, turn the page cache off.
+Do not use `s-maxage` on a page with a user's data. If your app changes by country without declaring it in `Vary`, disable the page cache.
 :::
 
 ## Clear the cache
 
-**Purge everything** clears what's stored on all of the app's domains. **Purge prefix** clears one path, such as `/blog`. The limit is 10 purges every 10 minutes per account.
+**Purge everything** clears the content stored on all of the app's domains. **Purge prefix** clears one path, such as `/blog`. The limit is 10 purges every 10 minutes per account.
 
 From the [API](/en/cuenta/api):
 

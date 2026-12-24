@@ -1,15 +1,15 @@
 ---
 title: Tools
-description: What an agent can do with Olimpia's MCP server.
+description: Operations available to an agent on Olimpia's MCP server.
 seo:
   title: MCP server tools
 ---
 
-Tools accept names or ids. `project` is optional if there's only one, and `store.staging` points to an [environment](/en/cuenta/proyectos#environments).
+Tools accept names or ids. `project` is optional if there is only one project, and `store.staging` points to an [environment](/en/cuenta/proyectos#environments).
 
-The ones marked ✱ ask for `confirm` with the resource's exact name, which a person has to approve.
+The ones marked ✱ require `confirm` with the resource's exact name, which a person must approve.
 
-## Look
+## View [#look]
 
 | | |
 | --- | --- |
@@ -28,10 +28,10 @@ The ones marked ✱ ask for `confirm` with the resource's exact name, which a pe
 | `get_upload_url` | URL to upload the folder. Valid for 15 minutes. |
 | `deploy` | Builds and publishes. With `source_key`, the new upload. |
 | `get_deployment` | Status and the end of the log. |
-| `rollback` | Goes back to a previous `deployment`. |
-| `cancel_deployment` | Cancels one that's queued or building. |
+| `rollback` | Restores a previous `deployment`. |
+| `cancel_deployment` | Cancels one that is queued or building. |
 | `list_templates` | Searches the catalog with `search`. |
-| `deploy_template` | Creates the app, its databases and its keys. |
+| `deploy_template` | Creates the app, its databases and its credentials. |
 
 `deploy` and `get_deployment` wait up to `wait_seconds`, 50 at most.
 
@@ -42,7 +42,7 @@ The ones marked ✱ ask for `confirm` with the resource's exact name, which a pe
 | `name` | Name and subdomain. |
 | `source` | `upload` (default), `github` or `image`. |
 | `repo`, `branch` | For `github`. `repo` is `owner/name`. |
-| `image` | For `image`, like `nginx:1.29`. |
+| `image` | For `image`, such as `nginx:1.29`. |
 | `root_dir`, `dockerfile` | The app's folder and the path to the Dockerfile inside it. |
 | `builder` | `default` or `layerpack`. |
 | `port` | 3000 by default. |
@@ -53,10 +53,10 @@ The ones marked ✱ ask for `confirm` with the resource's exact name, which a pe
 | | |
 | --- | --- |
 | `update_app` | Changes the source, the build or the port, with the parameters of `create_app`. Adds `subdomain`, `olimpia_domain`, `watch_paths` and `auto_deploy`. ✱ when changing `source`, `repo` or `image`. |
-| `get_env` | Variables. Secrets come hidden unless you pass `reveal: true`. |
-| `set_env` | Adds with `set` and deletes with `remove`. Applies on the next deploy, or now with `redeploy: true`. |
+| `get_env` | Variables. Secrets are returned hidden, except with `reveal: true`. |
+| `set_env` | Adds with `set` and deletes with `remove`. Applies on the next deploy, or immediately with `redeploy: true`. |
 | `create_project` | Creates a project. |
-| `create_environment` | Copies an environment's services. With `copy: false`, it starts empty. |
+| `create_environment` | Copies an environment's services. With `copy: false`, it is created empty. |
 | `add_domain` | Adds a domain and returns the DNS records. |
 | `check_domain` | Status of the DNS and the certificate. |
 | `remove_domain` | Removes a domain. |
@@ -68,7 +68,7 @@ The ones marked ✱ ask for `confirm` with the resource's exact name, which a pe
 | `create_resource` | Creates a `postgres`, `redis`, `bucket` or `email`. With `connect_to_app`, sets the variables in that app. In Postgres it accepts `extensions`. |
 | `connect_resource` | Sets a resource's variables in an app and redeploys it. |
 | `get_connection` | URLs and credentials. For email, the DNS records and their status. |
-| `set_public_access` | Opens or closes a database or bucket to the internet. ✱ when opening. |
+| `set_public_access` | Allows or blocks access to a database or bucket from the internet. ✱ when allowing it. |
 | `list_tables` | Tables and views, with rows and size. |
 | `query_postgres` | Runs SQL. ✱ with `write: true`. |
 
@@ -79,19 +79,19 @@ A read is a single query and returns up to 200 rows or 256 KB. A write accepts s
 | | |
 | --- | --- |
 | `get_backups` | Settings and recent files. |
-| `set_backups` | Schedules them in a `bucket` of the project, with `schedule` (cron in UTC) and `keep`. For an external S3 it uses `endpoint`, `s3_bucket`, `access_key_id`, `secret_access_key` and `region`. ✱ if it's external. |
-| `run_backup` | Runs one now. |
-| `disable_backups` | Stops them. ✱ |
+| `set_backups` | Schedules them in a `bucket` of the project, with `schedule` (cron in UTC) and `keep`. For an external S3 it uses `endpoint`, `s3_bucket`, `access_key_id`, `secret_access_key` and `region`. ✱ if it is external. |
+| `run_backup` | Runs one immediately. |
+| `disable_backups` | Disables backups. ✱ |
 
 ## Extensions and replication
 
 | | |
 | --- | --- |
-| `list_extensions` | The catalog and which ones are on. |
-| `set_extension` | Turns one on or off. ✱ when turning off. |
+| `list_extensions` | The catalog and which ones are active. |
+| `set_extension` | Enables or disables one. ✱ when disabling. |
 | `get_replication` | User, publications, slots and lag. |
-| `set_replication` | Turns the `cdc` user on or off. ✱ when turning off. |
-| `create_publication` | Of all tables, or the ones you pass in `tables`. |
+| `set_replication` | Enables or disables the `cdc` user. ✱ when disabling. |
+| `create_publication` | Of all tables, or the ones specified in `tables`. |
 | `drop_publication` | Deletes a publication. ✱ |
 | `drop_replication_slot` | Deletes a slot. The consumer starts from the beginning. ✱ |
 
@@ -108,11 +108,11 @@ A read is a single query and returns up to 200 rows or 256 KB. A write accepts s
 | --- | --- |
 | `query` | `level:error`, `service:api`, `http.status_code:>=500`, `duration_ms:>1000`, `-healthcheck`. They can be combined. |
 | `since` | `15m`, `1h` (default), `24h` or `7d`. |
-| `around` | An RFC 3339 date, to see what happened around it. |
+| `around` | An RFC 3339 date, to view the logs close to that time. |
 | `limit` | 100 by default, up to 500. |
 
 It reads the last 2000 lines of each app. Repeated ones are grouped: `pattern:<hash>` lists them.
 
 ## Delete
 
-`delete_app`, `delete_resource` and `delete_environment` permanently delete everything inside. ✱
+`delete_app`, `delete_resource` and `delete_environment` permanently delete all their content. ✱

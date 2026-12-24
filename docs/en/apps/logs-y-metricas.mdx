@@ -1,6 +1,6 @@
 ---
 title: Logs, metrics and visits
-description: What your app writes, how much it uses and who visits it.
+description: Logs, usage and visits of each app.
 sidebar:
   label: Logs and metrics
 seo:
@@ -9,7 +9,7 @@ seo:
 
 ## Logs
 
-**Logs** shows what the app writes to stdout and stderr, live. The project's **Logs** section brings together all of its apps.
+**Logs** shows what the app writes to stdout and stderr, in real time. The project's **Logs** section combines those of all its apps.
 
 | Filter | Shows |
 | --- | --- |
@@ -24,7 +24,7 @@ If you write JSON on one line, you can filter by each field:
 console.log(JSON.stringify({ level: "info", msg: "order created", id }));
 ```
 
-Each build's log stays in the deploy history for 30 days.
+Each build's log is kept in the deploy history for 30 days.
 
 ## Metrics
 
@@ -34,4 +34,4 @@ Each build's log stays in the deploy history for 30 days.
 
 **Metrics → Visits** shows visits, pages, sources, countries, devices and Core Web Vitals, measured in your visitors' browsers. It works without cookies and without adding a script.
 
-It counts the HTML pages on your subdomain and your own domains. Data arrives a few minutes late.
+It counts the HTML pages on your subdomain and your custom domains. Data is available with a delay of a few minutes.

@@ -1,11 +1,11 @@
 ---
 title: Extensions
-description: pgvector, pg_cron, PostGIS and 34 more, without being a superuser.
+description: pgvector, pg_cron, PostGIS and 34 more, without superuser permissions.
 seo:
   title: "Postgres extensions: pgvector, PostGIS and pg_cron"
 ---
 
-Turn them on when you create the database or later, in **Settings → Extensions**. They apply right away.
+Enable them when you create the database or later, in **Settings → Extensions**. They apply immediately.
 
 | For | Extensions |
 | --- | --- |
@@ -19,9 +19,9 @@ Turn them on when you create the database or later, in **Settings → Extensions
 | Indexes | `btree_gin`, `btree_gist` |
 | Types and utilities | `pg_uuidv7`, `uuid-ossp`, `pgcrypto`, `citext`, `hstore`, `ltree`, `intarray`, `isn`, `seg`, `tablefunc`, `moddatetime` |
 
-There are no extensions that run commands, read files or make HTTP requests from the database.
+The catalog does not include extensions that run commands, read files or make HTTP requests from the database.
 
-Turning an extension off deletes what it created. If any of your objects depends on it, Postgres rejects the change and nothing is modified. Turning off `pg_cron` deletes its jobs.
+Disabling an extension deletes what it created. If an object depends on it, Postgres rejects the change and nothing is modified. Disabling `pg_cron` deletes its jobs.
 
 ## Vectors
 
@@ -47,7 +47,7 @@ SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY total_exec_
 
 ## Older databases
 
-Databases created before December 5, 2026 only have the contrib extensions, plus `vector` if you chose it. To get the full catalog and [replication](/en/postgres/replicacion), copy the data to a new database:
+Databases created before December 5, 2026 only have the contrib extensions, plus `vector` if you chose it. To use the full catalog and [replication](/en/postgres/replicacion), copy the data to a new database:
 
 ```bash
 pg_dump --no-owner --no-acl --no-comments "<old public URL>" | psql "<new public URL>"

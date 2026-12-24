@@ -1,6 +1,6 @@
 ---
 title: Buenos Aires, network and security
-description: Where your apps run, how traffic gets there and how it's protected.
+description: Region, private network, traffic and security of the platform.
 sidebar:
   label: Infrastructure
 seo:
@@ -9,32 +9,32 @@ seo:
 
 ## Buenos Aires
 
-The region is called EZE. Your apps, Postgres and Redis run and keep their data there. Buckets are global, so files arrive fast anywhere.
+The region identifier is EZE. Your apps, Postgres and Redis run and keep their data there. Buckets are global, to deliver files quickly in any location.
 
-Each project runs on one server and has an up-to-date copy on each of the others. If that server goes down, the project moves to another.
+Each project runs on one server and has an up-to-date copy on each of the others. If that server fails, the project moves to another.
 
 ## Private network [#private-network]
 
-Apps reach their databases over an internal network, without going out to the internet and without setting up TLS. Each database has two addresses:
+Apps connect to their databases over an internal network, without going through the internet and without configuring TLS. Each database has two addresses:
 
 | | Internal | Public |
 | --- | --- | --- |
 | Used by | Your apps on Olimpia | Your computer, another cloud |
-| Is | Always on | Off until you allow it |
-| TLS | Not needed | Required |
+| Status | Always active | Disabled until you allow it |
+| TLS | Not required | Required |
 
-## How traffic arrives
+## Traffic [#how-traffic-arrives]
 
-Web traffic comes in through [Olimpia CDN](/en/apps/cdn), which filters attacks before they reach the region. The servers only accept traffic that comes from there.
+Web traffic enters through [Olimpia CDN](/en/apps/cdn), which filters attacks before they reach the region. The servers only accept traffic that comes from the CDN.
 
-External connections to databases come in through a proxy with anti-DDoS protection and limits per IP.
+External connections to databases enter through a proxy with anti-DDoS protection and limits per IP.
 
-## Your secrets
+## Secrets [#your-secrets]
 
 - Variables are stored encrypted.
-- We keep only a hash of your sessions and tokens.
+- Only a hash of sessions and tokens is stored.
 - Each bucket and each email domain has its own key.
-- Passwords and keys rotate with one click.
+- Passwords and keys are rotated with one click.
 
 ## Report a vulnerability
 

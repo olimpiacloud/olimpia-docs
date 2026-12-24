@@ -9,11 +9,11 @@ seo:
 
 ## Conectar un repositorio
 
-1. En **Apps → Nueva app**, selecciona **Conectar GitHub** y elige la cuenta y los repositorios. Olimpia solo pide lectura del código.
+1. En **Apps → Nueva app**, selecciona **Conectar GitHub** y elige la cuenta y los repositorios. Olimpia solo requiere lectura del código.
 2. Elige el repositorio y la rama.
-3. Si hace falta, ajusta la **Carpeta raíz**, el **Dockerfile** y el **Puerto**.
+3. Si es necesario, ajusta la **Carpeta raíz**, el **Dockerfile** y el **Puerto**.
 
-Olimpia despliega el último commit, y desde allí cada push. Los repositorios privados funcionan igual.
+Olimpia despliega el último commit, y, a partir de ese momento, cada push. El proceso es el mismo con repositorios privados.
 
 Si llegan varios pushes seguidos, se construye el último. Para desplegar manualmente, desactiva **Deploy automático** en **Configuración**.
 
@@ -23,14 +23,14 @@ Crea una app por servicio, todas con el mismo repositorio y distinta **Carpeta r
 
 En **Rutas que redespliegan** indica de qué carpetas depende cada app, por ejemplo `apps/web, packages/ui`. Un push que no las modifica no la redespliega.
 
-Si el servicio usa paquetes de fuera de su carpeta, deja la carpeta raíz vacía e indica un `Dockerfile` en la raíz del repositorio.
+Si el servicio usa paquetes externos a su carpeta, deja la carpeta raíz vacía e indica un `Dockerfile` en la raíz del repositorio.
 
 ## Cambiar el acceso
 
-En GitHub, ingresa a **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. De los repositorios habilitados, ves los que tu usuario de GitHub puede leer.
+En GitHub, ingresa a **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. De los repositorios habilitados, se muestran los que tu usuario de GitHub puede leer.
 
-Si ingresas a Olimpia con email, vincula GitHub una vez para mantener la lista al día.
+Si ingresas a Olimpia con email, vincula GitHub una vez para mantener la lista actualizada.
 
-## Ejecutar tests antes
+## Ejecutar tests antes del deploy [#ejecutar-tests-antes]
 
-Usa una app de [código subido](/apps/subir-codigo#desde-tu-ci) y despliégala desde tu pipeline cuando los tests pasan.
+Usa una app de [código subido](/apps/subir-codigo#desde-tu-ci) y despliégala desde tu pipeline cuando los tests finalicen correctamente.

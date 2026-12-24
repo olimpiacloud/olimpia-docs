@@ -1,6 +1,6 @@
 ---
 title: Domains
-description: Each app has an olimpia.cc subdomain and up to 10 domains of your own, with HTTPS.
+description: Each app has an olimpia.cc subdomain and up to 10 custom domains, with HTTPS.
 seo:
   title: Connect a custom domain with HTTPS
 ---
@@ -8,30 +8,30 @@ seo:
 ## Add your domain
 
 1. In **Settings → Domains**, click **Add domain** and enter it, for example `app.yourcompany.com`.
-2. At your DNS provider, create the two records the console shows you.
-3. Wait. Olimpia checks every 30 seconds, even if you close the page, and issues the certificate.
+2. At your DNS provider, create the two records the console shows.
+3. Wait for the verification. Olimpia checks the records every 30 seconds, even if you close the page, and issues the certificate.
 
 | Type | Name | Value |
 | --- | --- | --- |
 | `CNAME` | `app` | `domains.olimpia.cc` |
 | `TXT` | `_olimpia.app` | The one the console shows |
 
-The `TXT` proves the domain is yours. Without it there's no certificate and no traffic.
+The `TXT` proves ownership of the domain. Without it, no certificate is issued and no traffic is received.
 
 ## Migrate without downtime
 
-If the domain already gets traffic, add the `TXT` first. Once it's verified, the console may give you another `TXT` to issue the certificate before you move the `CNAME`.
+If the domain already receives traffic, add the `TXT` first. Once it is verified, the console may indicate another `TXT` to issue the certificate before you move the `CNAME`.
 
 ## Root domain
 
-To use `yourcompany.com`, your provider has to accept a `CNAME` at the root (they call it *CNAME flattening* or `ALIAS`). Otherwise, use `www` and redirect the root.
+To use `yourcompany.com`, your provider must accept a `CNAME` at the root (known as *CNAME flattening* or `ALIAS`). Otherwise, use `www` and redirect the root.
 
 ## Your subdomain
 
-Change it in **Settings**; the old address stops answering right away. If you only use your own domains, you can turn it off, and it stays reserved for you.
+Change it in **Settings**; the previous address stops responding immediately. If you only use custom domains, you can disable it; it remains reserved for your account.
 
 ## Rules
 
-- A domain can't be on two apps.
-- If it isn't verified in 7 days, it's removed.
-- If the app has no deploy online, the domain waits for the first one.
+- A domain cannot be on two apps.
+- If it is not verified in 7 days, it is removed automatically.
+- If the app has no deploy online, the domain is activated with the first one.

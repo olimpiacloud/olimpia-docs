@@ -7,17 +7,17 @@ seo:
 
 ## Tokens
 
-En **Equipo → Agentes y tokens**, crea uno con un nombre que diga dónde lo vas a usar. Se muestra una sola vez y vence a los 90 días.
+En **Equipo → Agentes y tokens**, crea un token con un nombre que identifique su uso. Se muestra una sola vez y vence a los 90 días.
 
 ```bash
 curl -H "Authorization: Bearer $OLIMPIA_TOKEN" https://api.olimpia.dev/projects
 ```
 
-Un token tiene tus mismos permisos en ese equipo, salvo ver sesiones, crear otros tokens y vincular GitHub. No lo pongas en el código. **Revocar** lo invalida al instante.
+Un token tiene tus mismos permisos en ese equipo, salvo ver sesiones, crear otros tokens y vincular GitHub. No lo incluyas en el código. **Revocar** lo invalida de inmediato.
 
 ## Respuestas
 
-Los cuerpos van en JSON. Un error responde con su código HTTP y `{"error": "invalid_name"}`.
+Los cuerpos usan el formato JSON. Un error devuelve su código HTTP y `{"error": "invalid_name"}`.
 
 La API puede cambiar. El [servidor MCP](/agentes) mantiene sus herramientas compatibles.
 
@@ -27,7 +27,7 @@ La API puede cambiar. El [servidor MCP](/agentes) mantiene sus herramientas comp
 | --- | --- | --- |
 | `GET` | `/projects` | Lista |
 | `POST` | `/projects` | Crea: `{"name": "tienda"}` |
-| `POST` | `/projects/{id}/move` | Trae un recurso: `{"kind": "apps", "id": "..."}` |
+| `POST` | `/projects/{id}/move` | Mueve un recurso al proyecto: `{"kind": "apps", "id": "..."}` |
 
 `kind` es `apps`, `postgres`, `redis` o `buckets`.
 
@@ -65,21 +65,21 @@ Para crear una app:
 }
 ```
 
-`source` es `upload`, `image` (con `"image": "nginx:1.29"`) o `github`. Las de GitHub conviene crearlas en la consola.
+`source` es `upload`, `image` (con `"image": "nginx:1.29"`) o `github`. Se recomienda crear las de GitHub en la consola.
 
 Para desplegar:
 
 | Cuerpo | Despliega |
 | --- | --- |
 | `{"source": "<key>"}` | Una subida nueva |
-| `{}` | Lo último: la subida, el commit o la imagen |
+| `{}` | La última versión: la subida, el commit o la imagen |
 | `{"from": "<deploy>"}` | Una versión anterior, sin build |
 
-La caché tiene sus rutas en [CDN](/apps/cdn#borrar-la-caché).
+Las rutas de la caché están en [CDN](/apps/cdn#borrar-la-caché).
 
 ## Bases y buckets
 
-Las tres comparten estas rutas, con `/postgres`, `/redis` o `/buckets`:
+Los tres recursos comparten estas rutas, con `/postgres`, `/redis` o `/buckets`:
 
 | | Ruta | |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ Las tres comparten estas rutas, con `/postgres`, `/redis` o `/buckets`:
 | `PATCH` | `/postgres/{id}` | Acceso externo: `{"public": true}` |
 | `DELETE` | `/postgres/{id}` | Borra con sus datos |
 
-Además, cada una tiene rutas propias:
+Además, cada uno tiene rutas propias:
 
 | | Ruta | |
 | --- | --- | --- |

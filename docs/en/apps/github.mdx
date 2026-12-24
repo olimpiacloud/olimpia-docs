@@ -9,28 +9,28 @@ seo:
 
 ## Connect a repository
 
-1. In **Apps → New app**, click **Connect GitHub** and choose the account and repositories. Olimpia only asks to read the code.
+1. In **Apps → New app**, click **Connect GitHub** and choose the account and repositories. Olimpia only requires read access to the code.
 2. Choose the repository and branch.
-3. If you need to, adjust the **Root directory**, **Dockerfile** and **Port**.
+3. If necessary, adjust the **Root directory**, **Dockerfile** and **Port**.
 
-Olimpia deploys the latest commit, then every push. Private repositories work the same way.
+Olimpia deploys the latest commit and, from then on, every push. The process is the same with private repositories.
 
-If several pushes arrive in a row, the last one is built. To deploy manually, turn off **Automatic deploys** in **Settings**.
+If several pushes arrive in a row, the last one is built. To deploy manually, disable **Automatic deploys** in **Settings**.
 
 ## Monorepos
 
 Create one app per service, all with the same repository and a different **Root directory**: `apps/web`, `apps/api`.
 
-In **Watch paths**, list the folders each app depends on, for example `apps/web, packages/ui`. A push that touches none of them doesn't redeploy it.
+In **Watch paths**, list the folders each app depends on, for example `apps/web, packages/ui`. A push that does not modify them does not redeploy it.
 
 If the service uses packages outside its folder, leave the root directory empty and put a `Dockerfile` at the root of the repository.
 
 ## Change access
 
-On GitHub, go to **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. Of the repositories you enabled, you see the ones your GitHub user can read.
+On GitHub, go to **Settings → Applications → Installed GitHub Apps → Olimpia → Configure**. Of the repositories you enabled, the ones your GitHub user can read are shown.
 
 If you sign in to Olimpia with email, link GitHub once to keep the list up to date.
 
-## Run tests first
+## Run tests before the deploy [#run-tests-first]
 
-Use an app with [uploaded code](/en/apps/subir-codigo#from-your-ci) and deploy it from your pipeline once the tests pass.
+Use an app with [uploaded code](/en/apps/subir-codigo#from-your-ci) and deploy it from your pipeline once the tests complete successfully.

@@ -5,30 +5,30 @@ sidebar:
   label: Questions
 ---
 
-### Do I have to change my code?
+### Is it necessary to change the code? [#do-i-have-to-change-my-code]
 
-Your app has to listen on `0.0.0.0` and `$PORT`. Everything else stays the same: Postgres, Redis and the S3 API are the standard ones.
+The app must listen on `0.0.0.0` and `$PORT`. Everything else requires no changes: Postgres, Redis and the S3 API are the standard ones.
 
-### Can I use only the database?
+### Is it possible to use only the database? [#can-i-use-only-the-database]
 
-Yes. Create the database, allow [external connections](/en/postgres/conexion#from-outside) and connect from wherever your app runs.
+Yes. Create the database, allow [external connections](/en/postgres/conexion#from-outside) and connect from the environment where your app runs.
 
-### Can I run workers and scheduled jobs?
+### Is it possible to run workers and scheduled jobs? [#can-i-run-workers-and-scheduled-jobs]
 
-A worker is another [app](/en/apps). For scheduled jobs, use [`pg_cron`](/en/postgres/extensiones#scheduled-jobs) or a cron inside a worker.
+A worker is deployed as an [app](/en/apps). For scheduled jobs, use [`pg_cron`](/en/postgres/extensiones#scheduled-jobs) or a cron inside a worker.
 
-### What happens to the files my app writes?
+### Are the files the app writes kept? [#what-happens-to-the-files-my-app-writes]
 
-They're lost on the next deploy. Keep them in a [bucket](/en/buckets).
+No, they are deleted on the next deploy. Store them in a [bucket](/en/buckets).
 
-### Are backups on by default?
+### Are backups active by default? [#are-backups-on-by-default]
 
-The ones you can restore yourself, no: [schedule them](/en/postgres/backups) when you create the database, on Olimpia or in your own S3. Separately, every day Olimpia stores an encrypted copy of your databases outside the servers they run on, for 30 days.
+No. The backups that you can restore [are scheduled](/en/postgres/backups) when you create the database, on Olimpia or in your own S3. In addition, every day Olimpia stores an encrypted copy of your databases outside the servers they run on, for 30 days.
 
 ### How much does it cost?
 
-You start with USD 5 of credit, with no card and no expiry. Plans start at USD 5 per month with that amount of usage included. See [Pricing](/en/cuenta/facturacion).
+Every new account includes USD 5 of credit, with no card and no expiry. Plans start at USD 5 per month with that amount of usage included. See [Pricing](/en/cuenta/facturacion).
 
-### How do I contact you?
+### What is the contact channel? [#how-do-i-contact-you]
 
 By email, at [hola@olimpia.dev](mailto:hola@olimpia.dev).

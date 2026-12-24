@@ -1,21 +1,21 @@
 ---
 title: Connection
-description: Over the private network from your apps, or over TLS from outside.
+description: Over the private network from your apps, or over TLS from external clients.
 seo:
   title: "Connect to Postgres: internal URL, TLS and SNI"
 ---
 
-When you open the database, **Connection** has the URLs and the password.
+On the database page, **Connection** shows the URLs and the password.
 
 ## From your apps
 
-Use the internal URL, the one Olimpia sets in `DATABASE_URL`. It doesn't need TLS and only works inside Olimpia.
+Use the internal URL, which Olimpia sets in `DATABASE_URL`. It does not require TLS and only works inside Olimpia.
 
 ```txt
 postgresql://app:<password>@<internal-host>:5432/app
 ```
 
-## From outside
+## External connections [#from-outside]
 
 Under **Access**, click **Allow external connections** and use the public URL:
 
@@ -23,20 +23,20 @@ Under **Access**, click **Allow external connections** and use the public URL:
 psql "postgresql://app:<password>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
 ```
 
-TLS is required. The client has to send SNI, as libpq 14 or newer and current drivers do.
+TLS is required. The client must send SNI, as libpq 14 or later and current drivers do.
 
-When you're done, click **Block external connections**. Your apps are not affected.
+When you finish, click **Block external connections**. Your apps are not affected.
 
 ## Clients without SNI
 
-Datastream, AWS DMS and some older JDBC drivers don't send the host name. For those, use the shared host and add the database id to the user:
+Datastream, AWS DMS and some older JDBC drivers do not send the host name. For those, use the shared host and add the database id to the user:
 
 ```txt
 postgresql://app.pg-<id>:<password>@db.olimpia.cc:5432/app?sslmode=require
 ```
 
-If the tool won't let you change the user, leave `app` and pass `options=olimpia=pg-<id>`. It also works with `sslmode=verify-full`.
+If the tool does not allow you to change the user, keep `app` and add `options=olimpia=pg-<id>`. It also works with `sslmode=verify-full`.
 
 ## Change the password
 
-**Rotate password** generates a new one, and the old one stops working right away. Add the database to your apps' variables again and deploy.
+**Rotate password** generates a new one, and the previous one stops working immediately. Add the database to your apps' variables again and deploy.

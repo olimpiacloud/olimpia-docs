@@ -7,28 +7,28 @@ seo:
   title: Managed Postgres in Buenos Aires
 ---
 
-In **Data**, click **Add**, choose **Postgres** and create the database. In seconds you have an `app` database with its `app` user and a generated password.
+In **Data**, click **Add**, choose **Postgres** and create the database. In seconds, an `app` database is created with its `app` user and a generated password.
 
 To use it, add it in your app's [variables](/en/apps/variables). Any Postgres ORM or driver works with `DATABASE_URL`.
 
 :::warning
-A new database has no backups you can restore yourself until you [schedule them](/en/postgres/backups).
+A new database has no backups that you can restore until you [schedule them](/en/postgres/backups).
 :::
 
 ## Permissions
 
-`app` owns the database and isn't a superuser. It can create tables, functions, schemas and publications, and turn on the [extensions](/en/postgres/extensiones) in the catalog. It can't change the server's configuration or create superusers.
+`app` owns the database and is not a superuser. It can create tables, functions, schemas and publications, and enable the [extensions](/en/postgres/extensiones) in the catalog. It cannot change the server's configuration or create superusers.
 
 ## Browse the data
 
-Inside the database, **Data** lists tables and views, and lets you search and filter rows. The search box also runs SQL: type the query and press Enter.
+Inside the database, **Data** lists tables and views, and allows you to search and filter rows. The search box also runs SQL: type the query and press Enter.
 
-- A read shows up to 200 rows and has 8 seconds.
-- A write asks for confirmation, runs in a transaction and has 30 seconds.
+- A read shows up to 200 rows and has a limit of 8 seconds.
+- A write requires confirmation, runs in a transaction and has a limit of 30 seconds.
 
 ## Logs and metrics
 
-**Logs** shows errors, warnings and queries that take more than a second. Add `?application_name=api` to the connection URL to know which app sent each one.
+**Logs** shows errors, warnings and queries that take more than a second. Add `?application_name=api` to the connection URL to identify which app sent each one.
 
 **Metrics**, in the database overview, keeps 7 days of CPU, memory, disk, connections and transactions.
 
@@ -41,8 +41,8 @@ Inside the database, **Data** lists tables and views, and lets you search and fi
 | CPU | 1 vCPU | 4 vCPU |
 | Connections for `app` | 20 | 20 |
 
-If several apps share the database, split the 20 connections across their pools. The disk has no fixed size: you pay for the space used.
+If several apps share the database, split the 20 connections across their pools. The disk has no fixed size: the space used is billed.
 
 ## Delete
 
-Deletes the database and its data permanently. The backups in your bucket are kept.
+The database and its data are deleted permanently. The backups in your bucket are kept.

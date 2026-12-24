@@ -1,19 +1,19 @@
 ---
 title: Primeros pasos
-description: De un repositorio de GitHub a una app online con su base Postgres.
+description: Despliegue de una app desde GitHub con una base Postgres.
 seo:
   title: Desplegar una app con Postgres, paso a paso
 ---
 
-¿Prefieres no usar la consola? [Conecta tu agente](/agentes) y pídele "despliega esta carpeta en Olimpia".
+También es posible desplegar con un agente: [conéctalo](/agentes) e indícale "despliega esta carpeta en Olimpia".
 
 ## 1. Crea tu cuenta
 
-Regístrate en [olimpia.dev/signup](https://olimpia.dev/signup) con GitHub o con tu email. Ya vas a tener un proyecto, `personal`.
+Regístrate en [olimpia.dev/signup](https://olimpia.dev/signup) con GitHub o con tu email. La cuenta incluye un proyecto, `personal`.
 
 ## 2. Prepara la app
 
-Tiene que escuchar en `0.0.0.0` y en el puerto de la variable `PORT`.
+La app debe escuchar en `0.0.0.0` y en el puerto de la variable `PORT`.
 
 ```js server.js
 app.listen(process.env.PORT || 3000, "0.0.0.0");
@@ -21,11 +21,11 @@ app.listen(process.env.PORT || 3000, "0.0.0.0");
 
 ## 3. Despliega
 
-1. En **Apps → Nueva app**, selecciona **Conectar GitHub** y elige a qué repositorios accede Olimpia. Solo pide lectura.
+1. En **Apps → Nueva app**, selecciona **Conectar GitHub** y elige a qué repositorios accede Olimpia. Solo requiere permiso de lectura.
 2. Elige el repositorio y la rama. En un monorepo, completa **Carpeta raíz**, por ejemplo `apps/web`.
 3. Confirma. El primer build suele tardar entre uno y cuatro minutos.
 
-Cuando dice **Online**, tu app responde en `https://<subdominio>.olimpia.cc`. Cada push a esa rama la vuelve a desplegar.
+En estado **Online**, la app responde en `https://<subdominio>.olimpia.cc`. Cada push a esa rama la vuelve a desplegar.
 
 ## 4. Agrega una base de datos
 
@@ -39,8 +39,8 @@ import postgres from "postgres";
 export const sql = postgres(process.env.DATABASE_URL);
 ```
 
-## Qué sigue
+## Próximos pasos [#qué-sigue]
 
 - [Usar tu dominio](/apps/dominios)
 - [Programar backups](/postgres/backups). Una base nueva no los tiene configurados.
-- [Resolver un deploy que falla](/apps/problemas)
+- [Resolver un deploy fallido](/apps/problemas)

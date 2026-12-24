@@ -7,9 +7,9 @@ seo:
   title: CDC de Postgres a BigQuery, Debezium y Airbyte
 ---
 
-Necesita una base creada desde el 5 de diciembre de 2026. Para una anterior, ver [Bases anteriores](/postgres/extensiones#bases-anteriores).
+Requiere una base creada desde el 5 de diciembre de 2026. Para una anterior, ver [Bases anteriores](/postgres/extensiones#bases-anteriores).
 
-## Activarla
+## Activación [#activarla]
 
 1. Si el consumidor se ejecuta fuera de Olimpia, selecciona **Permitir conexiones externas** en **Acceso**.
 2. En **Configuración → Usuario de replicación**, selecciona **Activar usuario de replicación**. Crea el usuario `cdc`, que lee todas tus tablas y tiene 10 conexiones propias.
@@ -32,13 +32,13 @@ El nombre del slot no puede empezar con `olimpia`.
 
 Puerto `5432`, base `app`, plugin `pgoutput` y TLS obligatorio.
 
-**Debezium.** Usa `plugin.name=pgoutput` y `publication.autocreate.mode=disabled`, y completa `publication.name` y `slot.name`. Crea el slot si falta.
+**Debezium.** Usa `plugin.name=pgoutput` y `publication.autocreate.mode=disabled`, y completa `publication.name` y `slot.name`. Crea el slot si no existe.
 
 **Fivetran y Airbyte.** Crea antes la publicación y el slot.
 
 ## Google Datastream
 
-Verificamos la integración completa hacia BigQuery.
+La integración completa hacia BigQuery está verificada.
 
 1. Crea un perfil de PostgreSQL con la URL de **Conexión → Sin SNI**.
 2. En encriptación, elige verificar el servidor. Sube [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem) como certificado de la CA e indica `db.olimpia.cc` como nombre del servidor.
@@ -47,15 +47,15 @@ Verificamos la integración completa hacia BigQuery.
 
 ## Mantenimiento de los slots
 
-Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borra los que no uses. Ahí mismo ves el atraso de cada uno.
+Mientras un slot no avanza, la base guarda todo el WAL desde su posición, y ese espacio se cobra. Borra los que no uses. La misma página muestra el atraso de cada uno.
 
-Si la base cambia de servidor, el slot sigue donde estaba y el consumidor puede recibir algunos cambios repetidos.
+Si la base cambia de servidor, el slot conserva su posición y el consumidor puede recibir algunos cambios repetidos.
 
-**Desactivar usuario de replicación** corta a los consumidores y deja los slots, que siguen guardando WAL.
+**Desactivar usuario de replicación** desconecta a los consumidores y conserva los slots, que siguen reteniendo WAL.
 
 ## Tablas sin clave primaria
 
-Sus `UPDATE` y `DELETE` fallan mientras estén en una publicación. Agrégales una clave, o envía la fila completa:
+Sus `UPDATE` y `DELETE` fallan mientras estén en una publicación. Agrega una clave primaria o envía la fila completa:
 
 ```sql
 ALTER TABLE eventos REPLICA IDENTITY FULL;

@@ -1,15 +1,15 @@
 ---
-title: Upload your folder
+title: Upload a folder
 description: Deploy code without GitHub, from your machine or your CI.
 seo:
   title: Deploy a folder or from your CI
 ---
 
-The most direct way is to ask [your agent](/en/agentes): "deploy this folder to Olimpia". With the API it takes four requests, and you need a [token](/en/cuenta/api#tokens) in `$OLIMPIA_TOKEN`.
+The most direct option is to instruct [an agent](/en/agentes): "deploy this folder to Olimpia". With the API, the process consists of four requests and requires a [token](/en/cuenta/api#tokens) in `$OLIMPIA_TOKEN`.
 
 ## With the API
 
-Create the app once. The project `id` comes from `GET /projects`.
+Create the app once. The project `id` is obtained with `GET /projects`.
 
 ```bash
 curl -fsS -X POST https://api.olimpia.dev/apps \
@@ -37,7 +37,7 @@ curl -fsS -X POST -H "$auth" -H "content-type: application/json" \
 ## The file
 
 - A `.tar.gz` of up to 300 MB.
-- Everything inside a single top-level folder, which is what `--prefix=src/` does.
+- Everything inside a single top-level folder, which is what `--prefix=src/` generates.
 - Without `node_modules`, builds or `.env`.
 
 Without git:
@@ -48,7 +48,7 @@ tar --exclude=node_modules --exclude=.git --exclude='.env*' --exclude=dist \
   -czf /tmp/src.tar.gz --transform 's,^\.,src,' .
 ```
 
-Olimpia keeps the last upload of each app. A deploy with no `source` rebuilds it, which is how you apply new variables.
+Olimpia keeps the last upload of each app. A deploy with no `source` rebuilds it, which allows you to apply new variables.
 
 ## From your CI
 
@@ -77,7 +77,7 @@ jobs:
           APP_ID: ${{ vars.OLIMPIA_APP_ID }}
 ```
 
-The deploy request answers right away. To make the pipeline fail when the deploy fails, add this at the end of the script:
+The deploy request responds immediately. To make the pipeline fail when the deploy fails, add this at the end of the script:
 
 ```bash
 until status=$(curl -fsS -H "$auth" "$api/apps/$APP_ID/deployments" | jq -r '.[0].status')

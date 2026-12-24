@@ -1,28 +1,28 @@
 ---
 title: Templates
-description: Open source tools like n8n, cal.com or Metabase, with their database and keys ready.
+description: Open source tools such as n8n, cal.com or Metabase, with their database and credentials included.
 seo:
   title: Install n8n, Metabase, Umami and other templates
 ---
 
-In **Apps → New app → Templates**, find the tool, choose a name and deploy. Olimpia creates the app, the Postgres and Redis it needs, and generates the keys.
+In **Apps → New app → Templates**, find the tool, choose a name and deploy. Olimpia creates the app, the Postgres and Redis it needs, and generates the credentials.
 
-From there it's an app like any other, with its [variables](/en/apps/variables), [domains](/en/apps/dominios) and [logs](/en/apps/logs-y-metricas).
+The result is an app like any other, with its [variables](/en/apps/variables), [domains](/en/apps/dominios) and [logs](/en/apps/logs-y-metricas).
 
-The catalog has tools that run in a single container. The ones that need a persistent disk or several containers aren't there yet.
+The catalog has tools that run in a single container. The ones that require a persistent disk or several containers are not available yet.
 
-## Before you use them
+## Considerations [#before-you-use-them]
 
-- The first start can take a few minutes if it runs migrations. You can follow it in **Logs**.
-- If you change the subdomain or add your own domain, update the variables that hold the old URL.
+- The first start can take a few minutes if it runs migrations. The progress is shown in **Logs**.
+- If you change the subdomain or add a custom domain, update the variables that contain the previous URL.
 - To update, click **Deploy**. For another version, change the image in **Settings**.
 
 ## n8n
 
-Open the URL and create the owner account. Workflows, credentials and files are kept in Postgres.
+Open the URL and create the owner account. Workflows, credentials and files are stored in Postgres.
 
 :::warning
-Don't change `N8N_ENCRYPTION_KEY`. Without that key, n8n can't read the credentials it saved.
+Do not change `N8N_ENCRYPTION_KEY`. Without that key, n8n cannot read the credentials it saved.
 :::
 
 ## Umami
@@ -41,6 +41,6 @@ The panel is at the app's URL, with the password in `CENTRIFUGO_ADMIN_PASSWORD`.
 | --- | --- |
 | Publish | `/api/*`, with `CENTRIFUGO_HTTP_API_KEY` in the `X-API-Key` header |
 | Connect | `wss://<subdomain>.olimpia.cc/connection/websocket`, with a JWT signed with `CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY` |
-| Origins | `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` starts as `*`. Set it to your frontend's. |
+| Origins | `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` is `*` by default. Set it to the origin of your frontend. |
 
-It keeps history in memory. To persist it, create a [Redis](/en/redis) and set `CENTRIFUGO_ENGINE_TYPE=redis` and `CENTRIFUGO_ENGINE_REDIS_ADDRESS`.
+The history is kept in memory. To persist it, create a [Redis](/en/redis) and set `CENTRIFUGO_ENGINE_TYPE=redis` and `CENTRIFUGO_ENGINE_REDIS_ADDRESS`.

@@ -1,27 +1,27 @@
 ---
 title: Deploys and rollbacks
-description: How a version is published and how to go back to the previous one.
+description: How a version is published and how to return to the previous one.
 seo:
   title: Zero-downtime deploys and rollback
 ---
 
-The new version starts before the current one stops. If it doesn't start, the previous one keeps serving and the deploy is marked **Failed**.
+The new version starts before the current one stops. If it does not start, the previous one continues to respond and the deploy is marked **Failed**.
 
 ## Statuses
 
 | Status | Meaning |
 | --- | --- |
-| **Queued** | Waiting its turn. |
-| **Building** | Building the image. You can follow the log live. |
+| **Queued** | Waiting to run. |
+| **Building** | Building the image. The log is shown in real time. |
 | **Deploying** | Starting the new container. |
-| **Online** | The container started and gets traffic. |
-| **Failed** | The log says why. |
-| **Canceled** | You canceled it, or a newer one arrived before it started. |
-| **Replaced** | It was online until another one took over. |
+| **Online** | The container started and receives traffic. |
+| **Failed** | The log shows the cause. |
+| **Canceled** | It was canceled manually, or a newer one arrived before it started. |
+| **Replaced** | It was online until another one replaced it. |
 
 Each app runs one deploy at a time.
 
-## Go back
+## Rollback [#go-back]
 
 In **Deploys**, open one that was online and click **Roll back to this version**. It reuses the image already built, so it takes seconds.
 
@@ -29,4 +29,4 @@ The active image and the 5 most recent ones are kept.
 
 ## Cancel
 
-You can cancel a deploy that is **Queued** or **Building**. The version online stays as it is.
+You can cancel a deploy that is **Queued** or **Building**. The online version is not modified.

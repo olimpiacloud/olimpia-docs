@@ -1,21 +1,21 @@
 ---
 title: Conexión
-description: Por la red privada desde tus apps, o por TLS desde afuera.
+description: Por la red privada desde tus apps, o por TLS desde el exterior.
 seo:
   title: "Conectarse a Postgres: URL interna, TLS y SNI"
 ---
 
-Al abrir la base, **Conexión** tiene las URLs y la contraseña.
+En el detalle de la base, **Conexión** muestra las URLs y la contraseña.
 
 ## Desde tus apps
 
-Usa la URL interna, la que Olimpia carga en `DATABASE_URL`. No necesita TLS y solo funciona dentro de Olimpia.
+Usa la URL interna, que Olimpia carga en `DATABASE_URL`. No requiere TLS y solo funciona dentro de Olimpia.
 
 ```txt
 postgresql://app:<contraseña>@<host-interno>:5432/app
 ```
 
-## Desde afuera
+## Conexiones externas [#desde-afuera]
 
 En **Acceso**, selecciona **Permitir conexiones externas** y usa la URL pública:
 
@@ -23,9 +23,9 @@ En **Acceso**, selecciona **Permitir conexiones externas** y usa la URL pública
 psql "postgresql://app:<contraseña>@pg-<id>.db.olimpia.cc:5432/app?sslmode=require"
 ```
 
-TLS es obligatorio. El cliente debe enviar SNI, como hacen libpq 14 o más nuevo y los drivers actuales.
+TLS es obligatorio. El cliente debe enviar SNI, como libpq 14 o posterior y los drivers actuales.
 
-Cuando termines, selecciona **Bloquear conexiones externas**. Tus apps no se ven afectadas.
+Al finalizar, selecciona **Bloquear conexiones externas**. Tus apps no se ven afectadas.
 
 ## Clientes sin SNI
 
@@ -35,8 +35,8 @@ Datastream, AWS DMS y algunas versiones anteriores de JDBC no envían el nombre 
 postgresql://app.pg-<id>:<contraseña>@db.olimpia.cc:5432/app?sslmode=require
 ```
 
-Si la herramienta no deja cambiar el usuario, deja `app` y pasa `options=olimpia=pg-<id>`. También funciona con `sslmode=verify-full`.
+Si la herramienta no permite cambiar el usuario, conserva `app` y agrega `options=olimpia=pg-<id>`. También funciona con `sslmode=verify-full`.
 
 ## Cambiar la contraseña
 
-**Rotar contraseña** genera otra, y la anterior deja de funcionar al instante. Vuelve a agregar la base en las variables de tus apps y despliega.
+**Rotar contraseña** genera una nueva, y la anterior deja de funcionar de inmediato. Vuelve a agregar la base en las variables de tus apps y despliega.

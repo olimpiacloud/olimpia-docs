@@ -5,12 +5,12 @@ seo:
   title: Enviar emails transaccionales desde tu dominio
 ---
 
-Está incluido en Hobby y Pro.
+Disponible en Hobby y Pro.
 
 ## Verificar el dominio
 
-1. En **Email**, selecciona **Agregar dominio**. Conviene un subdominio, como `mail.empresa.com`, para cuidar la reputación del correo de tu equipo.
-2. Carga en tu DNS los registros que muestra la consola: DKIM, SPF, `MX` y, si puedes, DMARC.
+1. En **Email**, selecciona **Agregar dominio**. Se recomienda un subdominio, como `mail.empresa.com`, para proteger la reputación del correo de tu equipo.
+2. Agrega en tu DNS los registros que muestra la consola: DKIM, SPF, `MX` y, preferentemente, DMARC.
 3. Selecciona **Verificar**. Puede tardar unos minutos.
 
 Después agrega el dominio en las [variables](/apps/variables) de tu app y despliega.
@@ -33,14 +33,14 @@ await fetch(`${process.env.EMAIL_API_URL}/v1/emails`, {
 });
 ```
 
-Responde `{ "emailId": "..." }`.
+La respuesta es `{ "emailId": "..." }`.
 
 | Campo | |
 | --- | --- |
 | `from` | Una dirección del dominio, con nombre opcional. |
 | `to`, `cc`, `bcc` | Uno o varios, hasta 50 en total. |
 | `subject` | El asunto. |
-| `html`, `text` | Al menos uno. Con los dos, llega mejor. |
+| `html`, `text` | Al menos uno. Incluir ambos mejora la entrega. |
 | `replyTo`, `headers` | Opcionales. |
 | `attachments` | `[{ filename, content }]`, en base64. |
 
@@ -48,22 +48,22 @@ Responde `{ "emailId": "..." }`.
 
 ## Errores
 
-Responden `{ "error": { "code", "message" } }`.
+El formato es `{ "error": { "code", "message" } }`.
 
 | | |
 | --- | --- |
-| `400` | Falta un campo, sobra uno o hay demasiados destinatarios. |
-| `401` | La key falta o no es válida. |
+| `400` | Falta un campo, hay uno desconocido o se supera el máximo de destinatarios. |
+| `401` | La API key falta o no es válida. |
 | `403` | El `from` es de otro dominio, o el dominio está sin verificar o suspendido. |
-| `429` | Llegaste al cupo del mes. |
-| `502` | El envío no respondió. Reintenta más tarde. |
+| `429` | Se alcanzó el cupo mensual. |
+| `502` | El servicio de envío no respondió. Reintenta más tarde. |
 
 ## Límites
 
-Son 3.000 destinatarios por mes por equipo.
+Cada equipo puede enviar a 3.000 destinatarios por mes.
 
-Si en 7 días envías 50 emails o más y rebota más del 10 %, o más del 0,3 % se marca como spam, el dominio se suspende. Para reactivarlo, escríbenos a [hola@olimpia.dev](mailto:hola@olimpia.dev).
+Si en 7 días envías 50 emails o más y rebota más del 10 %, o más del 0,3 % se marca como spam, el dominio se suspende. Para reactivarlo, escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
-## La key
+## API key [#la-key]
 
-Solo envía desde su dominio. Si se filtra, rótala desde el detalle del dominio y vuelve a desplegar las apps que la usan, que ya tienen la nueva cargada.
+La API key solo permite enviar desde su dominio. Si queda expuesta, rótala desde el detalle del dominio y vuelve a desplegar las apps que la usan: la nueva ya está cargada en sus variables.

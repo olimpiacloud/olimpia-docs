@@ -5,30 +5,30 @@ sidebar:
   label: Preguntas
 ---
 
-### ¿Tengo que cambiar mi código?
+### ¿Es necesario modificar el código? [#tengo-que-cambiar-mi-código]
 
-Tu app debe escuchar en `0.0.0.0` y en `$PORT`. El resto sigue igual: Postgres, Redis y la API de S3 son los estándar.
+La app debe escuchar en `0.0.0.0` y en `$PORT`. El resto no requiere cambios: Postgres, Redis y la API de S3 son los estándar.
 
-### ¿Puedo usar solo la base de datos?
+### ¿Se puede usar solo la base de datos? [#puedo-usar-solo-la-base-de-datos]
 
-Sí. Crea la base, habilita las [conexiones externas](/postgres/conexion#desde-afuera) y conéctate desde donde esté tu app.
+Sí. Crea la base, habilita las [conexiones externas](/postgres/conexion#desde-afuera) y conéctate desde el entorno donde se ejecuta tu app.
 
-### ¿Puedo ejecutar workers y tareas programadas?
+### ¿Se pueden ejecutar workers y tareas programadas? [#puedo-ejecutar-workers-y-tareas-programadas]
 
-Un worker es una [app](/apps) más. Para tareas programadas, usa [`pg_cron`](/postgres/extensiones#tareas-programadas) o un cron dentro de un worker.
+Un worker se despliega como una [app](/apps). Para tareas programadas, usa [`pg_cron`](/postgres/extensiones#tareas-programadas) o un cron dentro de un worker.
 
-### ¿Qué pasa con los archivos que escribe mi app?
+### ¿Se conservan los archivos que escribe la app? [#qué-pasa-con-los-archivos-que-escribe-mi-app]
 
-Se pierden en el próximo deploy. Guárdalos en un [bucket](/buckets).
+No, se borran en el próximo deploy. Guárdalos en un [bucket](/buckets).
 
 ### ¿Los backups están activos por defecto?
 
-Los que puedes restaurar tú, no: [prográmalos](/postgres/backups) cuando crees la base, en Olimpia o en tu propio S3. Aparte, Olimpia guarda cada día una copia cifrada de tus bases fuera de los servidores donde se ejecutan, durante 30 días.
+No. Los backups que puedes restaurar [se programan](/postgres/backups) al crear la base, en Olimpia o en tu propio S3. Además, Olimpia guarda cada día una copia cifrada de tus bases fuera de los servidores donde se ejecutan, durante 30 días.
 
 ### ¿Cuánto cuesta?
 
-Empiezas con USD 5 de crédito, sin tarjeta y sin vencimiento. Los planes cuestan desde USD 5 por mes con ese monto de uso incluido. Ver [Precios](/cuenta/facturacion).
+Cada cuenta nueva incluye USD 5 de crédito, sin tarjeta y sin vencimiento. Los planes cuestan desde USD 5 por mes con ese monto de uso incluido. Ver [Precios](/cuenta/facturacion).
 
-### ¿Cómo los contacto?
+### ¿Cuál es el canal de contacto? [#cómo-los-contacto]
 
 Por email, a [hola@olimpia.dev](mailto:hola@olimpia.dev).
