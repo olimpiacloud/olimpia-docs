@@ -18,7 +18,7 @@ new Worker("emails", async (job) => enviar(job.data), { connection });
 
 ## Memoria
 
-La instancia guarda hasta 1 GB y no borra claves para liberar espacio. Al alcanzar el límite, rechaza las escrituras y mantiene las lecturas. Es el comportamiento adecuado para una cola. Para usarla como caché, define un vencimiento con `EX`.
+La memoria crece con los datos y se factura por uso. La instancia no borra claves para liberar espacio, que es el comportamiento adecuado para una cola. Para usarla como caché, define un vencimiento con `EX`.
 
 Los datos se guardan en disco y se conservan después de un reinicio.
 
@@ -36,4 +36,4 @@ redis-cli -u "rediss://default:<contraseña>@rd-<id>.db.olimpia.cc:6379" ping
 
 ## Límites
 
-Una instancia en la prueba y hasta 10 en Hobby y Pro, cada una con 2 GB de memoria y 2 vCPU. Los comandos de administración, como `CONFIG` y `ACL`, están deshabilitados.
+Una instancia en la prueba y hasta 10 en Hobby y Pro, cada una con 2 vCPU. En la prueba, la instancia guarda hasta 1 GB. En los planes pagos, una instancia admite hasta 6 GB de datos; para superar ese tamaño, contacta a soporte. Los comandos de administración, como `CONFIG` y `ACL`, están deshabilitados.

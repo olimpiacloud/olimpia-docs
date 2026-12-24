@@ -18,7 +18,7 @@ new Worker("emails", async (job) => send(job.data), { connection });
 
 ## Memory
 
-The instance stores up to 1 GB and does not delete keys to free space. At the limit, it rejects writes and continues to serve reads. This is the appropriate behavior for a queue. To use it as a cache, set an expiry with `EX`.
+Memory grows with the data and is billed by usage. The instance does not delete keys to free space, which is the appropriate behavior for a queue. To use it as a cache, set an expiry with `EX`.
 
 Data is saved to disk and is preserved after a restart.
 
@@ -36,4 +36,4 @@ redis-cli -u "rediss://default:<password>@rd-<id>.db.olimpia.cc:6379" ping
 
 ## Limits
 
-One instance on the trial and up to 10 on Hobby and Pro, each with 2 GB of memory and 2 vCPU. Administration commands, such as `CONFIG` and `ACL`, are disabled.
+One instance on the trial and up to 10 on Hobby and Pro, each with 2 vCPU. On the trial, the instance stores up to 1 GB. On paid plans, an instance supports up to 6 GB of data; to exceed that size, contact support. Administration commands, such as `CONFIG` and `ACL`, are disabled.
