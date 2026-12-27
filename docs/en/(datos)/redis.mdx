@@ -34,6 +34,6 @@ redis-cli -u "rediss://default:<password>@rd-<id>.db.olimpia.cc:6379" ping
 
 **Rotate password** restarts the instance, which takes a few seconds, and closes open connections. Then update `REDIS_URL` and deploy.
 
-## Limits
+## Resources
 
-One instance on the trial and up to 10 on Hobby and Pro, each with 2 vCPU. On the trial, the instance stores up to 1 GB. On paid plans, an instance supports up to 6 GB of data; to exceed that size, contact support. Administration commands, such as `CONFIG` and `ACL`, are disabled.
+Hobby and Pro have no fixed cap on instances, memory or CPU: memory grows with your data. If your instance needs more resources than it has assigned, contact [hola@olimpia.dev](mailto:hola@olimpia.dev) and they are increased. The trial includes one instance of up to 1 GB. Administration commands, such as `CONFIG` and `ACL`, are disabled.

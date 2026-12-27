@@ -32,16 +32,11 @@ Dentro de la base, **Datos** lista tablas y vistas, y permite buscar y filtrar f
 
 **Métricas**, en el resumen de la base, guarda 7 días de CPU, memoria, disco, conexiones y transacciones.
 
-## Límites
+## Recursos
 
-| | Prueba | Hobby y Pro |
-| --- | --- | --- |
-| Bases | 1 | 10 |
-| Memoria | 512 MB | 8 GB |
-| CPU | 1 vCPU | 4 vCPU |
-| Conexiones de `app` | 20 | 20 |
+Hobby y Pro no tienen un tope fijo de bases, memoria, CPU ni disco. Si tu base necesita más recursos que los asignados, escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev) y se amplían. La prueba incluye una base de 512 MB de memoria y 1 vCPU.
 
-Si varias apps comparten la base, reparte las 20 conexiones entre sus pools. El disco no tiene tamaño fijo: se cobra el espacio utilizado.
+`app` tiene 20 conexiones por defecto. Si varias apps comparten la base, repártelas entre sus pools; también se amplían a pedido.
 
 ## Borrar
 

@@ -34,6 +34,6 @@ redis-cli -u "rediss://default:<contraseña>@rd-<id>.db.olimpia.cc:6379" ping
 
 **Rotar contraseña** reinicia la instancia, lo que demora unos segundos, y cierra las conexiones abiertas. Después actualiza `REDIS_URL` y despliega.
 
-## Límites
+## Recursos
 
-Una instancia en la prueba y hasta 10 en Hobby y Pro, cada una con 2 vCPU. En la prueba, la instancia guarda hasta 1 GB. En los planes pagos, una instancia admite hasta 6 GB de datos; para superar ese tamaño, contacta a soporte. Los comandos de administración, como `CONFIG` y `ACL`, están deshabilitados.
+Hobby y Pro no tienen un tope fijo de instancias, memoria ni CPU: la memoria aumenta con tus datos. Si tu instancia necesita más recursos que los asignados, escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev) y se amplían. La prueba incluye una instancia de hasta 1 GB. Los comandos de administración, como `CONFIG` y `ACL`, están deshabilitados.

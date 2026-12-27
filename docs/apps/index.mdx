@@ -35,14 +35,10 @@ En **Apps → Nueva app → Imagen de Docker**, escribe el nombre con su tag (`n
 
 Olimpia la descarga en cada deploy. Cuando publiques una versión nueva, selecciona **Desplegar**; si usas un tag fijo, cámbialo antes en **Configuración**.
 
-## Límites
+## Recursos
 
-| | Prueba | Hobby y Pro |
-| --- | --- | --- |
-| Apps | 3 | 20 |
-| Memoria por app | 512 MB | 4 GB |
-| CPU por app | 1 vCPU | 4 vCPU |
-| Dominios propios por app | 10 | 10 |
-| Variables por app | 200, de hasta 32 KB | 200, de hasta 32 KB |
+Hobby y Pro no tienen un tope fijo de apps, memoria ni CPU. Si tu app necesita más recursos que los asignados, escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev) y se amplían.
 
-Si el proceso supera el límite de memoria, se detiene y la app se reinicia. Un contenedor que escribe más de 5 GB en su disco se recrea.
+La prueba incluye 3 apps, de 512 MB de memoria y 1 vCPU cada una.
+
+Si el proceso agota la memoria asignada, se detiene y la app se reinicia. El disco del contenedor es temporal: si se llena, el contenedor se recrea. Guarda los archivos en un [bucket](/buckets).

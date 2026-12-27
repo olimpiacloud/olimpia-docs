@@ -35,14 +35,10 @@ In **Apps → New app → Docker image**, enter the name with its tag (`nginx:1.
 
 Olimpia pulls it on every deploy. When you publish a new version, click **Deploy**; if you use a fixed tag, change it in **Settings** first.
 
-## Limits
+## Resources
 
-| | Trial | Hobby and Pro |
-| --- | --- | --- |
-| Apps | 3 | 20 |
-| Memory per app | 512 MB | 4 GB |
-| CPU per app | 1 vCPU | 4 vCPU |
-| Custom domains per app | 10 | 10 |
-| Variables per app | 200, up to 32 KB each | 200, up to 32 KB each |
+Hobby and Pro have no fixed cap on apps, memory or CPU. If your app needs more resources than it has assigned, contact [hola@olimpia.dev](mailto:hola@olimpia.dev) and they are increased.
 
-A process that exceeds the memory limit is stopped and the app restarts. A container that writes more than 5 GB to its disk is recreated.
+The trial includes 3 apps, with 512 MB of memory and 1 vCPU each.
+
+A process that uses all of its assigned memory is stopped and the app restarts. The container's disk is temporary: if it fills up, the container is recreated. Store files in a [bucket](/en/buckets).

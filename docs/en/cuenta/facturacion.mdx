@@ -11,20 +11,22 @@ seo:
 | --- | --- | --- | --- |
 | **Price** | No charge and no card, once | USD 5 a month | USD 20 a month |
 | **Included usage** | USD 5, with no expiry | USD 5 a month | USD 20 a month |
-| **Projects** | 1 | 20 | 20 |
-| **Apps** | 3 with 512 MB | 20 with 4 GB | 20 with 4 GB |
-| **Postgres** | 1 with 512 MB | 10 with 8 GB | 10 with 8 GB |
-| **Buckets** | 1 with 1 GB | 10, no size limit | 10, no size limit |
-| **Redis** | 1 with 1 GB | 10, by usage | 10, by usage |
-| **Email domains** | | 10 | 10 |
+| **Projects** | 1 | No fixed cap | No fixed cap |
+| **Apps** | 3 with 512 MB | No fixed cap | No fixed cap |
+| **Postgres** | 1 with 512 MB | No fixed cap | No fixed cap |
+| **Buckets** | 1 with 1 GB | No fixed cap | No fixed cap |
+| **Redis** | 1 with 1 GB | No fixed cap | No fixed cap |
+| **Email domains** | | No fixed cap | No fixed cap |
 | **Builds included per month** | 300 minutes | 300 minutes | 1,500 minutes |
-| **Build cap per day** | 60 minutes | 60 minutes | 240 minutes |
 | **Inviting people** | | | Yes, with no price per person |
 | **Support** | | Email | Priority, within a business day |
+| **[SLA](/en/plataforma#sla)** | | | 99.9% monthly availability |
+
+The resources of Hobby and Pro are increased on request: if your account reaches its assigned capacity, contact [hola@olimpia.dev](mailto:hola@olimpia.dev).
 
 On Hobby and Pro you are charged for the plan and, if usage exceeds what is included, the difference. On Hobby, usage of USD 3 is billed as USD 5, and usage of USD 8 as USD 8. Included usage that is not consumed does not carry over to the next month.
 
-The plan belongs to your account and covers every team you are responsible for: usage and limits add up across them, and you receive a single invoice.
+The plan belongs to your account and covers every team you are responsible for: usage adds up across them, and you receive a single invoice.
 
 Prices are in US dollars, plus tax.
 
@@ -44,7 +46,7 @@ The actual consumption of each service is measured. Memory does not count the fi
 
 Outbound traffic corresponds to the responses of your apps. The content the [CDN](/en/apps/cdn) serves from its cache is not charged.
 
-Build minutes count the time it takes to build the image, added up across the teams you are responsible for, and reset every month. Rollbacks do not count.
+Build minutes count the time it takes to build the image, added up across the teams you are responsible for, and reset every month. The trial can use up to 60 minutes per day. On Hobby and Pro, if an account builds heavily within one day, the following builds wait in the queue; that capacity is also increased on request. Rollbacks do not count.
 
 Certificates, domains, logs, metrics and the MCP server are not charged.
 
