@@ -20,7 +20,7 @@ export type Site = {
   columns: { label: string; links: Link[] }[];
 };
 
-const alternatives = ["Heroku", "Railway", "Render", "Vercel"];
+const alternatives = ["Heroku", "Railway", "Render", "Supabase", "Vercel", "VPS"];
 
 export const sites: Record<"es" | "en", Site> = {
   es: {
@@ -158,6 +158,7 @@ export const sites: Record<"es" | "en", Site> = {
           { label: "Consola", href: `${web}/login` },
           { label: "Crear cuenta", href: `${web}/signup` },
           { label: "Términos y condiciones", href: `${web}/terminos` },
+          { label: "Política de privacidad", href: `${web}/privacidad` },
         ],
       },
     ],
@@ -301,6 +302,7 @@ export const sites: Record<"es" | "en", Site> = {
           { label: "Console", href: `${web}/en/login` },
           { label: "Sign up", href: `${web}/en/signup` },
           { label: "Terms of service", href: `${web}/en/terms` },
+          { label: "Privacy policy", href: `${web}/en/privacy` },
         ],
       },
     ],
