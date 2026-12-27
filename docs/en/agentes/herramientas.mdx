@@ -70,7 +70,8 @@ The ones marked ✱ require `confirm` with the resource's exact name, which a pe
 | `get_connection` | URLs and credentials. For email, the DNS records and their status. |
 | `set_public_access` | Allows or blocks access to a database or bucket from the internet. ✱ when allowing it. |
 | `list_tables` | Tables and views, with rows and size. |
-| `query_postgres` | Runs SQL. ✱ with `write: true`. |
+| `query_postgres` | Reads rows with one SQL query. |
+| `execute_postgres` | Changes data or schema with SQL. ✱ |
 
 A read is a single query and returns up to 200 rows or 256 KB. A write accepts several statements, in a transaction of 30 seconds at most.
 

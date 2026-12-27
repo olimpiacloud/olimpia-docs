@@ -70,7 +70,8 @@ Las marcadas con ✱ requieren `confirm` con el nombre exacto del recurso, que d
 | `get_connection` | URLs y credenciales. En email, los registros DNS y su estado. |
 | `set_public_access` | Permite o bloquea el acceso a una base o un bucket desde internet. ✱ al permitirlo. |
 | `list_tables` | Tablas y vistas, con filas y tamaño. |
-| `query_postgres` | Ejecuta SQL. ✱ con `write: true`. |
+| `query_postgres` | Lee filas con una consulta SQL. |
+| `execute_postgres` | Modifica datos o el esquema con SQL. ✱ |
 
 Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escritura acepta varias sentencias, en una transacción de 30 segundos como máximo.
 
