@@ -7,6 +7,8 @@ seo:
   title: Variables de entorno y secretos
 ---
 
+**En Next.js**, agrega las variables antes del primer deploy, porque `NEXT_PUBLIC_*` se fija durante el build. Las demás, como `DATABASE_URL`, se leen en el servidor con `process.env`. En tu computadora usa `.env.local`, sin subirlo al repositorio, y pega el mismo contenido en Olimpia.
+
 Cárgalas en la app, en **Configuración → Variables de entorno**. Puedes pegar un `.env` completo en el campo del nombre.
 
 Cambiar una variable no reinicia la app. Los cambios se aplican juntos al seleccionar **Desplegar**.
@@ -30,4 +32,4 @@ Olimpia define `PORT` con el puerto de la app. Si la defines manualmente, la app
 
 ## Precauciones
 
-`NEXT_PUBLIC_*` y `VITE_*` quedan expuestas en el navegador. No incluyas secretos en ellas.
+`NEXT_PUBLIC_*` y `VITE_*` quedan expuestas en el navegador. No incluyas secretos en ellas. Si cambias una, selecciona **Desplegar** para que el build la incluya.

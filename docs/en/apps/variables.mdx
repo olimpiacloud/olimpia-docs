@@ -7,6 +7,8 @@ seo:
   title: Environment variables and secrets
 ---
 
+**In Next.js**, add the variables before the first deploy, because `NEXT_PUBLIC_*` is set during the build. The others, such as `DATABASE_URL`, are read on the server with `process.env`. On your computer use `.env.local`, without committing it, and paste the same content in Olimpia.
+
 Add them in the app, under **Settings → Environment variables**. You can paste a complete `.env` into the name field.
 
 Changing a variable does not restart the app. Changes apply together when you click **Deploy**.
@@ -30,4 +32,4 @@ Olimpia sets `PORT` to the app's port. If you set it manually, the app uses that
 
 ## Precautions
 
-`NEXT_PUBLIC_*` and `VITE_*` are exposed in the browser. Do not include secrets in them.
+`NEXT_PUBLIC_*` and `VITE_*` are exposed in the browser. Do not include secrets in them. If you change one, click **Deploy** so that the build includes it.
