@@ -96,6 +96,11 @@ export const sites: Record<"es" | "en", Site> = {
             href: `${web}/redis`,
           },
           {
+            label: "Latencia desde Argentina",
+            hint: "Medida desde proveedores de internet del país.",
+            href: `${web}/latencia-argentina`,
+          },
+          {
             label: "Migrar de Fly.io",
             hint: "Guía de migración paso a paso.",
             href: `${web}/migrar-de-fly`,
@@ -144,6 +149,7 @@ export const sites: Record<"es" | "en", Site> = {
           { label: "Docker", href: `${web}/docker` },
           { label: "Postgres gestionado", href: `${web}/postgres` },
           { label: "Redis gestionado", href: `${web}/redis` },
+          { label: "Latencia desde Argentina", href: `${web}/latencia-argentina` },
           { label: "Migrar de Fly.io", href: `${web}/migrar-de-fly` },
           ...alternatives.map((name) => ({
             label: `Alternativa a ${name}`,
@@ -240,6 +246,11 @@ export const sites: Record<"es" | "en", Site> = {
             href: `${web}/en/redis`,
           },
           {
+            label: "Latency from Argentina",
+            hint: "Measured from internet providers in the country.",
+            href: `${web}/en/argentina-latency`,
+          },
+          {
             label: "Migrate from Fly.io",
             hint: "Step-by-step migration guide.",
             href: `${web}/en/migrate-from-fly`,
@@ -288,6 +299,7 @@ export const sites: Record<"es" | "en", Site> = {
           { label: "Docker", href: `${web}/en/docker` },
           { label: "Managed Postgres", href: `${web}/en/postgres` },
           { label: "Managed Redis", href: `${web}/en/redis` },
+          { label: "Latency from Argentina", href: `${web}/en/argentina-latency` },
           { label: "Migrate from Fly.io", href: `${web}/en/migrate-from-fly` },
           ...alternatives.map((name) => ({
             label: `${name} alternative`,
