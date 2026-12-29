@@ -25,6 +25,16 @@ Abre la URL y crea la cuenta de propietario. Los workflows, las credenciales y l
 No cambies `N8N_ENCRYPTION_KEY`. Sin esa clave, n8n no puede leer las credenciales guardadas.
 :::
 
+## Evolution API
+
+Abre `/manager` en la URL de la app e ingresa con la clave de `AUTHENTICATION_API_KEY`. Las sesiones se guardan en Postgres y Redis, y se conservan en cada deploy.
+
+:::warning
+El template usa la versión 2.3.8. Desde la 2.4.0, la API responde 503 `LICENSE_REQUIRED` hasta que activas una licencia en `/manager/login`.
+:::
+
+El consumo y los límites están en [Evolution API en Buenos Aires](https://olimpia.dev/plantillas/evolutionapi).
+
 ## Umami
 
 Ingresa con `admin` y `umami`, y cambia la contraseña.
