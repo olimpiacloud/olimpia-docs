@@ -15,7 +15,8 @@ Abre el deploy en **Deploys** y lee el final del log.
 | `build_failed` | El error está en el log del build. |
 | `release_failed` | El proceso finaliza inmediatamente después de iniciarse. Revisa **Logs**. |
 | `timeout` | El build superó los 30 minutos. |
-| `import_failed`, `internal_error` | Error de la plataforma. Despliega de nuevo y, si se repite, contáctanos. |
+| `import_failed` | No se pudo guardar la imagen. En la prueba puede tener hasta 2 GB y 100.000 archivos, y cada `VOLUME` cuenta como una copia más. Reduce la imagen o elige Hobby o Pro. Si no supera ese límite, despliega de nuevo. |
+| `internal_error` | Error de la plataforma. Despliega de nuevo y, si se repite, contáctanos. |
 
 ## El build falla
 

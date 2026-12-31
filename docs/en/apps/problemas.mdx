@@ -15,7 +15,8 @@ Open the deploy in **Deploys** and read the end of the log.
 | `build_failed` | The error is in the build log. |
 | `release_failed` | The process exits immediately after starting. Check **Logs**. |
 | `timeout` | The build exceeded 30 minutes. |
-| `import_failed`, `internal_error` | Platform error. Deploy again and, if it recurs, contact us. |
+| `import_failed` | The image could not be stored. On the trial it can have up to 2 GB and 100,000 files, and each `VOLUME` counts as one more copy. Make the image smaller or choose Hobby or Pro. If it is within that limit, deploy again. |
+| `internal_error` | Platform error. Deploy again and, if it recurs, contact us. |
 
 ## The build fails
 

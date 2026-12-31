@@ -9,12 +9,13 @@ In **Apps → New app → Templates**, find the tool, choose a name and deploy. 
 
 The result is an app like any other, with its [variables](/en/apps/variables), [domains](/en/apps/dominios) and [logs](/en/apps/logs-y-metricas).
 
-The catalog has tools that run in a single container. The ones that require a persistent disk or several containers are not available yet. The measured memory and monthly cost of n8n, Metabase and nine others are in [Templates](https://olimpia.dev/en/templates).
+The catalog has tools that run in a single container. The ones that require a persistent disk or several containers are not available yet. The measured memory and monthly cost of n8n, Metabase and ten others are in [Templates](https://olimpia.dev/en/templates).
 
 ## Considerations [#before-you-use-them]
 
 - The first start can take a few minutes if it runs migrations. The progress is shown in **Logs**.
 - If you change the subdomain or add a custom domain, update the variables that contain the previous URL.
+- Browserless, Cal.com, Infisical, LiteLLM, Metabase, n8n and Wiki.js exceed the limits of an app on the trial: they require Hobby or Pro.
 - To update, click **Deploy**. For another version, change the image in **Settings**.
 
 ## n8n
