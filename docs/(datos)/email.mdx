@@ -46,6 +46,12 @@ La respuesta es `{ "emailId": "..." }`.
 
 `POST /v1/emails/batch` recibe un array de hasta 100 emails. `GET /v1/emails/{emailId}` devuelve sus eventos: enviado, entregado, abierto, rebotado.
 
+## Reintentar sin duplicar
+
+Agrega el encabezado `Idempotency-Key` con un valor propio de cada email, como `pedido-1042-enviado`. Si repites el pedido con la misma clave y el mismo contenido, recibes la respuesta del primero y el email sale una sola vez. También funciona en `/v1/emails/batch`. La clave tiene hasta 256 caracteres y se recuerda por 24 horas.
+
+Si el envío falla con `502`, la clave queda libre y puedes reintentar con ella.
+
 ## Errores
 
 El formato es `{ "error": { "code", "message" } }`.
@@ -55,8 +61,10 @@ El formato es `{ "error": { "code", "message" } }`.
 | `400` | Falta un campo, hay uno desconocido o se supera el máximo de destinatarios. |
 | `401` | La API key falta o no es válida. |
 | `403` | El `from` es de otro dominio, o el dominio está sin verificar o suspendido. |
+| `409` | La `Idempotency-Key` ya se usó con otro contenido, o el primer pedido todavía no tiene resultado. |
 | `429` | Se alcanzó el cupo mensual. |
 | `502` | El servicio de envío no respondió. Reintenta más tarde. |
+| `504` | El servicio de envío no confirmó: el email puede haber salido. |
 
 ## Cupo y reputación
 

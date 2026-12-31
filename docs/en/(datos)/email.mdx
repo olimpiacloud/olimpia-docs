@@ -46,6 +46,12 @@ The response is `{ "emailId": "..." }`.
 
 `POST /v1/emails/batch` takes an array of up to 100 emails. `GET /v1/emails/{emailId}` returns its events: sent, delivered, opened, bounced.
 
+## Retry without duplicates
+
+Add the `Idempotency-Key` header with a value of its own for each email, such as `order-1042-shipped`. If you repeat the request with the same key and the same content, you get the answer of the first one and the email is sent only once. It also works on `/v1/emails/batch`. The key has up to 256 characters and is remembered for 24 hours.
+
+If sending fails with `502`, the key is released and you can retry with it.
+
 ## Errors
 
 The format is `{ "error": { "code", "message" } }`.
@@ -55,8 +61,10 @@ The format is `{ "error": { "code", "message" } }`.
 | `400` | A field is missing or unknown, or the maximum number of recipients is exceeded. |
 | `401` | The API key is missing or not valid. |
 | `403` | The `from` is on another domain, or the domain is unverified or suspended. |
+| `409` | The `Idempotency-Key` was already used with other content, or the first request has no result yet. |
 | `429` | The monthly quota was reached. |
 | `502` | The sending service did not respond. Try again later. |
+| `504` | The sending service did not confirm: the email may have been sent. |
 
 ## Quota and reputation
 
