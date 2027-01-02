@@ -28,7 +28,7 @@ bunx blume validate
 | `code-theme.ts` | Colores del código, sobre Noche. |
 | `blume.config.ts` | Configuración y redirecciones de las rutas viejas. |
 | `theme.css` | Paleta y tipografías de olimpia.dev. |
-| `public/faro.webp`, `public/newsreader.woff2`, `public/grano.svg`, `public/logo.svg` | Copias de `olimpia-cloud/apps/web/public`; el logo sale de `components/logo.tsx`. |
+| `public/faro.webp`, `public/newsreader.woff2`, `public/cielo-faro.webp`, `public/logo.svg` | Copias de `olimpia-cloud/apps/web/public`; el logo sale de `components/logo.tsx`. |
 
 El build genera `llms.txt`, `llms-full.txt` y el Markdown de cada página (`/<ruta>.md`).
 

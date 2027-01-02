@@ -49,7 +49,7 @@ export default defineConfig({
   },
   theme: {
     accent: { light: "#062eb3", dark: "#9dbaff" },
-    background: { light: "#fffaf0", dark: "#131211" },
+    background: { light: "#d9e8fb", dark: "#131211" },
     radius: "md",
     mode: "system",
     fonts: {
@@ -70,7 +70,7 @@ export default defineConfig({
       sameAs: ["https://olimpia.dev", "https://github.com/olimpiacloud"],
     },
     jsonLd: { organizationId: "https://olimpia.dev/#organization" },
-    og: { logo: "/logo.svg", palette: { background: "#fffaf0", foreground: "#061d55", accent: "#062eb3" } },
+    og: { logo: "/logo.svg", palette: { background: "#d9e8fb", foreground: "#061d55", accent: "#062eb3" } },
   },
   deployment: { site: "https://docs.olimpia.dev" },
   redirects: moved.flatMap(([from, es, en = es]) => [

@@ -7,16 +7,16 @@
 
 :root {
   --blume-font-display: Newsreader, Georgia, serif;
-  --blume-background: #fffaf0;
+  --blume-background: #d9e8fb;
   --blume-foreground: #061d55;
-  --blume-muted: #f4eddd;
-  --blume-muted-foreground: #41537a;
-  --blume-border: #ddd8d2;
+  --blume-muted: #eaf2fd;
+  --blume-muted-foreground: #38496f;
+  --blume-border: #aec4e3;
   --blume-accent: #062eb3;
   --blume-accent-foreground: #ffffff;
   --blume-action: #062eb3;
   --blume-action-foreground: #fff9ea;
-  --blume-code-background: #f4eddd;
+  --blume-code-background: #eaf2fd;
   --site-title: #0029aa;
   --blume-radius: 0.5rem;
   --site-header: 4.5rem;
@@ -71,7 +71,7 @@ h1,
 h2 {
   font-family: var(--blume-font-display);
   font-weight: 380;
-  letter-spacing: -0.036em;
+  letter-spacing: calc(0.9px - 0.05em);
   word-spacing: 0.045em;
 }
 
@@ -83,7 +83,7 @@ h2 {
 .prose > h1 {
   font-size: clamp(2.5rem, 4.6vw, 3.375rem);
   font-weight: 380;
-  letter-spacing: -0.041em;
+  letter-spacing: calc(0.9px - 0.05em);
   line-height: 1.06;
   text-wrap: balance;
 }
@@ -336,19 +336,8 @@ aside * {
   overflow: hidden;
   margin-top: calc(-1 * var(--site-header));
   padding-block: calc(var(--site-header) + 4.5rem) 5.5rem;
-  background: var(--scene-sky);
+  background: var(--scene-sky) url(/cielo-faro.webp) 0 0 / 260px;
   color: #fff9ea;
-}
-
-.home-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url(/grano.svg);
-  opacity: 0.24;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
 }
 
 .home-hero > img {
@@ -365,7 +354,7 @@ aside * {
 
 .home-hero h1 {
   font-size: clamp(3rem, 5.4vw, 4.75rem);
-  letter-spacing: -0.041em;
+  letter-spacing: calc(0.9px - 0.05em);
   line-height: 1;
 }
 
@@ -496,7 +485,7 @@ aside * {
   color: var(--site-title);
   font-size: 2.125rem;
   font-weight: 400;
-  letter-spacing: -0.032em;
+  letter-spacing: calc(0.9px - 0.05em);
   line-height: 1.1;
   text-wrap: balance;
 }
