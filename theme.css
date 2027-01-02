@@ -404,7 +404,7 @@ aside * {
   display: inline-flex;
   height: 3rem;
   align-items: center;
-  border-radius: 100px;
+  border-radius: 0.5rem;
   background: #fff9ea;
   padding-inline: 1.5rem;
   color: #071638;
