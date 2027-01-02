@@ -31,6 +31,8 @@
 }
 
 html {
+  scrollbar-width: thin;
+  scrollbar-color: #062eb3 transparent;
   scroll-padding-top: calc(var(--site-header) + 1rem);
 }
 
@@ -61,6 +63,10 @@ html {
   --blume-code-background: #1b1a18;
   --site-code: #1b1a18;
   --site-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 6px 12px -4px rgb(0 0 0 / 0.4), 0 20px 40px -12px rgb(0 0 0 / 0.5);
+}
+
+:root[data-theme="dark"] {
+  scrollbar-color: #4f7dff transparent;
 }
 
 ::selection {
@@ -334,6 +340,7 @@ aside * {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  clip-path: inset(0 0 4px);
   margin-top: calc(-1 * var(--site-header));
   padding-block: calc(var(--site-header) + 4.5rem) 5.5rem;
   background: var(--scene-sky);
@@ -375,6 +382,31 @@ aside * {
   font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+.home-hero::after,
+.site-colophon::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 46px;
+  background: var(--blume-background);
+  mask: url(/rasgado.svg) 0 0 / 2400px 46px repeat-x;
+  pointer-events: none;
+}
+
+.site-colophon::before {
+  inset: 0 0 auto;
+  rotate: 180deg;
+  mask-position-x: 900px;
+}
+
+@media (max-width: 40rem) {
+  .home-hero::after,
+  .site-colophon::before {
+    height: 31px;
+    mask-size: 1600px 31px;
+  }
 }
 
 .home-index {
@@ -476,10 +508,11 @@ aside * {
 }
 
 .site-colophon {
+  position: relative;
   --blume-foreground: #fff9ea;
   --blume-muted-foreground: #cdd9f9;
   --blume-border: rgb(255 249 234 / 0.25);
-  background: #01164c;
+  background: linear-gradient(#01164c 0 0) 0 6px no-repeat;
   color: #fff9ea;
 }
 
