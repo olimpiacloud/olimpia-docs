@@ -48,8 +48,8 @@ export default defineConfig({
     routeByBrowserLanguage: true,
   },
   theme: {
-    accent: { light: "#062eb3", dark: "#6ea8ff" },
-    background: { light: "#fffaf0", dark: "#0a1226" },
+    accent: { light: "#062eb3", dark: "#9dbaff" },
+    background: { light: "#fffaf0", dark: "#131211" },
     radius: "md",
     mode: "system",
     fonts: {

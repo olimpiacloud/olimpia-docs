@@ -48,18 +48,18 @@ html {
 }
 
 :root[data-theme="dark"] {
-  --blume-background: #0a1226;
-  --blume-foreground: #e9f0fd;
+  --blume-background: #131211;
+  --blume-foreground: #f4efe4;
   --site-title: #fff9ea;
-  --blume-muted: #16223e;
-  --blume-muted-foreground: #9badd0;
-  --blume-border: #22304f;
-  --blume-accent: #6ea8ff;
-  --blume-accent-foreground: #0a1226;
-  --blume-action: #2c69ee;
+  --blume-muted: #262422;
+  --blume-muted-foreground: #aca69a;
+  --blume-border: #33302c;
+  --blume-accent: #9dbaff;
+  --blume-accent-foreground: #131211;
+  --blume-action: #2f5ff0;
   --blume-action-foreground: #ffffff;
-  --blume-code-background: #0f1930;
-  --site-code: #0f1930;
+  --blume-code-background: #1b1a18;
+  --site-code: #1b1a18;
   --site-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 6px 12px -4px rgb(0 0 0 / 0.4), 0 20px 40px -12px rgb(0 0 0 / 0.5);
 }
 
@@ -149,7 +149,7 @@ h2 {
 }
 
 :root[data-theme="dark"] .prose pre {
-  border-color: rgb(169 198 255 / 0.14);
+  border-color: rgb(255 243 217 / 0.12);
 }
 
 .prose blume-tabs :is([data-blume-tab-panel], [data-blume-tab-content]) > pre {

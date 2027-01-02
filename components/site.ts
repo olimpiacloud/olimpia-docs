@@ -99,6 +99,11 @@ export const sites: Record<"es" | "en", Site> = {
             href: `${web}/redis`,
           },
           {
+            label: "Plataformas para Argentina",
+            hint: "Regiones, latencia y costo de nueve opciones.",
+            href: `${web}/mejores-plataformas-argentina`,
+          },
+          {
             label: "Latencia desde Argentina",
             hint: "Medida desde proveedores de internet del país.",
             href: `${web}/latencia-argentina`,
@@ -167,6 +172,7 @@ export const sites: Record<"es" | "en", Site> = {
             { label: "Docker", href: `${web}/docker` },
             { label: "Postgres gestionado", href: `${web}/postgres` },
             { label: "Redis gestionado", href: `${web}/redis` },
+            { label: "Plataformas para Argentina", href: `${web}/mejores-plataformas-argentina` },
             { label: "Latencia desde Argentina", href: `${web}/latencia-argentina` },
             { label: "Migrar de Fly.io", href: `${web}/migrar-de-fly` },
           ],
@@ -265,6 +271,11 @@ export const sites: Record<"es" | "en", Site> = {
             href: `${web}/en/redis`,
           },
           {
+            label: "Platforms for Argentina",
+            hint: "Regions, latency and cost of nine options.",
+            href: `${web}/en/best-platforms-argentina`,
+          },
+          {
             label: "Latency from Argentina",
             hint: "Measured from internet providers in the country.",
             href: `${web}/en/argentina-latency`,
@@ -333,6 +344,7 @@ export const sites: Record<"es" | "en", Site> = {
             { label: "Docker", href: `${web}/en/docker` },
             { label: "Managed Postgres", href: `${web}/en/postgres` },
             { label: "Managed Redis", href: `${web}/en/redis` },
+            { label: "Platforms for Argentina", href: `${web}/en/best-platforms-argentina` },
             { label: "Latency from Argentina", href: `${web}/en/argentina-latency` },
             { label: "Migrate from Fly.io", href: `${web}/en/migrate-from-fly` },
           ],
