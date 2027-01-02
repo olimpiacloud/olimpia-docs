@@ -15,7 +15,7 @@ The changes of every Postgres database are archived each minute, encrypted and a
 
 A new database is created in the same project, with a different password and its `pg_cron` jobs turned off. The original is not modified. To use the new one, connect it to your app and deploy again.
 
-A new database can be restored after its first copy, which takes a few minutes. Every night, the latest copy is verified with a full restore.
+A new database can be restored after its first copy, which can take about an hour. Every night, the latest copy is verified with a full restore.
 
 The USD 5 trial does not include restores.
 
