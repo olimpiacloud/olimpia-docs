@@ -369,6 +369,12 @@ aside * {
   line-height: 1;
 }
 
+@media (max-width: 23.5rem) {
+  .home-hero h1 {
+    font-size: 2.5rem;
+  }
+}
+
 .home-hero p {
   max-width: 27rem;
   margin-top: 1.25rem;
