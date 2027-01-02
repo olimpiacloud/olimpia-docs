@@ -1,13 +1,23 @@
 ---
 title: Subir una carpeta
-description: Despliega código sin GitHub, desde tu máquina o desde tu CI.
+description: Despliega código sin GitHub, desde la consola, un agente o tu CI.
 seo:
   title: Desplegar una carpeta o desde tu CI
 ---
 
-La opción más directa es indicarle a [un agente](/agentes): "despliega esta carpeta en Olimpia". Con la API, el proceso consta de cuatro pedidos y requiere un [token](/cuenta/api#tokens) en `$OLIMPIA_TOKEN`.
+## Desde la consola
+
+En **Nueva app**, selecciona **Carpeta** e indica la carpeta del proyecto. Se excluyen `node_modules`, `.git` y los archivos `.env`. A continuación, define el nombre, conecta las bases de datos y selecciona **Desplegar**.
+
+Para publicar una versión posterior, selecciona **Redeploy** y luego **Subir nueva versión** en el detalle de la app.
+
+## Con un agente
+
+Con [un agente conectado](/agentes), la instrucción es "despliega esta carpeta en Olimpia".
 
 ## Con la API
+
+El proceso consta de cuatro pedidos y requiere un [token](/cuenta/api#tokens) en `$OLIMPIA_TOKEN`.
 
 Crea la app una sola vez. El `id` del proyecto se obtiene con `GET /projects`.
 

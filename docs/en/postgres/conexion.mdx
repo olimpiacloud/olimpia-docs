@@ -9,11 +9,13 @@ On the database page, **Connection** shows the URLs and the password.
 
 ## From your apps
 
-Use the internal URL, which Olimpia sets in `DATABASE_URL`. It does not require TLS and only works inside Olimpia.
+Use the internal URL, which Olimpia sets in `DATABASE_URL`. It does not use TLS and only works inside Olimpia.
 
 ```txt
 postgresql://app:<password>@<internal-host>:5432/app
 ```
+
+Some drivers, such as `lib/pq` in Go, require TLS by default and respond with `SSL is not enabled on the server`. In that case, add `?sslmode=disable` at the end of the URL.
 
 ## External connections [#from-outside]
 

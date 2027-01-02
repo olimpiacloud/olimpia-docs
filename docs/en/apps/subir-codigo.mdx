@@ -1,13 +1,23 @@
 ---
 title: Upload a folder
-description: Deploy code without GitHub, from your machine or your CI.
+description: Deploy code without GitHub, from the console, an agent or your CI.
 seo:
   title: Deploy a folder or from your CI
 ---
 
-The most direct option is to instruct [an agent](/en/agentes): "deploy this folder to Olimpia". With the API, the process consists of four requests and requires a [token](/en/cuenta/api#tokens) in `$OLIMPIA_TOKEN`.
+## From the console
+
+In **New app**, select **Folder** and provide the project folder. `node_modules`, `.git` and `.env` files are excluded. Then set the name, connect the databases and select **Deploy**.
+
+To publish a later version, select **Redeploy** and then **Upload new version** on the app page.
+
+## With an agent
+
+With [a connected agent](/en/agentes), the instruction is "deploy this folder to Olimpia".
 
 ## With the API
+
+The process consists of four requests and requires a [token](/en/cuenta/api#tokens) in `$OLIMPIA_TOKEN`.
 
 Create the app once. The project `id` is obtained with `GET /projects`.
 

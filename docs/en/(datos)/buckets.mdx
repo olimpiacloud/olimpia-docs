@@ -40,6 +40,30 @@ The AWS SDKs read them automatically. `BUCKET_NAME` is the real name, different 
     s3.upload_file("report.pdf", os.environ["BUCKET_NAME"], "reports/2026-12.pdf")
     ```
   </Tab>
+  <Tab title="Django">
+    ```python settings.py
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": os.environ["BUCKET_NAME"],
+            "endpoint_url": os.environ["AWS_ENDPOINT_URL_S3"],
+            "region_name": os.environ["AWS_REGION"],
+        },
+    }
+    ```
+  </Tab>
+  <Tab title="Laravel">
+    ```php config/filesystems.php
+    's3' => [
+        'driver' => 's3',
+        'key' => env('AWS_ACCESS_KEY_ID'),
+        'secret' => env('AWS_SECRET_ACCESS_KEY'),
+        'region' => env('AWS_REGION'),
+        'bucket' => env('BUCKET_NAME'),
+        'endpoint' => env('AWS_ENDPOINT_URL_S3'),
+    ],
+    ```
+  </Tab>
   <Tab title="AWS CLI">
     ```bash
     aws s3 cp ./photo.jpg "s3://$BUCKET_NAME/photos/photo.jpg"
@@ -62,6 +86,18 @@ const url = await getSignedUrl(
   new PutObjectCommand({ Bucket: process.env.BUCKET_NAME, Key: `uploads/${id}`, ContentType: type }),
   { expiresIn: 600 },
 );
+```
+
+Buckets created since January 2, 2027 accept browser requests from any origin. The signature and public access determine which files can be read or written. To enable an earlier bucket, or to restrict the origins, set a CORS rule:
+
+```bash
+aws s3api put-bucket-cors --bucket "$BUCKET_NAME" --cors-configuration '{
+  "CORSRules": [{
+    "AllowedOrigins": ["https://app.example.com"],
+    "AllowedMethods": ["GET", "PUT"],
+    "AllowedHeaders": ["*"]
+  }]
+}'
 ```
 
 ## Public access
