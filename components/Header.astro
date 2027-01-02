@@ -30,9 +30,7 @@ const drawer = hasDrawer && (hasSidebar || navigation.tabs.length > 0);
 const home = locale && locale !== data.config.i18n?.defaultLocale ? `/${locale}` : "/";
 
 const item =
-  "inline-flex h-9 cursor-pointer items-center gap-1 rounded-md px-3 text-[15px] text-foreground/80 outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-3 focus-visible:ring-accent/50 aria-expanded:text-foreground aria-[current=page]:text-foreground";
-const button =
-  "hidden h-9 shrink-0 items-center justify-center rounded-lg border px-4 text-sm font-medium whitespace-nowrap transition-[color,background-color,transform] duration-150 ease-out outline-none focus-visible:ring-3 focus-visible:ring-accent/30 active:scale-[0.97] lg:inline-flex";
+  "site-item inline-flex h-9 cursor-pointer items-center gap-1 rounded-md px-3.5 text-base text-foreground/85 outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-3 focus-visible:ring-accent/50 aria-expanded:text-foreground aria-[current=page]:text-foreground";
 
 const chrome = `(()=>{const root=document.documentElement;const top=()=>{const h=document.querySelector("[data-blume-header]");if(h){root.style.setProperty("--blume-drawer-top",h.getBoundingClientRect().bottom+"px");}};document.addEventListener("click",(e)=>{const theme=e.target.closest("[data-blume-theme-toggle]");if(theme){const next=root.dataset.theme==="dark"?"light":"dark";const s=document.createElement("style");s.textContent="*,*::before,*::after{transition:none!important}";document.head.appendChild(s);root.dataset.theme=next;getComputedStyle(root).opacity;setTimeout(()=>s.remove(),1);try{localStorage.setItem("blume-theme",next);}catch{}}if(e.target.closest("[data-blume-nav-toggle]")&&root.toggleAttribute("data-blume-nav-open")){top();}});addEventListener("resize",()=>{if(!root.hasAttribute("data-blume-nav-open")){return;}if(matchMedia("(min-width:64rem)").matches){root.removeAttribute("data-blume-nav-open");}else{top();}});})();`;
 
@@ -48,40 +46,38 @@ const scrolled = `(()=>{const sync=()=>{const h=document.querySelector("[data-si
   data-site-transparent={transparent ? "" : undefined}
 >
   <div class="site-frame flex h-18 items-center justify-between lg:h-20">
-    <div class="flex min-w-0 items-center gap-7">
-      <LogoSlot locale={locale} logo={logo} site={site} />
-      <nav aria-label={t.nav} class="hidden items-center gap-1 lg:flex">
-        {
-          t.groups.map((group) => (
-            <div class="site-menu" data-site-menu>
-              <button aria-expanded="false" aria-haspopup="true" class={item} type="button">
-                {group.label}
-                <Icon class="site-menu-arrow" name="chevron-down" size={12} />
-              </button>
-              <div class="site-menu-panel">
-                <ul class="grid w-[34rem] grid-cols-2 rounded-lg border border-border bg-background p-2">
-                  {group.entries.map((entry) => (
-                    <li>
-                      <a
-                        class="block h-full rounded-md px-3 py-2.5 outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-3 focus-visible:ring-accent/30"
-                        href={entry.href}
-                      >
-                        <span class="block text-sm font-medium">{entry.label}</span>
-                        <span class="mt-0.5 block text-[13px] leading-snug text-pretty text-muted-foreground">
-                          {entry.hint}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <LogoSlot locale={locale} logo={logo} site={site} />
+    <nav aria-label={t.nav} class="hidden items-center gap-1 lg:flex">
+      {
+        t.groups.map((group) => (
+          <div class="site-menu" data-site-menu>
+            <button aria-expanded="false" aria-haspopup="true" class={item} type="button">
+              {group.label}
+              <Icon class="site-menu-arrow" name="chevron-down" size={12} />
+            </button>
+            <div class="site-menu-panel">
+              <ul class="grid w-[34rem] grid-cols-2 rounded-lg border border-border bg-background p-2 text-foreground">
+                {group.entries.map((entry) => (
+                  <li>
+                    <a
+                      class="block h-full rounded-md px-3 py-2.5 outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-3 focus-visible:ring-accent/30"
+                      href={entry.href}
+                    >
+                      <span class="block text-sm font-medium">{entry.label}</span>
+                      <span class="mt-0.5 block text-[13px] leading-snug text-pretty text-muted-foreground">
+                        {entry.hint}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))
-        }
-        <a class={item} href={t.pricing.href}>{t.pricing.label}</a>
-        <a aria-current="page" class={item} href={home}>{t.docs}</a>
-      </nav>
-    </div>
+          </div>
+        ))
+      }
+      <a class={item} href={t.pricing.href}>{t.pricing.label}</a>
+      <a aria-current="page" class={item} href={home}>{t.docs}</a>
+    </nav>
     <div class="flex shrink-0 items-center gap-2">
       {
         searchEnabled && (
@@ -94,11 +90,15 @@ const scrolled = `(()=>{const sync=()=>{const h=document.querySelector("[data-si
           />
         )
       }
-      <a class={`${button} site-outline border-border bg-background hover:bg-muted`} href={t.login.href}>
+      <a
+        class:list={[
+          "site-login h-10 shrink-0 items-center gap-2 rounded-full border border-foreground/30 px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-accent/30 lg:inline-flex lg:h-11.5 lg:gap-3.5 lg:px-5 lg:text-base",
+          drawer ? "hidden" : "inline-flex",
+        ]}
+        href={t.login.href}
+      >
         {t.login.label}
-      </a>
-      <a class={`${button} site-primary border-transparent`} href={t.signup.href}>
-        {t.signup.label}
+        <Icon name="arrow-up-right" size={18} />
       </a>
       {
         drawer && (

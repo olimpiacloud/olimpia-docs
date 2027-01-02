@@ -14,10 +14,8 @@ export type Site = {
   pricing: Link;
   docs: string;
   login: Link;
-  signup: Link;
   tagline: string;
-  region: { city: string; title: string };
-  columns: { label: string; links: Link[] }[];
+  columns: { label: string; links: Link[] }[][];
 };
 
 const alternatives = ["Heroku", "Railway", "Render", "Supabase", "Vercel", "VPS"];
@@ -44,6 +42,11 @@ export const sites: Record<"es" | "en", Site> = {
             label: "Agentes",
             hint: "Claude Code, Codex y otros agentes por MCP.",
             href: `${web}/#agentes`,
+          },
+          {
+            label: "CDN global",
+            hint: "Tu contenido, cerca de cada visitante.",
+            href: `${web}/#cdn`,
           },
           {
             label: "Alta disponibilidad",
@@ -96,11 +99,6 @@ export const sites: Record<"es" | "en", Site> = {
             href: `${web}/redis`,
           },
           {
-            label: "Plataformas para Argentina",
-            hint: "Regiones, latencia y costo de nueve opciones.",
-            href: `${web}/mejores-plataformas-argentina`,
-          },
-          {
             label: "Latencia desde Argentina",
             hint: "Medida desde proveedores de internet del país.",
             href: `${web}/latencia-argentina`,
@@ -121,58 +119,68 @@ export const sites: Record<"es" | "en", Site> = {
     pricing: { label: "Precios", href: `${web}/precios` },
     docs: "Docs",
     login: { label: "Iniciar sesión", href: `${web}/login` },
-    signup: { label: "Crear cuenta", href: `${web}/signup` },
-    tagline:
-      "La nube de Buenos Aires: aplicaciones, bases de datos, buckets y email, desde la consola o por MCP.",
-    region: {
-      city: "Buenos Aires, Argentina",
-      title: "Buenos Aires, Argentina · más regiones próximamente",
-    },
+    tagline: "Despliega en Argentina. Compite con el mundo.",
     columns: [
-      {
-        label: "Producto",
-        links: [
-          { label: "Cómo funciona", href: `${web}/#pasos` },
-          { label: "Plataforma", href: `${web}/#plataforma` },
-          { label: "Agentes", href: `${web}/#agentes` },
-          { label: "Alta disponibilidad", href: `${web}/#disponibilidad` },
-          { label: "Precios", href: `${web}/precios` },
-          { label: "Plantillas", href: `${web}/plantillas` },
-          { label: "La nube de Buenos Aires", href: `${web}/buenos-aires` },
-        ],
-      },
-      {
-        label: "Recursos",
-        links: [
-          { label: "Documentación", href: "/" },
-          { label: "Estado del servicio", href: "https://status.olimpia.dev" },
-          { label: "Preguntas", href: `${web}/#preguntas` },
-          { label: "Publicar con Claude Code", href: `${web}/claude-code` },
-          { label: "Node.js y Next.js", href: `${web}/nodejs` },
-          { label: "Python y Django", href: `${web}/python` },
-          { label: "Laravel y PHP", href: `${web}/laravel` },
-          { label: "Docker", href: `${web}/docker` },
-          { label: "Postgres gestionado", href: `${web}/postgres` },
-          { label: "Redis gestionado", href: `${web}/redis` },
-          { label: "Plataformas para Argentina", href: `${web}/mejores-plataformas-argentina` },
-          { label: "Latencia desde Argentina", href: `${web}/latencia-argentina` },
-          { label: "Migrar de Fly.io", href: `${web}/migrar-de-fly` },
-          ...alternatives.map((name) => ({
+      [
+        {
+          label: "Producto",
+          links: [
+            { label: "Cómo funciona", href: `${web}/#pasos` },
+            { label: "Plataforma", href: `${web}/#plataforma` },
+            { label: "Agentes", href: `${web}/#agentes` },
+            { label: "Alta disponibilidad", href: `${web}/#disponibilidad` },
+            { label: "CDN global", href: `${web}/#cdn` },
+            { label: "Precios", href: `${web}/precios` },
+            { label: "Plantillas", href: `${web}/plantillas` },
+            { label: "Región Buenos Aires", href: `${web}/buenos-aires` },
+          ],
+        },
+      ],
+      [
+        {
+          label: "Recursos",
+          links: [
+            { label: "Documentación", href: "/" },
+            { label: "Estado del servicio", href: "https://status.olimpia.dev" },
+            { label: "Preguntas", href: `${web}/#preguntas` },
+          ],
+        },
+        {
+          label: "Cuenta",
+          links: [
+            { label: "Consola", href: `${web}/login` },
+            { label: "Crear cuenta", href: `${web}/signup` },
+            { label: "Términos y condiciones", href: `${web}/terminos` },
+            { label: "Política de privacidad", href: `${web}/privacidad` },
+            { label: "hola@olimpia.dev", href: "mailto:hola@olimpia.dev" },
+          ],
+        },
+      ],
+      [
+        {
+          label: "Guías",
+          links: [
+            { label: "Publicar con Claude Code", href: `${web}/claude-code` },
+            { label: "Node.js y Next.js", href: `${web}/nodejs` },
+            { label: "Python y Django", href: `${web}/python` },
+            { label: "Laravel y PHP", href: `${web}/laravel` },
+            { label: "Docker", href: `${web}/docker` },
+            { label: "Postgres gestionado", href: `${web}/postgres` },
+            { label: "Redis gestionado", href: `${web}/redis` },
+            { label: "Latencia desde Argentina", href: `${web}/latencia-argentina` },
+            { label: "Migrar de Fly.io", href: `${web}/migrar-de-fly` },
+          ],
+        },
+      ],
+      [
+        {
+          label: "Comparativas",
+          links: alternatives.map((name) => ({
             label: `Alternativa a ${name}`,
             href: `${web}/alternativas/${name.toLowerCase()}`,
           })),
-          { label: "hola@olimpia.dev", href: "mailto:hola@olimpia.dev" },
-        ],
-      },
-      {
-        label: "Cuenta",
-        links: [
-          { label: "Consola", href: `${web}/login` },
-          { label: "Crear cuenta", href: `${web}/signup` },
-          { label: "Términos y condiciones", href: `${web}/terminos` },
-          { label: "Política de privacidad", href: `${web}/privacidad` },
-        ],
-      },
+        },
+      ],
     ],
   },
   en: {
@@ -200,6 +208,11 @@ export const sites: Record<"es" | "en", Site> = {
             label: "Agents",
             hint: "Claude Code, Codex and other agents over MCP.",
             href: `${web}/en#agentes`,
+          },
+          {
+            label: "Global CDN",
+            hint: "Your content, close to every visitor.",
+            href: `${web}/en#cdn`,
           },
           {
             label: "High availability",
@@ -252,11 +265,6 @@ export const sites: Record<"es" | "en", Site> = {
             href: `${web}/en/redis`,
           },
           {
-            label: "Platforms for Argentina",
-            hint: "Regions, latency and cost of nine options.",
-            href: `${web}/en/best-platforms-argentina`,
-          },
-          {
             label: "Latency from Argentina",
             hint: "Measured from internet providers in the country.",
             href: `${web}/en/argentina-latency`,
@@ -277,58 +285,68 @@ export const sites: Record<"es" | "en", Site> = {
     pricing: { label: "Pricing", href: `${web}/en/pricing` },
     docs: "Docs",
     login: { label: "Log in", href: `${web}/en/login` },
-    signup: { label: "Sign up", href: `${web}/en/signup` },
-    tagline:
-      "The Buenos Aires cloud: applications, databases, buckets and email, from the console or over MCP.",
-    region: {
-      city: "Buenos Aires, Argentina",
-      title: "Buenos Aires, Argentina · more regions coming soon",
-    },
+    tagline: "Deploy in Argentina. Compete worldwide.",
     columns: [
-      {
-        label: "Product",
-        links: [
-          { label: "How it works", href: `${web}/en#pasos` },
-          { label: "Platform", href: `${web}/en#plataforma` },
-          { label: "Agents", href: `${web}/en#agentes` },
-          { label: "High availability", href: `${web}/en#disponibilidad` },
-          { label: "Pricing", href: `${web}/en/pricing` },
-          { label: "Templates", href: `${web}/en/templates` },
-          { label: "The Buenos Aires cloud", href: `${web}/en/buenos-aires` },
-        ],
-      },
-      {
-        label: "Resources",
-        links: [
-          { label: "Documentation", href: "/en" },
-          { label: "Service status", href: "https://status.olimpia.dev" },
-          { label: "FAQ", href: `${web}/en#preguntas` },
-          { label: "Deploy with Claude Code", href: `${web}/en/claude-code` },
-          { label: "Node.js and Next.js", href: `${web}/en/nodejs` },
-          { label: "Python and Django", href: `${web}/en/python` },
-          { label: "Laravel and PHP", href: `${web}/en/laravel` },
-          { label: "Docker", href: `${web}/en/docker` },
-          { label: "Managed Postgres", href: `${web}/en/postgres` },
-          { label: "Managed Redis", href: `${web}/en/redis` },
-          { label: "Platforms for Argentina", href: `${web}/en/best-platforms-argentina` },
-          { label: "Latency from Argentina", href: `${web}/en/argentina-latency` },
-          { label: "Migrate from Fly.io", href: `${web}/en/migrate-from-fly` },
-          ...alternatives.map((name) => ({
+      [
+        {
+          label: "Product",
+          links: [
+            { label: "How it works", href: `${web}/en#pasos` },
+            { label: "Platform", href: `${web}/en#plataforma` },
+            { label: "Agents", href: `${web}/en#agentes` },
+            { label: "High availability", href: `${web}/en#disponibilidad` },
+            { label: "Global CDN", href: `${web}/en#cdn` },
+            { label: "Pricing", href: `${web}/en/pricing` },
+            { label: "Templates", href: `${web}/en/templates` },
+            { label: "Buenos Aires region", href: `${web}/en/buenos-aires` },
+          ],
+        },
+      ],
+      [
+        {
+          label: "Resources",
+          links: [
+            { label: "Documentation", href: "/en" },
+            { label: "Service status", href: "https://status.olimpia.dev" },
+            { label: "FAQ", href: `${web}/en#preguntas` },
+          ],
+        },
+        {
+          label: "Account",
+          links: [
+            { label: "Console", href: `${web}/en/login` },
+            { label: "Sign up", href: `${web}/en/signup` },
+            { label: "Terms of service", href: `${web}/en/terms` },
+            { label: "Privacy policy", href: `${web}/en/privacy` },
+            { label: "hola@olimpia.dev", href: "mailto:hola@olimpia.dev" },
+          ],
+        },
+      ],
+      [
+        {
+          label: "Guides",
+          links: [
+            { label: "Deploy with Claude Code", href: `${web}/en/claude-code` },
+            { label: "Node.js and Next.js", href: `${web}/en/nodejs` },
+            { label: "Python and Django", href: `${web}/en/python` },
+            { label: "Laravel and PHP", href: `${web}/en/laravel` },
+            { label: "Docker", href: `${web}/en/docker` },
+            { label: "Managed Postgres", href: `${web}/en/postgres` },
+            { label: "Managed Redis", href: `${web}/en/redis` },
+            { label: "Latency from Argentina", href: `${web}/en/argentina-latency` },
+            { label: "Migrate from Fly.io", href: `${web}/en/migrate-from-fly` },
+          ],
+        },
+      ],
+      [
+        {
+          label: "Comparisons",
+          links: alternatives.map((name) => ({
             label: `${name} alternative`,
             href: `${web}/en/alternatives/${name.toLowerCase()}`,
           })),
-          { label: "hola@olimpia.dev", href: "mailto:hola@olimpia.dev" },
-        ],
-      },
-      {
-        label: "Account",
-        links: [
-          { label: "Console", href: `${web}/en/login` },
-          { label: "Sign up", href: `${web}/en/signup` },
-          { label: "Terms of service", href: `${web}/en/terms` },
-          { label: "Privacy policy", href: `${web}/en/privacy` },
-        ],
-      },
+        },
+      ],
     ],
   },
 };

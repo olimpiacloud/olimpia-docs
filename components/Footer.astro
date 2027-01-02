@@ -20,15 +20,16 @@ const link =
   "-my-1.5 py-1.5 text-[15px] text-muted-foreground transition-colors duration-150 hover:text-foreground";
 ---
 
-<footer class="site-frame pt-16 pb-10" data-site-footer>
-  <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-    <div>
+<footer class="site-colophon" data-site-footer>
+ <div class="site-frame pt-16 pb-10">
+  <div class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 lg:grid-cols-[1.55fr_1fr_1fr_1.25fr_1fr] lg:gap-x-7">
+    <div class="col-span-full lg:col-span-1">
       <a aria-label="Olimpia" class="inline-block" href={t.web}>
         <Fragment set:html={mark} />
       </a>
       <p class="mt-4 max-w-[30ch] text-[15px] text-pretty text-muted-foreground">{t.tagline}</p>
       <p class="mt-5 text-[15px]">
-        <span class="inline-flex items-center gap-1.5" title={t.region.title}>
+        <span class="inline-flex items-center gap-1.5">
           <svg
             aria-hidden="true"
             class="h-[0.7em] w-auto shrink-0 rounded-[2px] outline -outline-offset-1 outline-foreground/15"
@@ -38,7 +39,7 @@ const link =
             <rect fill="#fff" height="4" width="18" y="4"></rect>
             <circle cx="9" cy="6" fill="#f6b40e" r="1.4"></circle>
           </svg>
-          <span>{t.region.city}</span>
+          <span translate="no">Argentina</span>
         </span>
       </p>
     </div>
@@ -46,11 +47,15 @@ const link =
       {
         t.columns.map((column) => (
           <div class="flex flex-col items-start gap-3">
-            <p class="text-sm font-medium">{column.label}</p>
-            {column.links.map((item) => (
-              <a class={link} href={item.href}>
-                {item.label}
-              </a>
+            {column.map((group, index) => (
+              <>
+                <p class:list={["text-sm font-medium", index > 0 && "mt-4"]}>{group.label}</p>
+                {group.links.map((item) => (
+                  <a class={link} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </>
             ))}
           </div>
         ))
@@ -89,4 +94,5 @@ const link =
       </button>
     </div>
   </div>
+ </div>
 </footer>

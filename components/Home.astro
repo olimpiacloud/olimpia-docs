@@ -82,7 +82,7 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
   localeSwitch={localeSwitch}
   page={{ title: t.meta, description: t.body, route: home(locale) }}
 >
-  <link rel="preload" href="/seda.webp" as="image" />
+  <link rel="preload" href="/faro.webp" as="image" />
   <Header
     embedded
     transparent
@@ -96,13 +96,15 @@ const localeSwitch = (config.i18n?.locales ?? []).map((item) => ({
     searchStrings={ui.search}
     site={{ title: config.title }}
   />
-  <div class="home-silk" aria-hidden="true"></div>
-  <header class="home-intro">
+  <header class="home-hero" data-scene="faro">
+    <img src="/faro.webp" width="1672" height="941" alt="" />
+    <div class="site-frame">
     <h1>{t.title}</h1>
     <p>{t.body}</p>
     <div class="home-actions">
       <a class="home-pill" href={t.start.href}>{t.start.label}</a>
       <button class="home-link" type="button" aria-live="polite" data-prompt={t.prompt} data-copy={t.copy} data-copied={t.copied}>{t.copy}</button>
+    </div>
     </div>
   </header>
   <nav class="home-index" aria-label={t.index}>
