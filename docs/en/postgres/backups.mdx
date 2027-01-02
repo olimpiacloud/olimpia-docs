@@ -1,11 +1,29 @@
 ---
 title: Backups
-description: Automatic backups in an Olimpia bucket or in your own S3.
+description: Restore to an exact moment and automatic backups in your bucket.
 seo:
   title: Automatic Postgres backups and restore
 ---
 
-## Schedule backups [#schedule-them]
+## Restore to an exact moment [#moment]
+
+The changes of every Postgres database are archived each minute, encrypted and away from the servers where it runs. It is active in every database, with no setup and no cost.
+
+1. In the database, open **Backups**.
+2. Choose the date and time, within the last 7 days.
+3. Select **Restore**.
+
+A new database is created in the same project, with a different password and its `pg_cron` jobs turned off. The original is not modified. To use the new one, connect it to your app and deploy again.
+
+A new database can be restored after its first copy, which takes a few minutes. Every night, the latest copy is verified with a full restore.
+
+The USD 5 trial does not include restores.
+
+### Deleted databases
+
+A deleted database can be restored for 29 days, with the changes saved up to a minute before. The option is in **Data** and only the team owner sees it.
+
+## Schedule backups in a bucket [#schedule-them]
 
 1. In the database, open **Backups → Set up backups**.
 2. Choose an Olimpia bucket, or an external one compatible with S3.
@@ -32,7 +50,7 @@ Every hour, every 6 hours, every day, on Sundays, or a cron expression in UTC wi
 
 **Back up now** runs one immediately, with a maximum of one every 10 minutes.
 
-## Restore
+## Load a backup from your bucket [#restore]
 
 Each backup is a `.sql.gz` dump. Download it from **Backups** and load it into a new database:
 
@@ -41,6 +59,10 @@ gunzip -c backup.sql.gz | psql "<public URL of the new database>"
 ```
 
 ## With your agent
+
+```txt wrap
+Restore the main database to how it was today at 14:30, Buenos Aires time.
+```
 
 ```txt wrap
 Schedule daily backups of the main database in the backups bucket and run one now to test it.

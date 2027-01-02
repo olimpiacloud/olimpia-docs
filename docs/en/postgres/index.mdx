@@ -14,7 +14,7 @@ In **Data**, click **Add**, choose **Postgres** and create the database. In seco
 To use it, add it in your app's [variables](/en/apps/variables). Any Postgres ORM or driver works with `DATABASE_URL`.
 
 :::warning
-A new database has no backups that you can restore until you [schedule them](/en/postgres/backups).
+Every database can be [restored to an exact moment](/en/postgres/backups) of the last 7 days.
 :::
 
 ## Permissions
@@ -42,4 +42,4 @@ Hobby and Pro have no fixed cap on databases, memory, CPU or disk. If your datab
 
 ## Delete
 
-The database and its data are deleted permanently. The backups in your bucket are kept.
+The database stops working immediately. It can be [restored for 29 days](/en/postgres/backups#deleted-databases). The backups in your bucket are kept.

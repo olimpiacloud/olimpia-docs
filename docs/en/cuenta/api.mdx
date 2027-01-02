@@ -97,6 +97,7 @@ In addition, each one has its own paths:
 | `POST` | `/buckets/{id}/keys` | Rotate the key |
 | `GET` | `/postgres/{id}/tables` | Tables and views |
 | `POST` | `/postgres/{id}/query` | SQL: `{"sql": "select 1"}`. To write, `"write": true` |
+| `GET` `POST` | `/postgres/{id}/restores` | Restores. To start one, `{"at": "2027-01-02T17:30:00Z"}` |
 | `POST` | `/postgres/{id}/backups/run` | Back up now |
 | `GET` | `/postgres/{id}/extensions` | Extensions |
 | `PUT` | `/postgres/{id}/extensions/{name}` | `{"enabled": true}` |

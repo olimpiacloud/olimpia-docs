@@ -97,6 +97,7 @@ Además, cada uno tiene rutas propias:
 | `POST` | `/buckets/{id}/keys` | Rota la key |
 | `GET` | `/postgres/{id}/tables` | Tablas y vistas |
 | `POST` | `/postgres/{id}/query` | SQL: `{"sql": "select 1"}`. Para escribir, `"write": true` |
+| `GET` `POST` | `/postgres/{id}/restores` | Restauraciones. Para iniciar una, `{"at": "2027-01-02T17:30:00Z"}` |
 | `POST` | `/postgres/{id}/backups/run` | Backup ahora |
 | `GET` | `/postgres/{id}/extensions` | Extensiones |
 | `PUT` | `/postgres/{id}/extensions/{name}` | `{"enabled": true}` |

@@ -79,6 +79,7 @@ A read is a single query and returns up to 200 rows or 256 KB. A write accepts s
 
 | | |
 | --- | --- |
+| `restore_database` | Creates a new database as it was at a moment (`at`, in UTC) of the last 7 days. Without `at`, it shows the available period and the latest restores. |
 | `get_backups` | Settings and recent files. |
 | `set_backups` | Schedules them in a `bucket` of the project, with `schedule` (cron in UTC) and `keep`. For an external S3 it uses `endpoint`, `s3_bucket`, `access_key_id`, `secret_access_key` and `region`. ✱ if it is external. |
 | `run_backup` | Runs one immediately. |

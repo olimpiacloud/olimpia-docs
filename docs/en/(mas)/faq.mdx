@@ -23,7 +23,7 @@ No, they are deleted on the next deploy. Store them in a [bucket](/en/buckets).
 
 ### Are backups active by default? [#are-backups-on-by-default]
 
-No. The backups that you can restore [are scheduled](/en/postgres/backups) when you create the database, on Olimpia or in your own S3. In addition, every day Olimpia stores an encrypted copy of your databases outside the servers they run on, for 30 days.
+Yes, in Postgres. Every database can be [restored to an exact moment](/en/postgres/backups) of the last 7 days, with no setup. You can also schedule backups in a bucket, from Olimpia or from your own S3. For Redis and MySQL, Olimpia keeps one encrypted copy a day for 30 days; to recover it, write to support.
 
 ### Does Olimpia have an SLA?
 

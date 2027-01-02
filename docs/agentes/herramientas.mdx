@@ -79,6 +79,7 @@ Una lectura es una sola consulta y devuelve hasta 200 filas o 256 KB. Una escrit
 
 | | |
 | --- | --- |
+| `restore_database` | Crea una base nueva como estaba en un momento (`at`, en UTC) de los últimos 7 días. Sin `at`, muestra el período disponible y las últimas restauraciones. |
 | `get_backups` | Configuración y archivos recientes. |
 | `set_backups` | Programa en un `bucket` del proyecto, con `schedule` (cron en UTC) y `keep`. Para un S3 externo usa `endpoint`, `s3_bucket`, `access_key_id`, `secret_access_key` y `region`. ✱ si es externo. |
 | `run_backup` | Ejecuta uno de inmediato. |

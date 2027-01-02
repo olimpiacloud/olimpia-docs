@@ -14,7 +14,7 @@ En **Datos**, selecciona **Agregar**, elige **Postgres** y crea la base. En segu
 Para usarla, agrégala en las [variables](/apps/variables) de tu app. Cualquier ORM o driver de Postgres funciona con `DATABASE_URL`.
 
 :::warning
-Una base nueva no tiene backups que puedas restaurar hasta que [los programas](/postgres/backups).
+Cada base se puede [restaurar a un momento exacto](/postgres/backups) de los últimos 7 días.
 :::
 
 ## Permisos
@@ -42,4 +42,4 @@ Hobby y Pro no tienen un tope fijo de bases, memoria, CPU ni disco. Si tu base n
 
 ## Borrar
 
-La base y sus datos se borran de forma irreversible. Los backups de tu bucket se conservan.
+La base deja de funcionar de inmediato. Se puede [restaurar durante 29 días](/postgres/backups#bases-eliminadas). Los backups de tu bucket se conservan.

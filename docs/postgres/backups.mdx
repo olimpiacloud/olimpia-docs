@@ -1,11 +1,29 @@
 ---
 title: Backups
-description: Backups automáticos en un bucket de Olimpia o en tu propio S3.
+description: Restauración a un momento exacto y backups automáticos en tu bucket.
 seo:
   title: Backups automáticos de Postgres y restauración
 ---
 
-## Programar backups [#programarlos]
+## Restaurar a un momento exacto [#momento]
+
+Los cambios de cada base Postgres se archivan cada minuto, cifrados y fuera de los servidores donde se ejecuta. Está activo en todas las bases, sin configuración ni costo.
+
+1. En la base, abre **Backups**.
+2. Elige la fecha y la hora, dentro de los últimos 7 días.
+3. Selecciona **Restaurar**.
+
+Se crea una base nueva en el mismo proyecto, con otra contraseña y sus tareas de `pg_cron` desactivadas. La original no se modifica. Para usar la nueva, conéctala a tu app y vuelve a desplegar.
+
+Una base nueva se puede restaurar después de su primera copia, que tarda unos minutos. Cada noche, la última copia se verifica con una restauración completa.
+
+La prueba de USD 5 no incluye la restauración.
+
+### Bases eliminadas
+
+Una base eliminada se puede restaurar durante 29 días, con los cambios guardados hasta un minuto antes. La opción está en **Datos** y solo la ve quien administra el equipo.
+
+## Programar backups en un bucket [#programarlos]
 
 1. En la base, abre **Backups → Configurar backups**.
 2. Elige un bucket de Olimpia, o uno externo compatible con S3.
@@ -32,7 +50,7 @@ Cada hora, cada 6 horas, todos los días, los domingos o una expresión cron en 
 
 **Crear backup ahora** ejecuta uno de inmediato, con un máximo de uno cada 10 minutos.
 
-## Restaurar
+## Cargar un backup de tu bucket [#restaurar]
 
 Cada backup es un dump `.sql.gz`. Descárgalo desde **Backups** y cárgalo en una base nueva:
 
@@ -41,6 +59,10 @@ gunzip -c backup.sql.gz | psql "<URL pública de la base nueva>"
 ```
 
 ## Con tu agente
+
+```txt wrap
+Restaura la base main a como estaba hoy a las 14:30, hora de Buenos Aires.
+```
 
 ```txt wrap
 Programa backups diarios de la base main en el bucket backups y haz uno ahora para probar.
